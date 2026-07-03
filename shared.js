@@ -1,6 +1,8 @@
 // ===== SHARED NAVIGATION COMPONENT =====
 // This file generates the navbar and footer HTML for all pages
 
+let currentTripType = 'one-way';
+
 function getNavbarHTML(activePage = '') {
   return `
   <!-- NAVBAR -->
@@ -292,6 +294,194 @@ function initPage() {
       this.style.transform = 'translateY(0)';
     });
   });
+
+  initHeroExperience();
+  initInteractiveCards();
+  initSmartPlanner();
+  optimizeMediaLoading();
+}
+
+function initHeroExperience() {
+  const slides = Array.from(document.querySelectorAll('.hero-bg-slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-slide-dot'));
+  if (!slides.length || !dots.length) return;
+
+  let activeIndex = 0;
+  let timer;
+
+  const setSlide = (index, userAction = false) => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === activeIndex);
+      slide.classList.toggle('is-muted', i !== activeIndex);
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIndex));
+
+    if (userAction) {
+      clearInterval(timer);
+      timer = setInterval(() => setSlide(activeIndex + 1), 7000);
+    }
+  };
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => setSlide(Number(dot.dataset.slide || 0), true));
+  });
+
+  setSlide(0);
+  timer = setInterval(() => setSlide(activeIndex + 1), 7000);
+}
+
+function initInteractiveCards() {
+  const cards = document.querySelectorAll('[data-tilt-card], .service-card, .service-page-card, .tour-card, .why-card');
+  if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  cards.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * -10;
+      card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+function initSmartPlanner() {
+  const goal = document.getElementById('journeyGoal');
+  const timeline = document.getElementById('journeyTimeline');
+  const link = document.getElementById('journeyLink');
+  if (!goal || !timeline || !link) return;
+
+  const routes = {
+    study: 'study-visa.html',
+    work: 'work-visa.html',
+    tour: 'tours.html',
+    flight: 'book-flight.html'
+  };
+
+  const labels = {
+    study: 'Plan my study path',
+    work: 'Plan my work move',
+    tour: 'Find my tour',
+    flight: 'Find my flight'
+  };
+
+  const update = () => {
+    const selectedGoal = goal.value;
+    const selectedTimeline = timeline.value;
+    link.href = `${routes[selectedGoal]}?timeline=${encodeURIComponent(selectedTimeline)}`;
+    link.innerHTML = `${labels[selectedGoal]} <i class="fas fa-arrow-right"></i>`;
+  };
+
+  goal.addEventListener('change', update);
+  timeline.addEventListener('change', update);
+  update();
+}
+
+function optimizeMediaLoading() {
+  const media = document.querySelectorAll('img, iframe');
+  media.forEach((item, index) => {
+    const isLogo = item.matches('img[src*="logo"]');
+    const isHeroNearby = Boolean(item.closest('.hero, .page-hero'));
+
+    if (!isLogo && !isHeroNearby && !item.hasAttribute('loading')) {
+      item.setAttribute('loading', 'lazy');
+    }
+
+    if (item.tagName === 'IMG') {
+      if (!item.hasAttribute('decoding')) item.setAttribute('decoding', 'async');
+      if (!item.hasAttribute('fetchpriority')) {
+        item.setAttribute('fetchpriority', index < 2 || isLogo || isHeroNearby ? 'high' : 'low');
+      }
+    }
+
+    if (item.tagName === 'IFRAME' && !item.hasAttribute('title')) {
+      item.setAttribute('title', 'Embedded interactive content');
+    }
+  });
+
+  const lazyBlocks = document.querySelectorAll('.tour-card-img, .visual-journey-card, .map-card, .service-card, .service-page-card');
+  if (!('IntersectionObserver' in window)) return;
+
+  const mediaObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('media-ready');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '160px 0px', threshold: 0.05 });
+
+  lazyBlocks.forEach(block => mediaObserver.observe(block));
+}
+
+function filterTours(category, button) {
+  const buttons = document.querySelectorAll('.visa-tab');
+  buttons.forEach(btn => btn.classList.toggle('active', btn === button));
+
+  const cards = document.querySelectorAll('.tours-grid .tour-card');
+  cards.forEach(card => {
+    const categories = (card.dataset.category || '').split(' ').map(item => item.trim()).filter(Boolean);
+    const visible = category === 'all' || categories.includes(category);
+    card.style.display = visible ? 'block' : 'none';
+  });
+}
+
+function setTripType(type, button) {
+  currentTripType = type;
+  const tabs = document.querySelectorAll('.trip-tab');
+  tabs.forEach(tab => tab.classList.toggle('active', tab === button));
+
+  const returnGroup = document.getElementById('returnDateGroup');
+  if (!returnGroup) return;
+
+  if (type === 'one-way') {
+    returnGroup.style.display = 'none';
+  } else {
+    returnGroup.style.display = 'block';
+  }
+}
+
+function swapCities() {
+  const fromInput = document.querySelector('.flight-search-box .flight-form-row .flight-input-group input[placeholder="Kigali (KGL)"]');
+  const toInput = document.getElementById('toCity');
+  if (!fromInput || !toInput) return;
+
+  const tempValue = fromInput.value;
+  fromInput.value = toInput.value || 'Kigali (KGL)';
+  toInput.value = tempValue;
+}
+
+function searchFlight() {
+  const fromInput = document.querySelector('.flight-search-box .flight-form-row .flight-input-group input[placeholder="Kigali (KGL)"]');
+  const toInput = document.getElementById('toCity');
+  const departDate = document.getElementById('departDate');
+  const returnDate = document.getElementById('returnDate');
+  const passengerSelect = document.querySelector('.flight-input-group select');
+  const cabinSelect = document.querySelectorAll('.flight-input-group select')[1];
+  const airlineSelect = document.querySelectorAll('.flight-input-group select')[2];
+
+  if (!fromInput || !toInput || !departDate || !passengerSelect || !cabinSelect || !airlineSelect) {
+    console.warn('Flight search form is incomplete.');
+    return;
+  }
+
+  const query = new URLSearchParams({
+    trip: currentTripType,
+    from: fromInput.value,
+    to: toInput.value,
+    depart: departDate.value,
+    return: returnDate.value || '',
+    passengers: passengerSelect.value,
+    cabin: cabinSelect.value,
+    airline: airlineSelect.value,
+  }).toString();
+
+  window.location.href = `contact.html?${query}`;
 }
 
 // Auto-injection block
