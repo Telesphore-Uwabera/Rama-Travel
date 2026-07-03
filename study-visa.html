@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Visa & Study Abroad | Rama Travels Rwanda</title>
+  <meta name="description" content="Expert study visa processing and university admissions guidance for Rwandans looking to study abroad. 98% success rate.">
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ── STUDY VISA – Full-Width Split-Screen Hero ── */
+
+    /* ── Hero Grid ── */
+    .sv-hero {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      grid-template-rows: 1fr auto;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .sv-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 60% at 25% 35%, rgba(127,29,29,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 80% 80%, rgba(185,28,28,0.06) 0%, transparent 60%);
+    }
+    .sv-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle, rgba(127,29,29,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.5;
+    }
+
+    /* ── Left Column ── */
+    .sv-hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 5% 80px 8%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Right Column ── */
+    .sv-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 140px 8% 80px 4%;
+      position: relative;
+      z-index: 1;
+      background: rgba(127,29,29,0.04);
+      border-left: 1px solid rgba(127,29,29,0.15);
+    }
+
+    /* ── Stats Bar — full width third row ── */
+    .sv-hero-stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(127,29,29,0.25);
+    }
+
+    .sv-hero-stat {
+      background: rgba(17,24,39,0.88);
+      backdrop-filter: blur(10px);
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .sv-hero-stat:hover {
+      background: rgba(127,29,29,0.18);
+      transform: translateY(-2px);
+    }
+    .sv-hero-stat-num {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ef4444, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .sv-hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    /* ── Left content elements ── */
+    .sv-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px;
+      background: rgba(127,29,29,0.15);
+      border: 1px solid rgba(252,165,165,0.25);
+      border-radius: 100px;
+      font-size: 0.78rem; font-weight: 700; color: #fca5a5;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 28px; width: fit-content;
+    }
+
+    .sv-hero-title {
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      font-weight: 900; color: white;
+      line-height: 1.05; letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .sv-hero-title .brand-grad {
+      background: linear-gradient(135deg, #ef4444, #fca5a5, #dc2626);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .sv-hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.55);
+      line-height: 1.8; margin-bottom: 40px; max-width: 520px;
+    }
+
+    .sv-hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .sv-btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #7f1d1d, #991b1b);
+      color: white; font-weight: 700; font-size: 0.95rem;
+      border-radius: 12px; text-decoration: none; transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(127,29,29,0.4);
+    }
+    .sv-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(127,29,29,0.55); }
+
+    .sv-btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 28px; background: transparent;
+      color: rgba(255,255,255,0.8); font-weight: 600; font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .sv-btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+
+    /* ── Destination Showcase (right column) ── */
+    .sv-dest-showcase { width: 100%; max-width: 420px; }
+    .sv-ds-label { font-size: 0.75rem; font-weight: 700; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .sv-ds-label::before { content:''; width:20px; height:2px; background: linear-gradient(90deg,#7f1d1d,#ef4444); }
+    .sv-ds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .sv-ds-card {
+      background: rgba(17,24,39,0.75);
+      border: 1px solid rgba(127,29,29,0.18);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+    }
+    .sv-ds-card:hover { transform: translateY(-5px); border-color: rgba(239,68,68,0.3); background: rgba(127,29,29,0.1); }
+    .sv-ds-flag {
+      width: 48px;
+      height: 32px;
+      display: inline-block;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+    }
+    .sv-ds-flag img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sv-ds-name { font-weight: 800; color: white; font-size: 1rem; margin-bottom: 4px; }
+    .sv-ds-detail { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .sv-ds-tag { font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; background: rgba(127,29,29,0.2); color: #fca5a5; display: inline-block; }
+    .sv-ds-more { text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.35); padding: 12px; border: 1px dashed rgba(255,255,255,0.08); border-radius: 10px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .sv-hero { grid-template-columns: 1fr; }
+      .sv-hero-right { display: none; }
+      .sv-hero-left { padding: 120px 6vw 60px; }
+      .sv-hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .sv-hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Section Tag */
+    .sv-section-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.8rem; font-weight: 700; color: #fca5a5;
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px;
+    }
+    .sv-section-tag::before {
+      content: ''; width: 24px; height: 2px;
+      background: linear-gradient(90deg, #7f1d1d, #ef4444);
+    }
+
+    /* Features */
+    .sv-features { padding: 100px 0; background: #080b12; }
+    .sv-feature-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px; margin-top: 56px;
+    }
+
+    /* 3-3-1 Responsive breakpoints for features */
+    @media (max-width: 1024px) {
+      .sv-feature-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .sv-feature-grid { grid-template-columns: 1fr; }
+    }
+    .sv-feature-card {
+      padding: 44px 36px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      position: relative; overflow: hidden; cursor: default;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+    .sv-feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(239,68,68,0.5), transparent);
+      transform: scaleX(0); transition: transform 0.4s;
+    }
+    .sv-feature-card:hover::before { transform: scaleX(1); }
+    .sv-feature-card:hover { transform: translateY(-8px); border-color: rgba(127,29,29,0.25); background: rgba(127,29,29,0.04); }
+
+    .sv-feature-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(127,29,29,0.2), rgba(127,29,29,0.08));
+      border: 1px solid rgba(252,165,165,0.15);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: #fca5a5; margin-bottom: 24px; transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .sv-feature-card:hover .sv-feature-icon { background: rgba(127,29,29,0.3); transform: scale(1.1); }
+    .sv-feature-title { font-size: 1.15rem; font-weight: 700; color: white; margin-bottom: 12px; }
+    .sv-feature-desc { font-size: 0.9rem; color: rgba(255,255,255,0.42); line-height: 1.7; }
+
+    /* Destinations */
+    .sv-destinations { padding: 100px 0; background: #0a0d14; }
+    .sv-dest-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px; margin-top: 56px;
+    }
+
+    /* 4-2-1 Responsive breakpoints for study destinations */
+    @media (max-width: 1024px) {
+      .sv-dest-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .sv-dest-grid { grid-template-columns: 1fr; }
+    }
+    .sv-dest-card {
+      padding: 36px 24px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; text-align: center;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      position: relative; overflow: hidden; cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .sv-dest-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7f1d1d, #ef4444);
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .sv-dest-card:hover { transform: translateY(-6px); border-color: rgba(239,68,68,0.2); background: rgba(127,29,29,0.04); }
+    .sv-dest-card:hover::after { transform: scaleX(1); }
+
+    .sv-dest-emoji {
+      width: 54px;
+      height: 36px;
+      margin: 0 auto 12px;
+      display: inline-block;
+      transition: transform 0.3s;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .sv-dest-emoji img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sv-dest-card:hover .sv-dest-emoji { transform: scale(1.15) translateY(-4px); }
+    .sv-dest-name { font-weight: 800; color: white; font-size: 1rem; margin-bottom: 6px; }
+    .sv-dest-stat { font-size: 0.8rem; color: rgba(255,255,255,0.38); margin-bottom: 10px; }
+    .sv-dest-note { font-size: 0.72rem; font-weight: 700; padding: 4px 12px; border-radius: 100px; background: rgba(127,29,29,0.18); color: #fca5a5; display: inline-block; }
+
+    /* Timeline */
+    .sv-process { padding: 100px 0; background: #080b12; }
+    .sv-timeline {
+      position: relative; max-width: 800px;
+      margin: 60px auto 0;
+    }
+    .sv-timeline::before {
+      content: ''; position: absolute;
+      left: 40px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, #7f1d1d, #ef4444, rgba(239,68,68,0.1));
+    }
+    .sv-timeline-item {
+      display: flex; gap: 32px; padding: 32px;
+      border-radius: 20px; margin-bottom: 16px; transition: all 0.3s; position: relative;
+    }
+    .sv-timeline-item:hover { background: rgba(127,29,29,0.04); }
+    .sv-tl-num {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #7f1d1d, #991b1b);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 900; color: white; flex-shrink: 0;
+      position: relative; z-index: 2;
+      box-shadow: 0 0 0 4px #080b12, 0 0 0 6px rgba(127,29,29,0.3);
+    }
+    .sv-tl-content { padding-top: 8px; }
+    .sv-tl-title { font-size: 1.05rem; font-weight: 700; color: white; margin-bottom: 8px; }
+    .sv-tl-desc { font-size: 0.87rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* Requirements */
+    .sv-requirements { padding: 100px 0; background: #0a0d14; }
+    .sv-req-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 20px; max-width: 1200px; margin: 56px auto 0;
+    }
+    .sv-req-item {
+      display: flex; gap: 16px; padding: 24px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; transition: all 0.3s; align-items: flex-start;
+    }
+    .sv-req-item:hover { border-color: rgba(239,68,68,0.2); background: rgba(127,29,29,0.03); }
+    .sv-req-num {
+      width: 40px; height: 40px;
+      background: rgba(127,29,29,0.15);
+      border: 1px solid rgba(252,165,165,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 900; color: #fca5a5; flex-shrink: 0;
+    }
+    .sv-req-title { font-size: 0.92rem; font-weight: 700; color: white; margin-bottom: 4px; }
+    .sv-req-desc { font-size: 0.8rem; color: rgba(255,255,255,0.42); line-height: 1.6; }
+
+    /* CTA */
+    .sv-cta {
+      padding: 120px 0; text-align: center;
+      background: linear-gradient(135deg, rgba(127,29,29,0.09) 0%, rgba(185,28,28,0.04) 50%, #080b12 100%);
+      position: relative; overflow: hidden;
+    }
+    .sv-cta::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(127,29,29,0.1), transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+    }
+
+    /* ── DESTINATION SHOWCASE SECTION ── */
+    .sv-destinations { padding: 100px 0; background: #0a0d14; }
+    .sv-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .sv-dest-card {
+      padding: 32px 20px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      text-align: center;
+      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+      cursor: default;
+    }
+    .sv-dest-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7f1d1d, #ef4444);
+      border-radius: 0 0 18px 18px;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .sv-dest-card { position: relative; overflow: hidden; }
+    .sv-dest-card:hover { transform: translateY(-8px); border-color: rgba(239,68,68,0.25); background: rgba(127,29,29,0.06); }
+    .sv-dest-card:hover::after { transform: scaleX(1); }
+
+    .sv-dest-emoji {
+      width: 54px;
+      height: 36px;
+      margin: 0 auto 14px;
+      display: inline-block;
+      transition: transform 0.3s;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .sv-dest-emoji img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sv-dest-card:hover .sv-dest-emoji { transform: scale(1.15) translateY(-4px); }
+    .sv-dest-name { font-weight: 800; color: white; font-size: 1.05rem; margin-bottom: 6px; }
+    .sv-dest-stat { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-bottom: 12px; }
+    .sv-dest-note {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 14px;
+      border-radius: 100px; background: rgba(127,29,29,0.2); color: #fca5a5;
+      display: inline-block;
+    }
+
+    @media (max-width: 1024px) {
+      .sv-hero { padding: 120px 0 80px; }
+      .sv-dest-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .sv-hero { padding: 100px 0 60px; }
+      .sv-hero-title { font-size: 2.8rem; }
+      .sv-dest-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+    <ul class="navbar-menu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <span class="nav-link active">Visa Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+        <div class="nav-dropdown">
+          <a href="tourist-visa.html"><i class="fas fa-passport fa-fw" style="margin-right:8px;"></i>Tourist Visa</a>
+          <a href="study-visa.html" style="color:white"><i class="fas fa-graduation-cap fa-fw" style="margin-right:8px;"></i>Study Visa</a>
+          <a href="work-visa.html"><i class="fas fa-briefcase fa-fw" style="margin-right:8px;"></i>Work Visa</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="tours.html" class="nav-link">Tours</a></li>
+      <li class="nav-item"><a href="book-flight.html" class="nav-link">Book a Flight</a></li>
+      <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+      <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions"><a href="login.html" class="btn-ghost">Login</a><a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a></div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-nav-link">Home</a>
+  <div class="mobile-nav-link" style="font-weight:600;color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">Visa Assistance</div>
+  <div class="mobile-submenu"><a href="tourist-visa.html">Tourist Visa</a><a href="study-visa.html">Study Visa</a><a href="work-visa.html">Work Visa</a></div>
+  <a href="tours.html" class="mobile-nav-link">Tours</a><a href="book-flight.html" class="mobile-nav-link">Book a Flight</a><a href="services.html" class="mobile-nav-link">Services</a><a href="contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-menu-actions"><a href="login.html" style="flex:1;text-align:center;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px;font-size:0.88rem;font-weight:600;color:rgba(255,255,255,0.8)">Login</a><a href="register.html" class="btn-primary" style="flex:1;text-align:center;justify-content:center">Register</a></div>
+</div>
+
+<!-- HERO -->
+<section class="sv-hero">
+  <div class="sv-hero-bg"></div>
+
+  <!-- Left: text content -->
+  <div class="sv-hero-left">
+    <div class="sv-badge"><i class="fas fa-graduation-cap"></i> 98% Visa Success Rate</div>
+
+    <h1 class="sv-hero-title">
+      Your Path to<br>
+      <span class="brand-grad">World-Class Education</span>
+    </h1>
+
+    <p class="sv-hero-sub">
+      From university selection to student visa approval, we've helped 5,000+ Rwandan students build careers at top institutions across 30+ countries. Your dream university is one step away.
+    </p>
+
+    <div class="sv-hero-actions">
+      <a href="contact.html#appointment" class="sv-btn-primary">
+        <i class="fas fa-graduation-cap"></i> Start My Application
+      </a>
+      <a href="#process" class="sv-btn-outline">
+        <i class="fas fa-play-circle"></i> See How It Works
+      </a>
+    </div>
+  </div>
+
+  <!-- Right: destination showcase -->
+  <div class="sv-hero-right">
+    <div class="sv-dest-showcase">
+      <div class="sv-ds-label">Top Study Destinations</div>
+      <div class="sv-ds-grid">
+        <div class="sv-ds-card">
+          <span class="sv-ds-flag"><img src="https://flagcdn.com/ca.svg" alt="Canada Flag"></span>
+          <div class="sv-ds-name">Canada</div>
+          <div class="sv-ds-detail">400+ Universities</div>
+          <div class="sv-ds-tag">Post-grad Work Permit</div>
+        </div>
+        <div class="sv-ds-card">
+          <span class="sv-ds-flag"><img src="https://flagcdn.com/gb.svg" alt="UK Flag"></span>
+          <div class="sv-ds-name">UK</div>
+          <div class="sv-ds-detail">150+ Universities</div>
+          <div class="sv-ds-tag">Graduate Route</div>
+        </div>
+        <div class="sv-ds-card">
+          <span class="sv-ds-flag"><img src="https://flagcdn.com/de.svg" alt="Germany Flag"></span>
+          <div class="sv-ds-name">Germany</div>
+          <div class="sv-ds-detail">Free Tuition</div>
+          <div class="sv-ds-tag">DAAD Scholarships</div>
+        </div>
+        <div class="sv-ds-card">
+          <span class="sv-ds-flag"><img src="https://flagcdn.com/au.svg" alt="Australia Flag"></span>
+          <div class="sv-ds-name">Australia</div>
+          <div class="sv-ds-detail">Student Visa 500</div>
+          <div class="sv-ds-tag">Work Rights</div>
+        </div>
+      </div>
+      <div class="sv-ds-more">+26 more countries available</div>
+    </div>
+  </div>
+
+  <!-- Stats bar — full width third row -->
+  <div class="sv-hero-stats">
+    <div class="sv-hero-stat">
+      <div class="sv-hero-stat-num">98%</div>
+      <div class="sv-hero-stat-label">Success Rate</div>
+    </div>
+    <div class="sv-hero-stat">
+      <div class="sv-hero-stat-num">5K+</div>
+      <div class="sv-hero-stat-label">Students Placed</div>
+    </div>
+    <div class="sv-hero-stat">
+      <div class="sv-hero-stat-num">30+</div>
+      <div class="sv-hero-stat-label">Countries</div>
+    </div>
+    <div class="sv-hero-stat">
+      <div class="sv-hero-stat-num">15+</div>
+      <div class="sv-hero-stat-label">Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sv-features">
+  <div class="container">
+    <div class="sv-section-tag">Our Services</div>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em;max-width:560px">Everything You Need to Study Abroad, Handled</h2>
+    <div class="sv-feature-grid">
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-university"></i></div><div class="sv-feature-title">University Selection</div><div class="sv-feature-desc">We match you to the best universities based on your profile, budget, and career goals — short-listing 3–5 perfect options.</div></div>
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-file-alt"></i></div><div class="sv-feature-title">Application Preparation</div><div class="sv-feature-desc">Professional SOP writing, CV editing, recommendation letter guidance, and full application package assembly.</div></div>
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-passport"></i></div><div class="sv-feature-title">Visa Processing</div><div class="sv-feature-desc">Complete student visa application handling from document collection through embassy interview — 98% approval rate.</div></div>
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-medal"></i></div><div class="sv-feature-title">Scholarship Assistance</div><div class="sv-feature-desc">Identify and apply for scholarships, grants, and financial aid programs matching your profile and institution.</div></div>
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-book-open"></i></div><div class="sv-feature-title">Test Preparation</div><div class="sv-feature-desc">IELTS, TOEFL, SAT, GRE, and GMAT preparation with our experienced tutors and proven study materials.</div></div>
+      <div class="sv-feature-card"><div class="sv-feature-icon"><i class="fas fa-home"></i></div><div class="sv-feature-title">Pre-Departure Support</div><div class="sv-feature-desc">Accommodation search, airport pickup coordination, bank account setup guidance, and full country orientation.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="sv-destinations" id="destinations">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px">
+      <div>
+        <div class="sv-section-tag">Where to Study</div>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em">Popular Study Destinations</h2>
+      </div>
+      <a href="contact.html" class="sv-btn-outline" style="padding:12px 24px;font-size:0.88rem">All Destinations →</a>
+    </div>
+    <div class="sv-dest-grid">
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/ca.svg" alt="Canada Flag"></div><div class="sv-dest-name">Canada</div><div class="sv-dest-stat">400+ Universities</div><span class="sv-dest-note">Post-grad work permit</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/gb.svg" alt="UK Flag"></div><div class="sv-dest-name">United Kingdom</div><div class="sv-dest-stat">150+ Universities</div><span class="sv-dest-note">Graduate route visa</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/us.svg" alt="US Flag"></div><div class="sv-dest-name">United States</div><div class="sv-dest-stat">800+ Universities</div><span class="sv-dest-note">F-1 / J-1 Visa</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/au.svg" alt="Australia Flag"></div><div class="sv-dest-name">Australia</div><div class="sv-dest-stat">40+ Universities</div><span class="sv-dest-note">Student Visa 500</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/de.svg" alt="Germany Flag"></div><div class="sv-dest-name">Germany</div><div class="sv-dest-stat">Free Tuition</div><span class="sv-dest-note">DAAD Scholarships</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/fr.svg" alt="France Flag"></div><div class="sv-dest-name">France</div><div class="sv-dest-stat">Grandes Écoles</div><span class="sv-dest-note">Eiffel Scholarships</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/ru.svg" alt="Russia Flag"></div><div class="sv-dest-name">Russia</div><div class="sv-dest-stat">Gov't Scholarships</div><span class="sv-dest-note">1,000+ slots/year</span></div>
+      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/cn.svg" alt="China Flag"></div><div class="sv-dest-name">China</div><div class="sv-dest-stat">CSC Scholarships</div><span class="sv-dest-note">Highly affordable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS TIMELINE -->
+<section class="sv-process" id="process">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="sv-section-tag" style="justify-content:center">Step by Step</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em">Our Study Abroad Process</h2>
+      <p style="color:rgba(255,255,255,0.42);margin-top:12px">We guide you through every stage — from choosing a university to landing in your new country.</p>
+    </div>
+    <div class="sv-timeline">
+      <div class="sv-timeline-item"><div class="sv-tl-num">01</div><div class="sv-tl-content"><div class="sv-tl-title">Free Initial Consultation</div><div class="sv-tl-desc">Meet our education consultant to discuss your academic background, interests, budget, and target countries. We'll give you honest advice and a clear roadmap.</div></div></div>
+      <div class="sv-timeline-item"><div class="sv-tl-num">02</div><div class="sv-tl-content"><div class="sv-tl-title">University Shortlisting & Application</div><div class="sv-tl-desc">We shortlist 3–5 universities and prepare your full application package — SOP, CV, recommendation letters, and academic documents.</div></div></div>
+      <div class="sv-timeline-item"><div class="sv-tl-num">03</div><div class="sv-tl-content"><div class="sv-tl-title">Admission & Visa Processing</div><div class="sv-tl-desc">Once admitted, we handle your student visa application end-to-end — document collection, embassy appointment, and interview coaching.</div></div></div>
+      <div class="sv-timeline-item"><div class="sv-tl-num" style="background:linear-gradient(135deg,#4ade80,#16a34a);box-shadow:0 0 0 4px #080b12,0 0 0 6px rgba(74,222,128,0.25)">✓</div><div class="sv-tl-content"><div class="sv-tl-title">Departure & Ongoing Support</div><div class="sv-tl-desc">We assist with accommodation, travel arrangements, and continue supporting you even after you've arrived at your destination.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="sv-requirements">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="sv-section-tag" style="justify-content:center">Documents Needed</div>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em">General Requirements</h2>
+      <p style="color:rgba(255,255,255,0.42);margin-top:12px;max-width:560px;margin-left:auto;margin-right:auto">Specific requirements vary by country — we'll guide you through exactly what's needed for your destination.</p>
+    </div>
+    <div class="sv-req-grid">
+      <div class="sv-req-item"><div class="sv-req-num">01</div><div><div class="sv-req-title">Valid Passport</div><div class="sv-req-desc">Valid for at least 6 months beyond your study period with blank pages</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">02</div><div><div class="sv-req-title">University Acceptance Letter</div><div class="sv-req-desc">Official offer/acceptance letter from your chosen university</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">03</div><div><div class="sv-req-title">Academic Transcripts</div><div class="sv-req-desc">Certified copies of all previous academic certificates and results</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">04</div><div><div class="sv-req-title">Language Proficiency</div><div class="sv-req-desc">IELTS/TOEFL/DELF score meeting minimum requirements of your program</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">05</div><div><div class="sv-req-title">Financial Proof</div><div class="sv-req-desc">Bank statements showing sufficient funds for tuition and living</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">06</div><div><div class="sv-req-title">Statement of Purpose</div><div class="sv-req-desc">Compelling essay explaining your academic goals and intentions</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">07</div><div><div class="sv-req-title">Medical Certificate</div><div class="sv-req-desc">Health clearance from a certified medical practitioner</div></div></div>
+      <div class="sv-req-item"><div class="sv-req-num">08</div><div><div class="sv-req-title">Travel Insurance</div><div class="sv-req-desc">Comprehensive health and travel coverage for your full study period</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sv-cta">
+  <div class="container" style="position:relative;z-index:2">
+    <h2 style="font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:white;letter-spacing:-0.03em;margin-bottom:16px">Ready to Study Abroad?</h2>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.48);margin-bottom:40px">Join 5,000+ students who achieved their academic dreams with Rama Travels.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html#appointment" class="sv-btn-primary"><i class="fas fa-graduation-cap"></i> Get Free Consultation</a>
+      <a href="work-visa.html" class="sv-btn-outline">Explore Work Visas</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><img src="logo.webp" alt="Rama Travels Logo"></div><p>Rwanda's leading travel and education consultancy.</p><div class="footer-social"><a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a><a href="#" class="social-link"><i class="fab fa-instagram"></i></a><a href="https://wa.me/250788000000" class="social-link"><i class="fab fa-whatsapp"></i></a></div></div>
+    <div><h4 class="footer-col-title">Visa Services</h4><ul class="footer-links"><li><a href="study-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Study Visa</a></li><li><a href="work-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Work Visa</a></li><li><a href="tourist-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Tourist Visa</a></li></ul></div>
+    <div><h4 class="footer-col-title">Other Services</h4><ul class="footer-links"><li><a href="tours.html"><i class="fas fa-chevron-right fa-xs"></i> Tours & Travel</a></li><li><a href="book-flight.html"><i class="fas fa-chevron-right fa-xs"></i> Flight Booking</a></li><li><a href="contact.html"><i class="fas fa-chevron-right fa-xs"></i> Contact Us</a></li></ul></div>
+    <div><h4 class="footer-col-title">Contact Us</h4><div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-phone fa-sm"></i></div><div class="footer-contact-text">+250 788 000 000</div></div><div class="footer-contact-item"><div class="footer-contact-icon"><i class="fas fa-envelope fa-sm"></i></div><div class="footer-contact-text">info@ramatravels.com</div></div></div>
+  </div></div></div>
+  <div class="footer-divider"></div>
+  <div class="container"><div class="footer-bottom"><div class="footer-copyright">© 2025 Rama Travels. All rights reserved.</div><div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms</a></div></div></div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<a href="https://wa.me/250788000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="shared.js"></script>
+</body>
+</html>

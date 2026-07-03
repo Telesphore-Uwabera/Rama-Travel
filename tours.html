@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tours & Travel Packages | Rama Travels Rwanda</title>
+  <meta name="description" content="Discover unforgettable safari tours, cultural experiences and travel packages in Rwanda and beyond. Book your dream tour with Rama Travels.">
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+      <ul class="navbar-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item">
+          <span class="nav-link">Visa Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+          <div class="nav-dropdown">
+            <a href="tourist-visa.html"><i class="fas fa-passport fa-fw" style="margin-right:8px;"></i>Tourist Visa</a>
+            <a href="study-visa.html"><i class="fas fa-graduation-cap fa-fw" style="margin-right:8px;"></i>Study Visa</a>
+            <a href="work-visa.html"><i class="fas fa-briefcase fa-fw" style="margin-right:8px;"></i>Work Visa</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="tours.html" class="nav-link active">Tours</a></li>
+        <li class="nav-item"><a href="book-flight.html" class="nav-link">Book a Flight</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="login.html" class="btn-ghost">Login</a>
+        <a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-nav-link">Home</a>
+  <div class="mobile-nav-link" style="font-weight:600;color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">Visa Assistance</div>
+  <div class="mobile-submenu">
+    <a href="tourist-visa.html">Tourist Visa</a>
+    <a href="study-visa.html">Study Visa</a>
+    <a href="work-visa.html">Work Visa</a>
+  </div>
+  <a href="tours.html" class="mobile-nav-link">Tours</a>
+  <a href="book-flight.html" class="mobile-nav-link">Book a Flight</a>
+  <a href="services.html" class="mobile-nav-link">Services</a>
+  <a href="contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <a href="login.html" class="btn-ghost btn-outline-sm" style="flex:1;text-align:center;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px;font-size:0.88rem;font-weight:600">Login</a>
+    <a href="register.html" class="btn-primary" style="flex:1;text-align:center;justify-content:center">Register</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="page-hero-label">Explore The World</span>
+  <h1 class="page-hero-title">Tours & <span class="gradient-text">Travel Packages</span></h1>
+  <p class="page-hero-subtitle">From Rwanda's breathtaking gorilla safaris to European city tours — discover the world with expert guidance</p>
+  
+</section>
+
+<!-- TOUR CATEGORIES -->
+<section class="section bg-darker">
+  <div class="container">
+    <!-- Filter buttons -->
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:56px">
+      <button class="visa-tab active" onclick="filterTours('all', this)">All Tours</button>
+      <button class="visa-tab" onclick="filterTours('rwanda', this)">Rwanda</button>
+      <button class="visa-tab" onclick="filterTours('africa', this)">Africa</button>
+      <button class="visa-tab" onclick="filterTours('europe', this)">Europe</button>
+      <button class="visa-tab" onclick="filterTours('asia', this)">Asia</button>
+    </div>
+
+    <div class="tours-grid" id="toursGrid">
+      <!-- Rwanda Gorilla Trekking -->
+      <div class="tour-card reveal delay-1" data-category="rwanda">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(5,150,105,0.4),rgba(17,24,39,0.9))">
+            <i class="fas fa-mountain" style="font-size:3rem;color:rgba(52,211,153,0.6)"></i>
+            <span>Volcanoes National Park</span>
+          </div>
+          <span class="tour-card-badge">Best Seller</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Rwanda Gorilla Trekking</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 3 Days</span>
+            <span><i class="fas fa-users"></i> Max 8 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Volcanoes NP</span>
+          </div>
+          <p class="tour-card-desc">An extraordinary encounter with mountain gorillas in their natural habitat. Includes guided trekking, accommodation, and all meals in Volcanoes National Park.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$1,850 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rwanda Cultural Tour -->
+      <div class="tour-card reveal delay-2" data-category="rwanda">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(127,29,29,0.5),rgba(17,24,39,0.9))">
+            <i class="fas fa-landmark" style="font-size:3rem;color:rgba(252,165,165,0.6)"></i>
+            <span>Kigali Cultural Tour</span>
+          </div>
+          <span class="tour-card-badge">Popular</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Kigali Cultural Experience</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 5 Days</span>
+            <span><i class="fas fa-users"></i> Max 15 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Kigali & Beyond</span>
+          </div>
+          <p class="tour-card-desc">Immerse yourself in Rwanda's vibrant culture, history, and stunning landscapes. Visit genocide memorials, traditional villages, and local markets.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$950 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Akagera Safari -->
+      <div class="tour-card reveal delay-3" data-category="rwanda africa">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(245,158,11,0.3),rgba(17,24,39,0.9))">
+            <i class="fas fa-paw" style="font-size:3rem;color:rgba(251,191,36,0.6)"></i>
+            <span>Akagera National Park</span>
+          </div>
+          <span class="tour-card-badge">Wildlife</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Akagera Wildlife Safari</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 4 Days</span>
+            <span><i class="fas fa-users"></i> Max 12 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Akagera NP</span>
+          </div>
+          <p class="tour-card-desc">Experience the Big Five in Rwanda's premier savannah national park. Game drives, boat safaris, and luxury tented camp accommodation included.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$1,200 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Europe 15-Day Tour -->
+      <div class="tour-card reveal delay-1" data-category="europe">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(17,24,39,0.9))">
+            <i class="fas fa-city" style="font-size:3rem;color:rgba(147,197,253,0.6)"></i>
+            <span>Paris • Rome • Amsterdam</span>
+          </div>
+          <span class="tour-card-badge">Premium</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Europe Grand Tour</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 15 Days</span>
+            <span><i class="fas fa-users"></i> Max 20 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> 5 Countries</span>
+          </div>
+          <p class="tour-card-desc">Experience the best of Europe — Paris, Rome, Amsterdam, Barcelona and Prague. Includes flights, 4-star hotels, guided tours, and all major entrance fees.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$3,500 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kenya Safari -->
+      <div class="tour-card reveal delay-2" data-category="africa">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(180,83,9,0.4),rgba(17,24,39,0.9))">
+            <i class="fas fa-horse" style="font-size:3rem;color:rgba(253,186,116,0.6)"></i>
+            <span>Maasai Mara, Kenya</span>
+          </div>
+          <span class="tour-card-badge">Luxury</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Kenya Maasai Mara Safari</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 7 Days</span>
+            <span><i class="fas fa-users"></i> Max 10 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Nairobi & Mara</span>
+          </div>
+          <p class="tour-card-desc">Witness the Great Migration and explore Kenya's iconic savannah. Luxury lodge accommodation, daily game drives, and bush dinners under the stars.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$2,800 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dubai & UAE -->
+      <div class="tour-card reveal delay-3" data-category="asia">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(202,138,4,0.3),rgba(17,24,39,0.9))">
+            <i class="fas fa-mosque" style="font-size:3rem;color:rgba(253,224,71,0.6)"></i>
+            <span>Dubai & Abu Dhabi, UAE</span>
+          </div>
+          <span class="tour-card-badge">Exotic</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Dubai & UAE Discovery</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 8 Days</span>
+            <span><i class="fas fa-users"></i> Max 20 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Dubai & Abu Dhabi</span>
+          </div>
+          <p class="tour-card-desc">Experience the glamour of Dubai — Burj Khalifa, desert safaris, gold souk, and Abu Dhabi's Sheikh Zayed Mosque. Luxury hotels and full-board meals.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$2,200 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zanzibar Beach -->
+      <div class="tour-card reveal delay-1" data-category="africa">
+        <div class="tour-card-img">
+          <div class="tour-img-placeholder" style="background:linear-gradient(135deg,rgba(14,165,233,0.35),rgba(17,24,39,0.9))">
+            <i class="fas fa-umbrella-beach" style="font-size:3rem;color:rgba(125,211,252,0.6)"></i>
+            <span>Zanzibar, Tanzania</span>
+          </div>
+          <span class="tour-card-badge">Relaxation</span>
+        </div>
+        <div class="tour-card-body">
+          <h3 class="tour-card-title">Zanzibar Island Escape</h3>
+          <div class="tour-card-meta">
+            <span><i class="fas fa-clock"></i> 6 Days</span>
+            <span><i class="fas fa-users"></i> Max 16 People</span>
+            <span><i class="fas fa-map-marker-alt"></i> Stone Town & Beaches</span>
+          </div>
+          <p class="tour-card-desc">Unwind on pristine white-sand beaches, explore historic Stone Town, and enjoy spice farm tours on Tanzania's iconic island paradise.</p>
+          <div class="tour-card-footer">
+            <div class="tour-price">$1,650 <span>/ person</span></div>
+            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM TOUR CTA -->
+<section class="section" style="background:transparent">
+  <div class="container">
+    <div style="background:rgba(255,255,255,0.02);backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,0.05);border-radius:32px;padding:64px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,0.2)">
+      <div class="section-label reveal" style="justify-content:center">Custom Package</div>
+      <h2 class="section-title reveal delay-1" style="margin-bottom:16px">Can't Find Your Dream Tour?</h2>
+      <p style="color:var(--text-muted);font-size:1rem;max-width:560px;margin:0 auto 40px;line-height:1.7" class="reveal delay-2">
+        We create fully customized travel packages tailored to your dates, budget, and interests. Tell us your dream destination and we'll make it happen.
+      </p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="reveal delay-3">
+        <a href="contact.html" class="btn-primary btn-primary-lg">
+          <i class="fas fa-magic"></i> Request Custom Tour
+        </a>
+        <a href="tel:+250788000000" class="btn-outline">
+          <i class="fas fa-phone"></i> Call Us Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section section">
+  <div class="container cta-content">
+    <h2 class="cta-title reveal">Ready for Your Adventure?</h2>
+    <p class="cta-subtitle reveal delay-1">Book your dream tour today and let Rama Travels handle every detail for an unforgettable experience.</p>
+    <div class="cta-buttons reveal delay-2">
+      <a href="contact.html" class="btn-white"><i class="fas fa-calendar-check"></i> Book a Consultation</a>
+      <a href="book-flight.html" class="btn-outline">Book a Flight</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><img src="logo.webp" alt="Rama Travels Logo"></div>
+          <p>Rwanda's leading travel and education consultancy. We help individuals and families achieve their international ambitions.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/250788000000" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="study-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Study Abroad</a></li>
+            <li><a href="work-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Work Abroad</a></li>
+            <li><a href="tourist-visa.html"><i class="fas fa-chevron-right fa-xs"></i> Tourist Visa</a></li>
+            <li><a href="tours.html"><i class="fas fa-chevron-right fa-xs"></i> Tourism & Travel</a></li>
+            <li><a href="book-flight.html"><i class="fas fa-chevron-right fa-xs"></i> Flight Booking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right fa-xs"></i> Home</a></li>
+            <li><a href="services.html"><i class="fas fa-chevron-right fa-xs"></i> All Services</a></li>
+            <li><a href="tours.html"><i class="fas fa-chevron-right fa-xs"></i> Tour Packages</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right fa-xs"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i class="fas fa-map-marker-alt fa-sm"></i></div>
+            <div class="footer-contact-text">KG 123 Street, Kigali, Rwanda</div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i class="fas fa-phone fa-sm"></i></div>
+            <div class="footer-contact-text">+250 788 000 000</div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon"><i class="fas fa-envelope fa-sm"></i></div>
+            <div class="footer-contact-text">info@ramatravels.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 Rama Travels. All rights reserved.</div>
+      <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<a href="https://wa.me/250788000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+
+<script src="shared.js"></script>
+</body>
+</html>
