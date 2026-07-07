@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently asked questions about Rama Travels Rwanda – visa processing, study abroad, work abroad, tours, flight booking, and payments.">
+  <meta name="keywords" content="Rama Travels FAQ, visa questions Rwanda, study abroad FAQ, work visa FAQ, travel agency Kigali">
+  <meta name="author" content="Rama Travels">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>FAQ | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap">
+  <style>
+    .faq-search-wrap {
+      max-width: 600px; margin: 0 auto 60px;
+      position: relative;
+    }
+    .faq-search-wrap input {
+      width: 100%; padding: 18px 20px 18px 52px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; color: white;
+      font-size: 1rem; font-family: inherit; outline: none;
+      transition: all 0.3s;
+    }
+    .faq-search-wrap input:focus { border-color: rgba(239,68,68,0.5); background: rgba(255,255,255,0.06); }
+    .faq-search-wrap i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.3); font-size: 1rem; }
+    .faq-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; justify-content: center; }
+    .faq-tab {
+      padding: 10px 22px; border-radius: 100px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: rgba(255,255,255,0.6); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .faq-tab:hover { background: rgba(255,255,255,0.08); color: white; }
+    .faq-tab.active { background: rgba(127,29,29,0.2); border-color: rgba(252,165,165,0.3); color: #fca5a5; }
+    .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .faq-item.active { border-color: rgba(239,68,68,0.25); }
+    .faq-item.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <style>
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 28px; cursor: pointer;
+      font-size: 0.95rem; font-weight: 600; color: white;
+      gap: 16px; user-select: none;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: #fca5a5; }
+    .faq-icon {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: rgba(127,29,29,0.2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fca5a5; font-size: 0.9rem; transition: transform 0.3s;
+    }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .faq-answer-inner {
+      padding: 0 28px 24px;
+      font-size: 0.9rem; color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 18px;
+    }
+    .no-results { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.4); font-size: 0.9rem; display: none; }
+    .faq-cta-section {
+      text-align: center; padding: 80px 0;
+      background: rgba(127,29,29,0.06);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .faq-cta-section h2 { font-size: 2rem; font-weight: 800; color: white; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .faq-cta-section p { color: rgba(255,255,255,0.55); font-size: 0.95rem; margin-bottom: 32px; }
+    .faq-count-badge {
+      display: inline-block; padding: 2px 10px;
+      background: rgba(127,29,29,0.3); border-radius: 100px;
+      font-size: 0.7rem; color: #fca5a5; font-weight: 700;
+      margin-left: 6px; vertical-align: middle;
+    }
+    @media (max-width: 600px) {
+      .faq-question { padding: 18px 20px; font-size: 0.88rem; }
+      .faq-answer-inner { padding: 0 20px 20px; padding-top: 14px; }
+    }
+  </style>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+      <ul class="navbar-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-item">
+          <span class="nav-link">Visa Assistance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+          <div class="nav-dropdown">
+            <a href="tourist-visa.html"><i class="fas fa-passport fa-fw" style="margin-right:8px;"></i>Tourist Visa</a>
+            <a href="study-visa.html"><i class="fas fa-graduation-cap fa-fw" style="margin-right:8px;"></i>Study Visa</a>
+            <a href="work-visa.html"><i class="fas fa-briefcase fa-fw" style="margin-right:8px;"></i>Work Visa</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="tours.html" class="nav-link">Tours</a></li>
+        <li class="nav-item"><a href="book-flight.html" class="nav-link">Book a Flight</a></li>
+        <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+        <li class="nav-item">
+          <span class="nav-link active">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+          <div class="nav-dropdown">
+            <a href="faq.html"><i class="fas fa-question-circle fa-fw" style="margin-right:8px;"></i>FAQ</a>
+            <a href="travel-insurance.html"><i class="fas fa-shield-alt fa-fw" style="margin-right:8px;"></i>Travel Insurance</a>
+            <a href="hotel-booking.html"><i class="fas fa-hotel fa-fw" style="margin-right:8px;"></i>Hotel Booking</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="login.html" class="btn-ghost">Login</a>
+        <a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-nav-link">Home</a>
+  <div class="mobile-nav-link" style="font-weight:600;color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">Visa Assistance</div>
+  <div class="mobile-submenu">
+    <a href="tourist-visa.html">Tourist Visa</a>
+    <a href="study-visa.html">Study Visa</a>
+    <a href="work-visa.html">Work Visa</a>
+  </div>
+  <a href="tours.html" class="mobile-nav-link">Tours</a>
+  <a href="book-flight.html" class="mobile-nav-link">Book a Flight</a>
+  <a href="services.html" class="mobile-nav-link">Services</a>
+  <div class="mobile-nav-link" style="font-weight:600;color:rgba(255,255,255,0.5);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px">More Services</div>
+  <div class="mobile-submenu">
+    <a href="faq.html">FAQ</a>
+    <a href="travel-insurance.html">Travel Insurance</a>
+    <a href="hotel-booking.html">Hotel Booking</a>
+  </div>
+  <a href="contact.html" class="mobile-nav-link">Contact</a>
+  <div class="mobile-menu-actions">
+    <a href="login.html" class="btn-ghost btn-outline-sm" style="flex:1;text-align:center;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px;font-size:0.88rem;font-weight:600">Login</a>
+    <a href="register.html" class="btn-primary" style="flex:1;text-align:center;justify-content:center">Register</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero-faq" style="background-image:linear-gradient(180deg,rgba(17,24,39,0.85),rgba(17,24,39,0.6)),url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1800&q=82');background-size:cover;background-position:center;">
+  <span class="page-hero-label">Help Center</span>
+  <h1 class="page-hero-title">Frequently Asked <span class="gradient-text">Questions</span></h1>
+  <p class="page-hero-subtitle">Everything you need to know about our services — answered clearly and honestly.</p>
+</section>
+
+<!-- FAQ MAIN SECTION -->
+<section class="section" style="padding:100px 0">
+  <div class="container">
+
+    <!-- Search Bar -->
+    <div class="faq-search-wrap reveal">
+      <i class="fas fa-search"></i>
+      <input type="text" id="faqSearch" placeholder="Search questions about visas, travel, payments..." autocomplete="off">
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="faq-tabs reveal delay-1">
+      <button class="faq-tab active" data-filter="all">All Questions</button>
+      <button class="faq-tab" data-filter="visa">Visa &amp; Immigration</button>
+      <button class="faq-tab" data-filter="study">Study Abroad</button>
+      <button class="faq-tab" data-filter="work">Work Abroad</button>
+      <button class="faq-tab" data-filter="tours">Tours &amp; Travel</button>
+      <button class="faq-tab" data-filter="flight">Flight Booking</button>
+      <button class="faq-tab" data-filter="account">Account &amp; Payments</button>
+    </div>
+
+    <!-- FAQ Accordion List -->
+    <div class="faq-list reveal delay-2">
+
+      <!-- ── VISA & IMMIGRATION ── -->
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How long does visa processing take?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Processing times vary by destination and visa type. Tourist visas typically take 5–15 business days, Schengen visas 10–20 business days, and US/UK/Canada visas can take 4–12 weeks. We submit your application as soon as your file is complete and keep you updated at every stage. We also offer expedited processing for urgent travel needs — ask us about rush-file services.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What documents do I need for a Schengen visa?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">A standard Schengen visa file includes: a valid passport (minimum 6 months validity beyond travel dates), two recent passport photos, a completed application form, travel itinerary and confirmed flight bookings, hotel reservations, travel insurance covering at least €30,000, proof of sufficient funds (bank statements for the last 3–6 months), employment letter or proof of business, and Rwanda exit re-entry permit if applicable. We provide you with a detailed, country-specific checklist during your consultation.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What documents are required for a tourist visa?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Requirements vary by destination, but typically include: valid passport (6+ months validity), completed application form, passport photos, bank statements (last 3 months), flight itinerary, hotel bookings, travel insurance, and proof of employment or enrollment. Use our <a href="document-checklist.html" style="color:#fca5a5">Document Checklist Tool</a> for a complete country-specific list.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What happens if my visa is rejected?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">A rejection is not the end. We analyze the refusal reason and help you strengthen your application before reapplying. Common reasons include insufficient financial proof, incomplete documentation, or unclear travel purpose — all of which we help you address. Our success rate after re-application is over 85%.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do I need to visit the embassy myself?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">For many visas, biometrics and an in-person interview are required (USA, UK, Canada, Schengen). We book your embassy appointment, prepare you thoroughly with mock interview sessions, and accompany you if needed. For some destinations (UAE, Rwanda, Kenya), visa-on-arrival or e-visa options exist and no embassy visit is required.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="visa">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How much do your visa services cost?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Our service fees depend on the visa type and complexity. We are fully transparent — government/embassy fees are separate from our consultancy fee. Contact us for a detailed quote. There are NO hidden charges: we quote everything upfront before you commit to anything.</div>
+        </div>
+      </div>
+
+      <!-- ── STUDY ABROAD ── -->
+      <div class="faq-item" data-category="study">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What IELTS score do I need to study abroad?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Requirements vary by university and program. For undergraduate programs, most UK/Canada/Australia universities require IELTS 6.0–6.5. For postgraduate programs, 6.5–7.0 is typical. Some universities accept TOEFL, Duolingo, or PTE as alternatives. We help you target universities that match your current score and also offer IELTS preparation support.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="study">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I get a scholarship to study abroad?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes — and we actively help you find and apply for scholarships. Rwanda students have successfully accessed DAAD (Germany), Eiffel (France), Commonwealth (UK), Chevening (UK), CSC (China), and university-specific scholarships. We identify opportunities that match your profile and guide you through competitive application processes.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="study">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How long does the university admission process take?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Typically 1–4 months for admission, plus 4–8 weeks for student visa processing. We recommend starting at least 6 months before your intended start date. Some programs have annual intakes (September), while others accept students in January or April. We plan your timeline carefully to meet all deadlines.</div>
+        </div>
+      </div>
+
+      <!-- ── WORK ABROAD ── -->
+      <div class="faq-item" data-category="work">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Which countries offer the most work opportunities?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Canada (healthcare, IT, engineering), Germany (nursing, manufacturing, tech), UK (healthcare, finance, education), UAE (hospitality, construction, retail), and Australia (trades, healthcare) are the most active markets for Rwandan professionals. We have established employer networks in all these destinations.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="work">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do I need a job offer before applying for a work visa?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Most work visas require an employer sponsorship or job offer — yes. However, Canada's Express Entry, Germany's Job Seeker Visa, and some skill-based pathways allow you to enter and find work after arrival. Our job placement team actively connects qualified candidates with employers before visa application.</div>
+        </div>
+      </div>
+
+      <!-- ── TOURS & TRAVEL ── -->
+      <div class="faq-item" data-category="tours">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is included in your tour packages?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Our tour packages typically include accommodation, ground transport, professional guide, entrance fees, and daily breakfast. International flights and travel insurance are usually quoted separately so you can choose your preferred options. All inclusions are clearly listed for each package — no hidden costs.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="tours">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I customize a tour package?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely — and this is one of our strengths. We build fully custom itineraries based on your preferred destinations, dates, budget, group size, and interests. Solo travelers, families, couples, and corporate groups all receive tailored packages. <a href="contact.html" style="color:#fca5a5">Contact us</a> to start planning your custom trip.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="tours">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What is your cancellation policy?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Cancellations made 30+ days before departure: full refund minus 10% admin fee. 15–29 days: 50% refund. Less than 14 days: no refund on tour cost, but we help you recover any refundable airline and accommodation costs. We strongly recommend travel insurance to protect your investment against unforeseen cancellations.</div>
+        </div>
+      </div>
+
+      <!-- ── FLIGHT BOOKING ── -->
+      <div class="faq-item" data-category="flight">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I book a flight through Rama Travels?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Use our <a href="book-flight.html" style="color:#fca5a5">flight search tool</a> to request your preferred route, dates, and cabin class. If you're logged in, your request goes directly to our booking team who will confirm within 2 hours with the best available fares. Alternatively, call or WhatsApp us directly for immediate assistance.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="flight">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I change or cancel my flight after booking?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Changes and cancellations are subject to airline policy. We clearly communicate fare conditions (flexible, semi-flexible, or non-refundable) before you confirm. Our team handles all change requests and assists with rebooking. We recommend flexible fares for business travel and travelers with uncertain schedules.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="flight">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer group flight discounts?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes — groups of 10 or more passengers qualify for negotiated group fares, which are typically 15–30% lower than individual booking prices. We handle all logistics including seat blocking, group check-in coordination, and name changes. Contact our flight team at least 3 months before travel for the best group rates.</div>
+        </div>
+      </div>
+
+      <!-- ── ACCOUNT & PAYMENTS ── -->
+      <div class="faq-item" data-category="account">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What payment methods do you accept?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">We accept: Mobile Money (MTN MoMo, Airtel Money), bank transfers (local and international), cash at our Kigali office, and debit/credit cards. For international clients, we accept SWIFT transfers and Western Union. All payments are receipted and fully documented. We never ask for payment outside of official channels.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Is my personal information safe with Rama Travels?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Yes. We take data security seriously. Your documents and personal data are stored securely and only shared with embassies or relevant authorities as required for your application. We never sell or share your data with third parties for marketing. Your account password is encrypted and we use HTTPS across our platform.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I track the status of my application?</span>
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Log in to your <a href="dashboard.html" style="color:#fca5a5">client dashboard</a> to track all your applications and bookings in real time. You'll also receive email and SMS notifications whenever your status changes. Your assigned advisor is available via WhatsApp for direct updates during business hours.</div>
+        </div>
+      </div>
+
+    </div><!-- /faq-list -->
+
+    <div class="no-results" id="noResults">
+      <i class="fas fa-search" style="font-size:2.5rem;margin-bottom:12px;opacity:0.2;display:block"></i>
+      No questions match your search. <a href="contact.html" style="color:#fca5a5">Ask us directly →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- STILL HAVE QUESTIONS CTA -->
+<section class="faq-cta-section">
+  <div class="container">
+    <h2>Still Have Questions?</h2>
+    <p>Our expert team is available Monday–Friday 8AM–6PM and Saturday 9AM–3PM.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;font-weight:700;border-radius:12px;text-decoration:none;font-size:0.92rem;transition:all 0.3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        <i class="fas fa-envelope"></i> Send Us a Message
+      </a>
+      <a href="https://wa.me/250788000000" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25d366;font-weight:700;border-radius:12px;text-decoration:none;font-size:0.92rem;transition:all 0.3s" onmouseover="this.style.background='rgba(37,211,102,0.2)'" onmouseout="this.style.background='rgba(37,211,102,0.12)'">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
+      <a href="appointment.html" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);font-weight:700;border-radius:12px;text-decoration:none;font-size:0.92rem;transition:all 0.3s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.06)'">
+        <i class="fas fa-calendar-check"></i> Book a Consultation
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-top"><div class="container"><div class="footer-grid"></div></div></div></footer>
+
+<script src="shared.js"></script>
+<script>
+// ── Toggle FAQ item ──
+function toggleFaq(questionEl) {
+  const item = questionEl.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('active');
+  // Close all open items
+  document.querySelectorAll('.faq-item.active').forEach(i => {
+    i.classList.remove('active');
+    i.querySelector('.faq-answer').style.maxHeight = null;
+  });
+  if (!isOpen) {
+    item.classList.add('active');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+// ── Category filter ──
+document.querySelectorAll('.faq-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.dataset.filter;
+    filterFaqs(filter, document.getElementById('faqSearch').value);
+  });
+});
+
+// ── Search filter ──
+document.getElementById('faqSearch').addEventListener('input', function() {
+  const activeFilter = document.querySelector('.faq-tab.active').dataset.filter;
+  filterFaqs(activeFilter, this.value);
+});
+
+function filterFaqs(category, query) {
+  const items = document.querySelectorAll('.faq-item');
+  const q = query.trim().toLowerCase();
+  let visible = 0;
+  items.forEach(item => {
+    const catMatch = category === 'all' || item.dataset.category === category;
+    const textMatch = !q || item.textContent.toLowerCase().includes(q);
+    const show = catMatch && textMatch;
+    item.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// ── Keyboard shortcut: press / to focus search ──
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('faqSearch').focus();
+  }
+});
+</script>
+</body>
+</html>

@@ -128,6 +128,8 @@
       <div class="hero-bg-slide slide-2"></div>
       <div class="hero-bg-slide slide-3"></div>
     </div>
+    <!-- 30% dark overlay -->
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.3);z-index:1;"></div>
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-orb hero-orb-3"></div>
@@ -152,7 +154,7 @@
 
       <!-- CTA Buttons -->
       <div class="hero-cta reveal delay-3">
-        <a href="contact.html" class="btn-primary btn-primary-lg">
+        <a href="javascript:void(0)" onclick="openBookingModal('tourist_visa')" class="btn-primary btn-primary-lg">
           <i class="fas fa-comments"></i> Get Free Consultation
         </a>
         <a href="services.html" class="btn-outline">
@@ -244,7 +246,7 @@
 
     <div class="visual-journeys-grid">
       <a href="study-visa.html" class="visual-journey-card reveal delay-1" data-tilt-card>
-        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1100&q=82" alt="International university campus for study abroad" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1100&q=82" alt="International university campus for study abroad" loading="lazy">
         <div class="visual-journey-content">
           <span>Admissions + Visa</span>
           <h3>Study Abroad</h3>
@@ -400,6 +402,212 @@
           Book a Flight <i class="fas fa-arrow-right fa-sm"></i>
         </a>
       </div>
+
+      <!-- Hotel & Accommodation -->
+      <div class="service-card service-card-premium reveal delay-1">
+        <div class="service-card-icon">
+          <i class="fas fa-hotel"></i>
+        </div>
+        <h3 class="service-card-title">Hotel & Accommodation</h3>
+        <p class="service-card-desc">Handpicked hotels and accommodation worldwide with the best rates and 24/7 support for a seamless stay.</p>
+        <ul class="service-features">
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Handpicked Hotels
+          </li>
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Best Rates Guaranteed
+          </li>
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            24/7 Support
+          </li>
+        </ul>
+        <a href="hotel-booking.html" class="service-link">
+          Book Hotels <i class="fas fa-arrow-right fa-sm"></i>
+        </a>
+      </div>
+
+      <!-- Travel Insurance -->
+      <div class="service-card service-card-premium reveal delay-2">
+        <div class="service-card-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3 class="service-card-title">Travel Insurance</h3>
+        <p class="service-card-desc">Comprehensive travel insurance plans protecting you from medical emergencies, trip cancellations, and baggage loss.</p>
+        <ul class="service-features">
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Medical Coverage
+          </li>
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Trip Cancellation
+          </li>
+          <li class="feature-item">
+            <svg class="feature-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            Baggage Protection
+          </li>
+        </ul>
+        <a href="travel-insurance.html" class="service-link">
+          Get Covered <i class="fas fa-arrow-right fa-sm"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLS & RESOURCES ===== -->
+<section class="section bg-darker" style="padding:80px 0">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label reveal">Planning Tools</div>
+      <h2 class="section-title reveal delay-1">Tools & Resources</h2>
+      <p class="section-subtitle reveal delay-2">Everything you need to plan your journey confidently</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div class="service-card service-card-premium reveal delay-1" style="padding:36px 28px;text-align:center">
+        <div class="service-card-icon" style="margin:0 auto 20px"><i class="fas fa-file-alt"></i></div>
+        <h3 class="service-card-title">Document Checklist</h3>
+        <p class="service-card-desc" style="margin-bottom:24px">Interactive tool showing exactly what documents you need for your visa application.</p>
+        <a href="document-checklist.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:10px;font-size:0.88rem">Open Tool <i class="fas fa-arrow-right fa-sm"></i></a>
+      </div>
+      <div class="service-card service-card-premium reveal delay-2" style="padding:36px 28px;text-align:center">
+        <div class="service-card-icon" style="margin:0 auto 20px"><i class="fas fa-calendar-check"></i></div>
+        <h3 class="service-card-title">Book Appointment</h3>
+        <p class="service-card-desc" style="margin-bottom:24px">Schedule a free consultation with one of our expert advisors at your convenience.</p>
+        <a href="appointment.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:10px;font-size:0.88rem">Book Now <i class="fas fa-arrow-right fa-sm"></i></a>
+      </div>
+      <div class="service-card service-card-premium reveal delay-3" style="padding:36px 28px;text-align:center">
+        <div class="service-card-icon" style="margin:0 auto 20px"><i class="fas fa-question-circle"></i></div>
+        <h3 class="service-card-title">FAQs</h3>
+        <p class="service-card-desc" style="margin-bottom:24px">Find quick answers to all your questions about visas, travel, tours, and payments.</p>
+        <a href="faq.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:10px;font-size:0.88rem">Browse FAQ <i class="fas fa-arrow-right fa-sm"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLS & RESOURCES ===== -->
+<section class="section bg-darker">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label reveal">Free Tools</div>
+      <h2 class="section-title reveal delay-1">Tools & Resources</h2>
+      <p class="section-subtitle reveal delay-2">Everything you need to plan, prepare, and apply — in one place</p>
+    </div>
+    <div class="tools-grid">
+
+      <!-- Document Checklist -->
+      <a href="document-checklist.html" style="text-decoration:none;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px 28px;text-align:center;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:14px" class="reveal delay-1" onmouseover="this.style.borderColor='rgba(239,68,68,0.35)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+        <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(127,29,29,0.25),rgba(239,68,68,0.12));border:1px solid rgba(252,165,165,0.15);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fca5a5"><i class="fas fa-file-alt"></i></div>
+        <div>
+          <div style="font-size:1rem;font-weight:800;color:white;margin-bottom:6px">Document Checklist</div>
+          <div style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6">Interactive per-country visa document requirements. Know exactly what you need before you apply.</div>
+        </div>
+        <span style="font-size:0.8rem;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:6px;margin-top:4px">Open Tool <i class="fas fa-arrow-right fa-xs"></i></span>
+      </a>
+
+      <!-- Book Appointment -->
+      <a href="appointment.html" style="text-decoration:none;background:rgba(127,29,29,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:20px;padding:32px 28px;text-align:center;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;overflow:hidden" class="reveal delay-2" onmouseover="this.style.borderColor='rgba(239,68,68,0.45)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(239,68,68,0.2)';this.style.transform='translateY(0)'">
+        <div style="position:absolute;top:12px;right:12px;padding:3px 10px;background:linear-gradient(135deg,#7f1d1d,#ef4444);border-radius:100px;font-size:0.68rem;font-weight:700;color:white">FREE</div>
+        <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#7f1d1d,#ef4444);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 8px 24px rgba(127,29,29,0.4)"><i class="fas fa-calendar-check"></i></div>
+        <div>
+          <div style="font-size:1rem;font-weight:800;color:white;margin-bottom:6px">Book Appointment</div>
+          <div style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6">Schedule a free 1-on-1 consultation with an expert advisor. Choose your date and time slot.</div>
+        </div>
+        <span style="font-size:0.8rem;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:6px;margin-top:4px">Schedule Now <i class="fas fa-arrow-right fa-xs"></i></span>
+      </a>
+
+      <!-- FAQ -->
+      <a href="faq.html" style="text-decoration:none;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px 28px;text-align:center;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;gap:14px" class="reveal delay-3" onmouseover="this.style.borderColor='rgba(239,68,68,0.35)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
+        <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,rgba(96,165,250,0.2),rgba(96,165,250,0.08));border:1px solid rgba(96,165,250,0.2);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#60a5fa"><i class="fas fa-question-circle"></i></div>
+        <div>
+          <div style="font-size:1rem;font-weight:800;color:white;margin-bottom:6px">FAQ</div>
+          <div style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6">30+ answered questions on visas, study, tours, flights, and payments. Search instantly.</div>
+        </div>
+        <span style="font-size:0.8rem;font-weight:700;color:#60a5fa;display:flex;align-items:center;gap:6px;margin-top:4px">Browse FAQ <i class="fas fa-arrow-right fa-xs"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURRENCY CONVERTER ===== -->
+<section class="section" style="padding:60px 0">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:24px;padding:40px 44px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(127,29,29,0.25),rgba(239,68,68,0.12));border:1px solid rgba(252,165,165,0.15);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fca5a5;flex-shrink:0"><i class="fas fa-exchange-alt"></i></div>
+        <div>
+          <h2 style="font-size:1.3rem;font-weight:800;color:white;margin:0;letter-spacing:-0.02em">Currency Converter</h2>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);margin:3px 0 0">Estimate travel costs in your destination currency</p>
+        </div>
+        <div style="margin-left:auto;font-size:0.72rem;color:rgba(255,255,255,0.3);text-align:right">Rates updated daily<br><span id="ccRateDate" style="color:rgba(255,255,255,0.2)"></span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end;margin-bottom:20px">
+        <!-- Amount + From -->
+        <div>
+          <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Amount</label>
+          <div style="display:flex;gap:0">
+            <input id="ccAmount" type="number" value="1000" min="0" step="any"
+              style="flex:1;padding:13px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-right:none;border-radius:10px 0 0 10px;color:white;font-size:1rem;font-weight:700;font-family:inherit;outline:none;transition:border-color 0.2s"
+              oninput="convertCurrency()" onfocus="this.style.borderColor='rgba(239,68,68,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+            <select id="ccFrom" onchange="convertCurrency()"
+              style="padding:13px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:0 10px 10px 0;color:white;font-family:inherit;font-size:0.88rem;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;min-width:80px;text-align:center">
+              <option value="USD">USD $</option>
+              <option value="RWF" selected>RWF Fr</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="CAD">CAD $</option>
+              <option value="AUD">AUD $</option>
+              <option value="AED">AED د.إ</option>
+              <option value="KES">KES KSh</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Swap button -->
+        <button onclick="swapCurrencies()" title="Swap currencies"
+          style="width:44px;height:44px;background:rgba(127,29,29,0.2);border:1px solid rgba(252,165,165,0.2);border-radius:50%;color:#fca5a5;font-size:1rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;margin-bottom:2px"
+          onmouseover="this.style.background='rgba(127,29,29,0.4)';this.style.transform='rotate(180deg)'" onmouseout="this.style.background='rgba(127,29,29,0.2)';this.style.transform='rotate(0)'">
+          <i class="fas fa-right-left"></i>
+        </button>
+
+        <!-- To -->
+        <div>
+          <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px">Convert To</label>
+          <select id="ccTo" onchange="convertCurrency()"
+            style="width:100%;padding:13px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:white;font-family:inherit;font-size:0.88rem;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color 0.2s"
+            onfocus="this.style.borderColor='rgba(239,68,68,0.5)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+            <option value="USD" selected>USD – US Dollar</option>
+            <option value="RWF">RWF – Rwandan Franc</option>
+            <option value="EUR">EUR – Euro</option>
+            <option value="GBP">GBP – British Pound</option>
+            <option value="CAD">CAD – Canadian Dollar</option>
+            <option value="AUD">AUD – Australian Dollar</option>
+            <option value="AED">AED – UAE Dirham</option>
+            <option value="KES">KES – Kenyan Shilling</option>
+            <option value="CNY">CNY – Chinese Yuan</option>
+            <option value="JPY">JPY – Japanese Yen</option>
+            <option value="INR">INR – Indian Rupee</option>
+            <option value="ZAR">ZAR – South African Rand</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div style="background:rgba(127,29,29,0.08);border:1px solid rgba(239,68,68,0.15);border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div>
+          <div id="ccResult" style="font-size:2rem;font-weight:900;color:white;letter-spacing:-0.03em;line-height:1">–</div>
+          <div id="ccRate" style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:6px">Select currencies to convert</div>
+        </div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.3);text-align:right;line-height:1.6">
+          Indicative rates only.<br>Contact us for live travel rates.
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -549,6 +757,67 @@
   </div>
 </section>
 
+<!-- ===== LEAVE A REVIEW ===== -->
+<section class="section bg-darker" style="padding:60px 0">
+  <div class="container" style="max-width:720px">
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="section-label">Your Experience</div>
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:white;margin-top:8px;letter-spacing:-0.02em">Share Your Success Story</h2>
+      <p style="color:rgba(255,255,255,0.45);margin-top:10px;font-size:0.88rem">Helped by Rama Travels? Your review inspires others and helps our team improve.</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px 36px">
+      <div id="reviewFormSuccess" style="display:none;text-align:center;padding:24px 0">
+        <div style="font-size:2.5rem;margin-bottom:12px">⭐</div>
+        <div style="font-size:1rem;font-weight:700;color:white;margin-bottom:6px">Thank you for your review!</div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">It will appear on the site once approved by our team.</div>
+      </div>
+      <form id="reviewForm" onsubmit="submitClientReview(event)">
+        <div class="review-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+          <div>
+            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Your Name *</label>
+            <input id="rvName" required placeholder="Full name" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+          </div>
+          <div>
+            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Service Used *</label>
+            <select id="rvService" required style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+              <option value="">Select service…</option>
+              <option value="study_visa">Study Abroad / Student Visa</option>
+              <option value="work_visa">Work Abroad / Work Visa</option>
+              <option value="tourist_visa">Tourist Visa</option>
+              <option value="tours">Tours & Travel</option>
+              <option value="flight">Flight Booking</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:20px">
+          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Destination / University / Company</label>
+          <input id="rvDest" placeholder="e.g. University of Toronto, Canada" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+        </div>
+        <div style="margin-bottom:20px">
+          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px">Rating *</label>
+          <div id="starRating" style="display:flex;gap:8px">
+            <button type="button" onclick="setRating(1)" data-star="1" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+            <button type="button" onclick="setRating(2)" data-star="2" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+            <button type="button" onclick="setRating(3)" data-star="3" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+            <button type="button" onclick="setRating(4)" data-star="4" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+            <button type="button" onclick="setRating(5)" data-star="5" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+          </div>
+          <input type="hidden" id="rvRating" value="5">
+        </div>
+        <div style="margin-bottom:24px">
+          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Your Review *</label>
+          <textarea id="rvQuote" required rows="4" placeholder="Tell us about your experience with Rama Travels…" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;resize:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'"></textarea>
+        </div>
+        <div id="rvError" style="display:none;padding:10px 14px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;color:#f87171;font-size:0.82rem;margin-bottom:14px"></div>
+        <button type="submit" id="rvBtn" style="width:100%;padding:13px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+          <i class="fas fa-star"></i> Submit Review
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ===== CTA SECTION ===== -->
 <section class="cta-section section">
   <div class="container cta-content">
@@ -556,10 +825,10 @@
     <h2 class="cta-title reveal delay-1">Your Global Adventure Awaits</h2>
     <p class="cta-subtitle reveal delay-2">Join thousands who have achieved their international dreams with Rama Travels. Your journey starts with a single step.</p>
     <div class="cta-buttons reveal delay-3">
-      <a href="contact.html" class="btn-white">
+      <a href="javascript:void(0)" onclick="openBookingModal('tourist_visa')" class="btn-white">
         <i class="fas fa-calendar-check"></i> Get Free Consultation
       </a>
-      <a href="contact.html#appointment" class="btn-outline">
+      <a href="appointment.html" class="btn-outline">
         Book Appointment
       </a>
     </div>
@@ -748,63 +1017,223 @@
 
   document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
 
-  // ===== TESTIMONIALS =====
-  const testimonials = [
-    {
-      quote: "Rama Travels made my dream of studying in Canada a reality. Their guidance throughout the entire visa and admission process was absolutely exceptional. I'm now studying at the University of Toronto!",
-      name: "Jean Paul Nkurunziza",
-      role: "Study Abroad • University of Toronto, Canada",
-      initials: "JN"
-    },
-    {
-      quote: "Thanks to Rama Travels, I got my work visa for Germany within 4 months. I'm now working as a nurse in Berlin! The team was incredibly professional and supportive throughout the whole process.",
-      name: "Grace Mukamana",
-      role: "Work Visa • Berlin, Germany",
-      initials: "GM"
-    },
-    {
-      quote: "The 15-day Europe tour was absolutely amazing! From flight bookings to hotel arrangements, everything was perfect. Rama Travels truly delivers on their promise of excellence.",
-      name: "David Mwiza",
-      role: "Tourism • Europe Tour Package",
-      initials: "DM"
-    },
-    {
-      quote: "I've used Rama Travels for three international flights now. The prices are always competitive and the service is outstanding. They are my go-to agency for all my travel needs.",
-      name: "Claudine Uwera",
-      role: "Flight Booking • Multiple Destinations",
-      initials: "CU"
-    }
-  ];
-
+  // ===== TESTIMONIALS — Dynamic from API =====
+  let testimonials = [];
   let currentTestimonial = 0;
+  let testimonialTimer;
+
+  async function loadTestimonials() {
+    try {
+      const res  = await fetch('http://localhost:5000/api/content/reviews?featured=true&limit=8');
+      const data = await res.json();
+      if (data.success && data.data.length) {
+        testimonials = data.data.map(r => ({
+          quote:    r.quote,
+          name:     r.name,
+          role:     (r.service_type || '').replace(/_/g,' ').replace(/\b\w/g, c => c.toUpperCase()) + (r.destination ? ' • ' + r.destination : ''),
+          initials: r.name.split(' ').slice(0,2).map(n => n[0]).join('').toUpperCase(),
+        }));
+      }
+    } catch(e) {
+      // Keep fallback
+    }
+
+    // Fallback if API not available or DB not seeded
+    if (!testimonials.length) {
+      testimonials = [
+        { quote: "Rama Travels made my dream of studying in Canada a reality. Their guidance was absolutely exceptional. I'm now studying at the University of Toronto!", name: "Jean Paul Nkurunziza", role: "Study Visa • University of Toronto, Canada", initials: "JN" },
+        { quote: "Thanks to Rama Travels, I got my work visa for Germany within 4 months. I'm now working as a nurse in Berlin! The team was incredibly professional.", name: "Grace Mukamana", role: "Work Visa • Berlin, Germany", initials: "GM" },
+        { quote: "The 15-day Europe tour was absolutely amazing! From flight bookings to hotel arrangements, everything was perfect. Rama Travels truly delivers on excellence.", name: "David Mwiza", role: "Tourism • Europe Tour Package", initials: "DM" },
+        { quote: "I've used Rama Travels for three international flights now. The prices are always competitive and the service is outstanding. My go-to agency for all travel needs.", name: "Claudine Uwera", role: "Flight Booking • Multiple Destinations", initials: "CU" },
+      ];
+    }
+
+    // Build dots dynamically
+    const dotsContainer = document.querySelector('.testimonial-dots');
+    if (dotsContainer) {
+      dotsContainer.innerHTML = testimonials.map((_, i) =>
+        `<button class="dot ${i===0?'active':''}" onclick="setTestimonial(${i})" aria-label="Testimonial ${i+1}"></button>`
+      ).join('');
+    }
+
+    setTestimonial(0);
+    startTestimonialTimer();
+  }
 
   function setTestimonial(index) {
-    currentTestimonial = index;
-    const t = testimonials[index];
+    if (!testimonials.length) return;
+    currentTestimonial = ((index % testimonials.length) + testimonials.length) % testimonials.length;
+    const t    = testimonials[currentTestimonial];
     const card = document.getElementById('testimonialCard');
+    if (!card) return;
     card.style.opacity = '0';
     card.style.transform = 'translateY(10px)';
     setTimeout(() => {
       document.getElementById('testimonialQuote').textContent = `"${t.quote}"`;
-      document.getElementById('testimonialName').textContent = t.name;
-      document.getElementById('testimonialRole').textContent = t.role;
-      document.getElementById('testimonialAvatar').textContent = t.initials;
-      card.style.opacity = '1';
+      document.getElementById('testimonialName').textContent  = t.name;
+      document.getElementById('testimonialRole').textContent  = t.role;
+      document.getElementById('testimonialAvatar').textContent= t.initials;
+      card.style.opacity   = '1';
       card.style.transform = 'translateY(0)';
     }, 200);
+    document.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === currentTestimonial));
+  }
 
-    document.querySelectorAll('.dot').forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
+  function startTestimonialTimer() {
+    clearInterval(testimonialTimer);
+    testimonialTimer = setInterval(() => setTestimonial(currentTestimonial + 1), 5500);
+  }
+
+  document.getElementById('testimonialCard').style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+  loadTestimonials();
+
+  // ===== HERO STATS — Live from API =====
+  async function loadHeroStats() {
+    try {
+      const res  = await fetch('http://localhost:5000/api/admin/dashboard');
+      // dashboard requires auth — if it fails, stats stay at hardcoded defaults
+      if (!res.ok) return;
+      const { data } = await res.json();
+      if (!data) return;
+
+      // Update stat counters if they have already animated, just set text
+      const statMap = {
+        'Happy Clients':    data.users?.total || null,
+        'Success Rate':     null,  // keep hardcoded — business metric
+        'Countries':        null,  // keep hardcoded — static
+        'Years Experience': null,  // keep hardcoded — static
+      };
+
+      document.querySelectorAll('.hero-stat').forEach(stat => {
+        const label = stat.querySelector('.stat-label')?.textContent?.trim();
+        const num   = stat.querySelector('.stat-number');
+        if (label === 'Happy Clients' && data.users?.total && num && !num.classList.contains('counted')) {
+          const total = Number(data.users.total);
+          if (total > 0) num.dataset.count = total >= 1000 ? Math.round(total / 1000) * 1000 : total;
+        }
+      });
+    } catch(e) { /* silent fail — hardcoded values remain */ }
+  }
+
+  loadHeroStats();
+
+  // ===== REVIEW FORM =====
+  let selectedRating = 5;
+
+  // Init stars to full on load
+  document.querySelectorAll('#starRating button').forEach((btn, i) => {
+    btn.style.color = '#fbbf24';
+  });
+
+  function setRating(n) {
+    selectedRating = n;
+    document.getElementById('rvRating').value = n;
+    document.querySelectorAll('#starRating button').forEach((btn, i) => {
+      btn.style.color = i < n ? '#fbbf24' : 'rgba(255,255,255,0.2)';
     });
   }
 
-  // Add transition to testimonial card
-  document.getElementById('testimonialCard').style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+  async function submitClientReview(e) {
+    e.preventDefault();
+    const err = document.getElementById('rvError');
+    err.style.display = 'none';
+    const name    = document.getElementById('rvName').value.trim();
+    const service = document.getElementById('rvService').value;
+    const dest    = document.getElementById('rvDest').value.trim();
+    const quote   = document.getElementById('rvQuote').value.trim();
+    const rating  = parseInt(document.getElementById('rvRating').value) || 5;
 
-  // Auto rotate testimonials
-  setInterval(() => {
-    setTestimonial((currentTestimonial + 1) % testimonials.length);
-  }, 5000);
+    if (!name || !service || !quote) {
+      err.textContent = 'Please fill in your name, service type, and review.';
+      err.style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('rvBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting…';
+
+    try {
+      const res = await fetch('http://localhost:5000/api/content/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, serviceType: service, destination: dest || null, rating, quote }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        document.getElementById('reviewForm').style.display = 'none';
+        document.getElementById('reviewFormSuccess').style.display = 'block';
+      } else {
+        err.textContent = data.message || 'Submission failed. Please try again.';
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-star"></i> Submit Review';
+      }
+    } catch {
+      err.textContent = 'Connection error. Please try again.';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-star"></i> Submit Review';
+    }
+  }
+
+  /* ── CURRENCY CONVERTER ── */
+  // Approximate rates vs USD (updated periodically)
+  const RATES = {
+    USD: 1, RWF: 1300, EUR: 0.92, GBP: 0.79,
+    CAD: 1.36, AUD: 1.53, AED: 3.67, KES: 129,
+    CNY: 7.24, JPY: 149, INR: 83, ZAR: 18.6
+  };
+
+  function convertCurrency() {
+    const amount = parseFloat(document.getElementById('ccAmount').value) || 0;
+    const from   = document.getElementById('ccFrom').value;
+    const to     = document.getElementById('ccTo').value;
+
+    if (from === to) {
+      document.getElementById('ccResult').textContent = amount.toLocaleString();
+      document.getElementById('ccRate').textContent   = `1 ${from} = 1 ${to}`;
+      return;
+    }
+
+    const inUSD   = amount / RATES[from];
+    const result  = inUSD * RATES[to];
+    const rate    = RATES[to] / RATES[from];
+
+    const fmt = (n, cur) => new Intl.NumberFormat('en-US', {
+      style: 'currency', currency: cur,
+      minimumFractionDigits: cur === 'JPY' || cur === 'RWF' || cur === 'KES' ? 0 : 2,
+      maximumFractionDigits: cur === 'JPY' || cur === 'RWF' || cur === 'KES' ? 0 : 2,
+    }).format(n);
+
+    document.getElementById('ccResult').textContent = fmt(result, to);
+    document.getElementById('ccRate').textContent   =
+      `1 ${from} ≈ ${rate >= 1 ? rate.toFixed(4) : rate.toFixed(6)} ${to}  ·  Indicative rate`;
+  }
+
+  function swapCurrencies() {
+    const fromEl = document.getElementById('ccFrom');
+    const toEl   = document.getElementById('ccTo');
+    const tmp    = fromEl.value;
+
+    // Find matching option in toEl for fromEl value
+    const toOpts = Array.from(toEl.options).map(o => o.value);
+    if (!toOpts.includes(tmp)) return;
+
+    const fromOpts = Array.from(fromEl.options).map(o => o.value);
+    if (!fromOpts.includes(toEl.value)) return;
+
+    fromEl.value = toEl.value;
+    toEl.value   = tmp;
+    convertCurrency();
+  }
+
+  // Set today's date label
+  document.getElementById('ccRateDate').textContent =
+    new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // Initial conversion
+  convertCurrency();
 </script>
 
 <script src="shared.js"></script>

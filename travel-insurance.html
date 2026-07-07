@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Travel insurance plans by Rama Travels. Protect your trip with comprehensive coverage for medical emergencies, cancellations, and baggage loss.">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>Travel Insurance | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .page-hero { min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 60px;background:linear-gradient(180deg,rgba(10,13,20,0.9),rgba(10,13,20,0.65)),url('https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1800&q=82') center/cover; }
+    .page-hero-label { display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#ef4444;margin-bottom:16px; }
+    .page-hero-label::before { content:'';width:24px;height:2px;background:#ef4444; }
+    .page-hero-title { font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:white;line-height:1.1;margin-bottom:14px;letter-spacing:-0.02em; }
+    .page-hero-subtitle { font-size:1rem;color:rgba(255,255,255,0.62);max-width:540px; }
+    .plans-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px; }
+    .plan-card { background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px 28px;position:relative;transition:all 0.3s; }
+    .plan-card:hover { border-color:rgba(239,68,68,0.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+    .plan-card.popular { border-color:rgba(239,68,68,0.4);background:rgba(127,29,29,0.1); }
+    .popular-badge { position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 18px;background:linear-gradient(135deg,#7f1d1d,#ef4444);border-radius:100px;font-size:0.72rem;font-weight:700;color:white;white-space:nowrap; }
+    .plan-name { font-size:1.1rem;font-weight:800;color:white;margin-bottom:4px; }
+    .plan-price { font-size:1.8rem;font-weight:900;color:#ef4444;margin-bottom:4px; }
+    .plan-price span { font-size:0.8rem;color:rgba(255,255,255,0.4);font-weight:400; }
+    .plan-price-sub { font-size:0.76rem;color:rgba(255,255,255,0.4);margin-bottom:20px; }
+    .plan-divider { height:1px;background:rgba(255,255,255,0.07);margin:20px 0; }
+    .plan-feature { display:flex;align-items:center;gap:10px;font-size:0.84rem;color:rgba(255,255,255,0.7);margin-bottom:10px; }
+    .plan-feature i { color:#4ade80;width:16px; }
+    .plan-feature.no i { color:#f87171; }
+    .plan-btn { width:100%;padding:13px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.9rem;font-weight:700;cursor:pointer;margin-top:20px;transition:all 0.3s; }
+    .plan-btn:hover { transform:translateY(-1px);box-shadow:0 6px 20px rgba(127,29,29,0.4); }
+    .plan-btn.outline { background:transparent;border:1px solid rgba(239,68,68,0.4);color:rgba(255,255,255,0.8); }
+    .plan-btn.outline:hover { background:rgba(127,29,29,0.2);color:white; }
+    .accordion-item { background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;margin-bottom:10px;transition:border-color 0.2s; }
+    .accordion-item.open { border-color:rgba(239,68,68,0.2); }
+    .accordion-q { display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;font-size:0.92rem;font-weight:600;color:white;gap:16px;user-select:none;transition:color 0.2s; }
+    .accordion-q:hover { color:#fca5a5; }
+    .acc-icon { width:26px;height:26px;flex-shrink:0;background:rgba(127,29,29,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:0.82rem;transition:transform 0.3s; }
+    .accordion-item.open .acc-icon { transform:rotate(45deg); }
+    .accordion-a { max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .accordion-a-inner { padding:0 24px 20px;font-size:0.87rem;color:rgba(255,255,255,0.55);line-height:1.8;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px; }
+    .steps-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative; }
+    .steps-grid::before { content:'';position:absolute;top:24px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,rgba(239,68,68,0.3),transparent);z-index:0; }
+    .step-item { text-align:center;position:relative;z-index:1; }
+    .step-num { width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7f1d1d,#ef4444);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;color:white;margin:0 auto 16px; }
+    .step-title { font-size:0.9rem;font-weight:700;color:white;margin-bottom:6px; }
+    .step-desc { font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.6; }
+    .inq-form-wrap { background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:36px 40px;max-width:760px;margin:0 auto; }
+    .form-grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+    .form-field { margin-bottom:22px; }
+    .form-label { display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px; }
+    .form-input,.form-select,.form-textarea { width:100%;padding:12px 0;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);background:transparent;color:white;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s; }
+    .form-input:focus,.form-select:focus,.form-textarea:focus { border-bottom-color:rgba(239,68,68,0.7); }
+    .form-input::placeholder,.form-textarea::placeholder { color:rgba(255,255,255,0.2); }
+    .form-select { cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 center;padding-right:20px;color-scheme:dark; }
+    .form-select option { background:#111827; }
+    .submit-btn { width:100%;padding:15px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px; }
+    .submit-btn:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(127,29,29,0.4); }
+    .submit-btn:disabled { opacity:0.6;cursor:not-allowed;transform:none; }
+    .success-banner { text-align:center;padding:36px;display:none; }
+    .success-icon { width:64px;height:64px;background:rgba(74,222,128,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#4ade80;margin:0 auto 16px; }
+    @media (max-width:1024px) { .plans-grid { grid-template-columns:1fr 1fr; } .steps-grid { grid-template-columns:repeat(2,1fr); } .steps-grid::before { display:none; } }
+    @media (max-width:700px) { .plans-grid { grid-template-columns:1fr; } .form-grid-2 { grid-template-columns:1fr; } .steps-grid { grid-template-columns:1fr 1fr; } .inq-form-wrap { padding:24px 20px; } }
+    @media (max-width:480px) { .steps-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+    <ul class="navbar-menu"></ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+<a href="index.html" style="position:fixed;top:20px;right:24px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255,255,255,0.75);font-size:0.84rem;font-weight:600;text-decoration:none;backdrop-filter:blur(10px)"><i class="fas fa-home"></i> Home</a>
+
+<section class="page-hero page-hero-travel-insurance">
+  <span class="page-hero-label">Travel Protection</span>
+  <h1 class="page-hero-title">Travel <span class="gradient-text">Insurance</span></h1>
+  <p class="page-hero-subtitle">Travel with confidence. Our insurance plans protect you from medical emergencies, trip cancellations, and unexpected events.</p>
+</section>
+
+<!-- Plans Section -->
+<section class="section" style="padding:80px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label reveal">Protection Plans</div>
+      <h2 class="reveal delay-1" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:white;letter-spacing:-0.02em;margin-top:8px">Choose Your Coverage</h2>
+      <p class="reveal delay-2" style="color:rgba(255,255,255,0.5);margin-top:10px;font-size:0.9rem">Plans tailored for every type of traveller</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal delay-1">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price">$15 <span>/ trip</span></div>
+        <div class="plan-price-sub">Per person, single trip</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Medical ($30,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Baggage Loss ($500)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Evacuation</div>
+        <div class="plan-feature no"><i class="fas fa-times"></i>Trip Cancellation</div>
+        <div class="plan-feature no"><i class="fas fa-times"></i>Flight Delay Cover</div>
+        <div class="plan-feature no"><i class="fas fa-times"></i>Adventure Sports</div>
+        <button class="plan-btn outline" onclick="selectPlan('Basic')">Get Quote</button>
+      </div>
+      <div class="plan-card popular reveal delay-2">
+        <div class="popular-badge">⭐ Most Popular</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-price">$35 <span>/ trip</span></div>
+        <div class="plan-price-sub">Per person, single trip</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Medical ($100,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Trip Cancellation ($3,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Baggage Loss ($1,500)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Flight Delay ($500)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Evacuation</div>
+        <div class="plan-feature no"><i class="fas fa-times"></i>Adventure Sports</div>
+        <button class="plan-btn" onclick="selectPlan('Standard')">Get Quote</button>
+      </div>
+      <div class="plan-card reveal delay-3">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">$65 <span>/ trip</span></div>
+        <div class="plan-price-sub">Per person, single trip</div>
+        <div class="plan-divider"></div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Medical ($500,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Trip Cancellation ($10,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Baggage Loss ($3,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Flight Delay ($1,000)</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Emergency Evacuation</div>
+        <div class="plan-feature"><i class="fas fa-check"></i>Adventure Sports Cover</div>
+        <button class="plan-btn outline" onclick="selectPlan('Premium')">Get Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Coverage Details Accordion -->
+<section class="section bg-darker" style="padding:60px 0">
+  <div class="container" style="max-width:800px">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="section-label">Details</div>
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:white;margin-top:8px">Coverage Explained</h2>
+    </div>
+    <div id="coverageAccordion">
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span><i class="fas fa-heartbeat" style="color:#f87171;margin-right:10px"></i>Emergency Medical Coverage</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Covers hospitalisation, surgery, doctor consultations, and emergency medical treatment abroad. Includes 24/7 medical assistance hotline. Schengen visas require a minimum of €30,000 — all our plans meet this requirement. Excludes pre-existing medical conditions unless you've selected the premium plan with the pre-existing condition rider.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span><i class="fas fa-plane-slash" style="color:#fbbf24;margin-right:10px"></i>Trip Cancellation &amp; Interruption</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Reimburses non-refundable travel expenses if you must cancel or cut short your trip due to covered reasons including: sudden illness or injury, death of a family member, natural disaster, terrorist incident at destination, or unexpected job loss. Covered under Standard and Premium plans.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span><i class="fas fa-suitcase-rolling" style="color:#60a5fa;margin-right:10px"></i>Baggage Loss &amp; Delay</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Covers lost, stolen, or damaged luggage and personal belongings. Baggage delay coverage provides emergency funds to purchase essential items if your bags arrive more than 6 hours late. Limits vary by plan: Basic $500, Standard $1,500, Premium $3,000 per person.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span><i class="fas fa-ambulance" style="color:#a78bfa;margin-right:10px"></i>Emergency Evacuation</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Covers emergency medical evacuation to the nearest appropriate medical facility and, if medically necessary, repatriation to Rwanda. Includes repatriation of mortal remains. All plans include this coverage with unlimited benefit for evacuation and repatriation expenses.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span><i class="fas fa-clock" style="color:#4ade80;margin-right:10px"></i>Flight Delay Cover</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Provides cash benefit for each full 6-hour period of flight delay caused by airline mechanical issues, weather, or air traffic control. Standard plan provides $100 per 6-hour period (max $500). Premium plan provides $200 per 6-hour period (max $1,000). Covers meals, accommodation, and transport during delay.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" style="padding:70px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label reveal">Process</div>
+      <h2 class="reveal delay-1" style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:white;margin-top:8px">How It Works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item reveal delay-1">
+        <div class="step-num">1</div>
+        <div class="step-title">Choose Plan</div>
+        <div class="step-desc">Select Basic, Standard, or Premium based on your needs and destination</div>
+      </div>
+      <div class="step-item reveal delay-2">
+        <div class="step-num">2</div>
+        <div class="step-title">Fill Details</div>
+        <div class="step-desc">Provide your travel dates, destination, and number of travellers</div>
+      </div>
+      <div class="step-item reveal delay-3">
+        <div class="step-num">3</div>
+        <div class="step-title">Get Quote</div>
+        <div class="step-desc">Receive your personalised quote within 2 hours via email</div>
+      </div>
+      <div class="step-item reveal delay-4">
+        <div class="step-num">4</div>
+        <div class="step-title">Travel Protected</div>
+        <div class="step-desc">Fly with full confidence knowing you're covered worldwide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Inquiry Form -->
+<section class="section bg-darker" style="padding:60px 0" id="getQuoteSection">
+  <div class="container">
+    <div class="inq-form-wrap reveal">
+      <h2 style="font-size:1.2rem;font-weight:800;color:white;margin-bottom:4px;text-align:center"><i class="fas fa-shield-alt" style="color:#ef4444;margin-right:10px"></i>Get Your Quote</h2>
+      <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:0.84rem;margin-bottom:28px">Fill in your details and we'll send your personalised quote within 2 hours</p>
+      <div id="formSuccessState" style="display:none" class="success-banner">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h3 style="font-size:1.1rem;font-weight:800;color:white;margin-bottom:8px">Quote Request Sent!</h3>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.88rem;margin-bottom:20px">We'll email your personalised insurance quote within 2 hours.</p>
+        <button onclick="resetInsuranceForm()" style="padding:10px 24px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer">Get Another Quote</button>
+      </div>
+      <form id="insuranceForm" onsubmit="submitInsurance(event)">
+        <div class="form-grid-2">
+          <div class="form-field"><label class="form-label">Full Name *</label><input class="form-input" id="iName" placeholder="Your full name" required></div>
+          <div class="form-field"><label class="form-label">Email *</label><input class="form-input" id="iEmail" type="email" placeholder="your@email.com" required></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field"><label class="form-label">Phone</label><input class="form-input" id="iPhone" placeholder="+250 7XX XXX XXX"></div>
+          <div class="form-field">
+            <label class="form-label">Destination *</label>
+            <input class="form-input" id="iDestination" placeholder="e.g. United Kingdom, Schengen Area" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field"><label class="form-label">Travel Date From *</label><input class="form-input" id="iTravelFrom" type="date" required></div>
+          <div class="form-field"><label class="form-label">Travel Date To *</label><input class="form-input" id="iTravelTo" type="date" required></div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field"><label class="form-label">Number of Travellers *</label><input class="form-input" id="iTravellers" type="number" min="1" max="50" placeholder="e.g. 2" required></div>
+          <div class="form-field">
+            <label class="form-label">Plan Type *</label>
+            <select class="form-select" id="iPlan" required>
+              <option value="">Select a plan…</option>
+              <option value="Basic">Basic – from $15/person</option>
+              <option value="Standard">Standard – from $35/person (Recommended)</option>
+              <option value="Premium">Premium – from $65/person</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label class="form-label">Additional Notes</label><textarea class="form-textarea" id="iNotes" placeholder="Special requirements, medical conditions, adventure activities planned…" rows="3" style="border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);background:transparent;color:white;width:100%;font-family:inherit;font-size:0.9rem;outline:none;resize:vertical;transition:border-color 0.2s;min-height:70px;padding:12px 0"></textarea></div>
+        <div id="iError" style="display:none;padding:11px 14px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:10px;color:#f87171;font-size:0.82rem;margin-bottom:14px"></div>
+        <button type="submit" class="submit-btn" id="iSubmitBtn"><i class="fas fa-shield-alt"></i> Get My Quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section" style="padding:60px 0">
+  <div class="container" style="max-width:800px">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="section-label">FAQs</div>
+      <h2 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:white;margin-top:8px">Insurance FAQs</h2>
+    </div>
+    <div id="faqSection">
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span>Is travel insurance mandatory for my visa application?</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Yes, for Schengen visas, you must have at minimum €30,000 in emergency medical coverage. For UK, Canada, US, and Australia visas, travel insurance is highly recommended though not always mandatory — but it significantly strengthens your application by demonstrating responsible travel planning. Our Standard plan meets all Schengen requirements.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span>When should I purchase travel insurance?</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">We recommend purchasing insurance as soon as you book your flights and accommodation. The earlier you buy, the more coverage you get — including protection for trip cancellation reasons that may arise before you even depart. Insurance must be purchased before you leave Rwanda to be valid.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span>Are pre-existing medical conditions covered?</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Basic and Standard plans do not cover pre-existing conditions. However, our Premium plan includes a pre-existing condition rider that can cover stable, managed conditions subject to declaration and underwriting approval. Please disclose all conditions when applying to ensure your coverage is valid at claim time.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span>Can I extend my insurance if my trip is extended?</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">Yes, in most cases you can extend your policy while abroad, as long as you request the extension before the original policy expires and you haven't made a claim. Contact our team via WhatsApp or email as soon as you know you'll be extending your stay and we'll arrange the extension.</div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-q" onclick="toggleAccordion(this)"><span>How do I make a claim?</span><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="accordion-a"><div class="accordion-a-inner">In case of an emergency, call our 24/7 emergency line immediately. For non-emergency claims, document all expenses with receipts, police reports (for theft), or medical records. Submit your claim within 30 days of returning home with all supporting documents. Our team will guide you through the entire claims process.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-top"><div class="container"><div class="footer-grid"></div></div></div></footer>
+<script src="shared.js"></script>
+<script>
+function toggleAccordion(el) {
+  const item = el.closest('.accordion-item');
+  const answer = item.querySelector('.accordion-a');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(i => { i.classList.remove('open'); i.querySelector('.accordion-a').style.maxHeight = null; });
+  if (!isOpen) { item.classList.add('open'); answer.style.maxHeight = answer.scrollHeight + 'px'; }
+}
+
+function selectPlan(plan) {
+  document.getElementById('iPlan').value = plan;
+  document.getElementById('getQuoteSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitInsurance(e) {
+  e.preventDefault();
+  const err = document.getElementById('iError'); err.style.display = 'none';
+  const btn = document.getElementById('iSubmitBtn');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+  const msg = `Plan: ${document.getElementById('iPlan').value}\nDestination: ${document.getElementById('iDestination').value}\nTravel From: ${document.getElementById('iTravelFrom').value}\nTravel To: ${document.getElementById('iTravelTo').value}\nTravellers: ${document.getElementById('iTravellers').value}\nNotes: ${document.getElementById('iNotes').value || 'None'}`;
+  const body = { name: document.getElementById('iName').value, email: document.getElementById('iEmail').value, phone: document.getElementById('iPhone').value, subject: `Travel Insurance Quote – ${document.getElementById('iPlan').value}`, message: msg, serviceType: 'other' };
+  try {
+    const res = await fetch('http://localhost:5000/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.ok) { document.getElementById('insuranceForm').style.display = 'none'; document.getElementById('formSuccessState').style.display = 'block'; }
+    else { const d = await res.json(); err.textContent = d.message || 'Submission failed. Please try again.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-shield-alt"></i> Get My Quote'; }
+  } catch(ex) { err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-shield-alt"></i> Get My Quote'; }
+}
+
+function resetInsuranceForm() {
+  document.getElementById('insuranceForm').reset();
+  document.getElementById('insuranceForm').style.display = 'block';
+  document.getElementById('formSuccessState').style.display = 'none';
+  document.getElementById('iSubmitBtn').disabled = false;
+  document.getElementById('iSubmitBtn').innerHTML = '<i class="fas fa-shield-alt"></i> Get My Quote';
+}
+</script>
+</body>
+</html>

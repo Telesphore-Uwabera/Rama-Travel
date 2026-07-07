@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:     #7f1d1d;
+      --primary-l:   #991b1b;
+      --accent:      #ef4444;
+      --accent-l:    #fca5a5;
+      --bg:          #070a10;
+      --bg2:         #0d1117;
+      --bg3:         #111827;
+      --border:      rgba(255,255,255,0.07);
+      --text:        rgba(255,255,255,0.88);
+      --muted:       rgba(255,255,255,0.4);
+      --sidebar-w:   260px;
+      --green:       #4ade80;
+      --yellow:      #fbbf24;
+      --blue:        #60a5fa;
+      --red:         #f87171;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-logo img { height: 36px; width: auto; }
+
+    .sidebar-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-logo-text span:first-child {
+      font-size: 1rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-logo-text span:last-child {
+      font-size: 0.68rem;
+      color: var(--accent-l);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+
+    .nav-section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 12px 8px 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s;
+      cursor: pointer;
+      margin-bottom: 2px;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-link:hover { background: rgba(255,255,255,0.05); color: white; }
+
+    .nav-link.active {
+      background: rgba(127,29,29,0.2);
+      color: var(--accent-l);
+      border: 1px solid rgba(252,165,165,0.15);
+    }
+
+    .nav-link i { width: 18px; text-align: center; font-size: 0.9rem; }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--accent);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 100px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-info { min-width: 0; }
+
+    .sidebar-user-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: white;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-role {
+      font-size: 0.68rem;
+      color: var(--accent-l);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 9px;
+      background: transparent;
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 8px;
+      color: var(--red);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-logout:hover { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.4); }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      height: 64px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+    .topbar-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      width: 220px;
+      transition: all 0.2s;
+    }
+
+    .topbar-search input {
+      background: none;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 0.84rem;
+      width: 100%;
+    }
+
+    .topbar-search input::placeholder { color: var(--muted); }
+    .topbar-search:focus-within { border-color: rgba(239,68,68,0.4); width: 260px; }
+
+    .topbar-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .topbar-icon-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 2px solid var(--bg2);
+    }
+
+    /* ── PAGE CONTENT ── */
+    .content { padding: 28px; flex: 1; }
+
+    /* ── VIEWS ── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── STATS GRID ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--stat-color, linear-gradient(90deg, var(--primary), var(--accent)));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.12); }
+    .stat-card:hover::before { transform: scaleX(1); }
+
+    .stat-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .stat-card-icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .stat-change {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+
+    .stat-change.up { background: rgba(74,222,128,0.12); color: var(--green); }
+    .stat-change.down { background: rgba(248,113,113,0.12); color: var(--red); }
+    .stat-change.neutral { background: rgba(255,255,255,0.07); color: var(--muted); }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── CARDS & PANELS ── */
+    .panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .panel-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .panel-body { padding: 24px; }
+
+    /* ── TABLE ── */
+    .data-table { width: 100%; border-collapse: collapse; }
+
+    .data-table th {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .data-table tbody tr { transition: background 0.15s; }
+    .data-table tbody tr:hover { background: rgba(255,255,255,0.025); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    /* ── BADGES ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .badge-green  { background: rgba(74,222,128,0.12); color: var(--green); }
+    .badge-yellow { background: rgba(251,191,36,0.12); color: var(--yellow); }
+    .badge-blue   { background: rgba(96,165,250,0.12); color: var(--blue); }
+    .badge-red    { background: rgba(248,113,113,0.12); color: var(--red); }
+    .badge-gray   { background: rgba(255,255,255,0.07); color: var(--muted); }
+    .badge-purple { background: rgba(167,139,250,0.12); color: #a78bfa; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-l)); color: white; box-shadow: 0 4px 16px rgba(127,29,29,0.3); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(127,29,29,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.09); }
+    .btn-danger { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.2); color: var(--red); }
+    .btn-danger:hover { background: rgba(239,68,68,0.2); }
+    .btn-sm { padding: 5px 10px; font-size: 0.75rem; }
+    .btn-icon { width: 32px; height: 32px; padding: 0; justify-content: center; }
+
+    /* ── GRID LAYOUT ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ── FILTERS ── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-select, .filter-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      color: white;
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-select option { background: var(--bg3); }
+    .filter-select:focus, .filter-input:focus { border-color: rgba(239,68,68,0.4); }
+    .filter-input::placeholder { color: var(--muted); }
+
+    /* ── AVATAR ── */
+    .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .user-cell { display: flex; align-items: center; gap: 10px; }
+    .user-cell-name { font-weight: 600; font-size: 0.84rem; color: white; }
+    .user-cell-email { font-size: 0.74rem; color: var(--muted); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state i { font-size: 2.5rem; margin-bottom: 16px; opacity: 0.4; }
+    .empty-state p { font-size: 0.88rem; }
+
+    /* ── LOADING ── */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+    }
+
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title { font-size: 1rem; font-weight: 700; color: white; }
+    .modal-body { padding: 24px 28px; }
+    .modal-footer { padding: 16px 28px 24px; display: flex; gap: 10px; justify-content: flex-end; }
+
+    .modal-close {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { background: rgba(239,68,68,0.15); color: var(--red); border-color: rgba(239,68,68,0.3); }
+
+    /* ── FORM FIELD ── */
+    .form-field { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: white;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(239,68,68,0.4); background: rgba(255,255,255,0.06); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+    .form-select option { background: var(--bg3); }
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: white;
+      max-width: 320px;
+      animation: toastIn 0.3s ease;
+      pointer-events: all;
+    }
+
+    .toast.success { border-color: rgba(74,222,128,0.25); }
+    .toast.error   { border-color: rgba(248,113,113,0.25); }
+    .toast i.success-i { color: var(--green); }
+    .toast i.error-i   { color: var(--red); }
+    @keyframes toastIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+    /* ── PAGINATION ── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pagination-info { font-size: 0.78rem; color: var(--muted); }
+
+    .pagination-btns { display: flex; gap: 6px; }
+
+    .page-btn {
+      width: 32px; height: 32px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .page-btn:hover { background: rgba(255,255,255,0.08); color: white; }
+    .page-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-l)); border-color: transparent; color: white; }
+
+    /* ── HAMBURGER FOR MOBILE SIDEBAR ── */
+    .sidebar-toggle {
+      display: none;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 99;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main { margin-left: 0; }
+      .sidebar-toggle { display: flex; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .topbar-search { display: none; }
+      .content { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── SIDEBAR OVERLAY (mobile) ── -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="logo.webp" alt="Rama Travels">
+    <div class="sidebar-logo-text">
+      <span>Rama Travels</span>
+      <span>Admin Panel</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <button class="nav-link active" onclick="showView('dashboard', this)">
+      <i class="fas fa-chart-pie"></i> Dashboard
+    </button>
+
+    <div class="nav-section-label">Management</div>
+    <button class="nav-link" onclick="showView('users', this)">
+      <i class="fas fa-users"></i> Users
+    </button>
+    <button class="nav-link" onclick="showView('visa', this)">
+      <i class="fas fa-passport"></i> Visa Applications
+      <span class="nav-badge" id="visaBadge">0</span>
+    </button>
+    <button class="nav-link" onclick="showView('tours', this)">
+      <i class="fas fa-map-marked-alt"></i> Tour Bookings
+    </button>
+    <button class="nav-link" onclick="showView('flights', this)">
+      <i class="fas fa-plane"></i> Flight Bookings
+    </button>
+
+    <div class="nav-section-label">Content</div>
+    <button class="nav-link" onclick="showView('manage-tours', this)">
+      <i class="fas fa-globe-africa"></i> Manage Tours
+    </button>
+    <button class="nav-link" onclick="showView('opportunities', this)">
+      <i class="fas fa-briefcase"></i> Opportunities
+    </button>
+    <button class="nav-link" onclick="showView('reviews', this)">
+      <i class="fas fa-star"></i> Reviews
+    </button>
+
+    <div class="nav-section-label">Communications</div>
+    <button class="nav-link" onclick="showView('messages', this)">
+      <i class="fas fa-envelope"></i> Messages
+      <span class="nav-badge" id="msgBadge">0</span>
+    </button>
+    <button class="nav-link" onclick="showView('appointments', this)">
+      <i class="fas fa-calendar-check"></i> Appointments
+      <span class="nav-badge" id="apptBadge">0</span>
+    </button>
+    <button class="nav-link" onclick="showView('newsletter', this)">
+      <i class="fas fa-mail-bulk"></i> Newsletter
+    </button>
+
+    <div class="nav-section-label">System</div>
+    <a href="index.html" class="nav-link">
+      <i class="fas fa-external-link-alt"></i> View Website
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar" id="sidebarAvatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebarName">Admin</div>
+        <div class="sidebar-user-role" id="sidebarRole">Administrator</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">
+      <i class="fas fa-sign-out-alt"></i> Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <i class="fas fa-search" style="font-size:0.8rem"></i>
+        <input type="text" placeholder="Search…" id="globalSearch" oninput="onSearch(this.value)">
+      </div>
+      <button class="topbar-icon-btn" onclick="loadAll()" title="Refresh data">
+        <i class="fas fa-sync-alt" id="refreshIcon"></i>
+      </button>
+      <button class="topbar-icon-btn" id="notifBtn" onclick="showView('messages', document.querySelector('.nav-link:nth-child(7)'))">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot" id="notifDot" style="display:none"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══ DASHBOARD VIEW ══ -->
+    <div class="view active" id="view-dashboard">
+
+      <div class="stats-grid" id="statsGrid">
+        <!-- populated by JS -->
+        <div class="stat-card skeleton" style="height:120px"></div>
+        <div class="stat-card skeleton" style="height:120px"></div>
+        <div class="stat-card skeleton" style="height:120px"></div>
+        <div class="stat-card skeleton" style="height:120px"></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px">
+        <!-- Recent Applications -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Recent Visa Applications</div>
+              <div class="panel-subtitle">Latest submitted applications</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('visa', null)">View All</button>
+          </div>
+          <table class="data-table" id="dashVisaTable">
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="dashVisaBody"><tr><td colspan="4"><div class="skeleton" style="height:16px;margin:8px 0"></div></td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Recent Messages -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Recent Messages</div>
+              <div class="panel-subtitle">Unread contact inquiries</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="showView('messages', null)">View All</button>
+          </div>
+          <table class="data-table" id="dashMsgTable">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Subject</th>
+                <th>Time</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dashMsgBody"><tr><td colspan="4"><div class="skeleton" style="height:16px;margin:8px 0"></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick stats row -->
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Tour Bookings</div></div>
+          <div class="panel-body">
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+              <span style="font-size:0.82rem;color:var(--muted)">Pending</span>
+              <span class="badge badge-yellow" id="db-tourPending">–</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:0.82rem;color:var(--muted)">Confirmed</span>
+              <span class="badge badge-green" id="db-tourConfirmed">–</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Flight Bookings</div></div>
+          <div class="panel-body">
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+              <span style="font-size:0.82rem;color:var(--muted)">Pending</span>
+              <span class="badge badge-yellow" id="db-flightPending">–</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:0.82rem;color:var(--muted)">Confirmed</span>
+              <span class="badge badge-green" id="db-flightConfirmed">–</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Total Revenue</div></div>
+          <div class="panel-body" style="text-align:center">
+            <div style="font-size:2rem;font-weight:900;color:white;letter-spacing:-0.02em" id="db-revenue">–</div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">From confirmed payments</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ USERS VIEW ══ -->
+    <div class="view" id="view-users">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">All Users</div>
+            <div class="panel-subtitle" id="usersCount">Loading…</div>
+          </div>
+          <div class="filter-bar">
+            <select class="filter-select" id="userRoleFilter" onchange="loadUsers()">
+              <option value="">All Roles</option>
+              <option value="client">Clients</option>
+              <option value="staff">Staff</option>
+              <option value="admin">Admins</option>
+            </select>
+            <select class="filter-select" id="userStatusFilter" onchange="loadUsers()">
+              <option value="">All Status</option>
+              <option value="active">Active</option>
+              <option value="pending">Pending</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Service Interest</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="pagination-info" id="usersPagInfo">–</span>
+          <div class="pagination-btns" id="usersPagBtns"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VISA APPLICATIONS VIEW ══ -->
+    <div class="view" id="view-visa">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Visa Applications</div>
+            <div class="panel-subtitle" id="visaCount">Loading…</div>
+          </div>
+          <div class="filter-bar">
+            <select class="filter-select" id="visaStatusFilter" onchange="loadVisa()">
+              <option value="">All Status</option>
+              <option value="submitted">Submitted</option>
+              <option value="in_review">In Review</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="visaTypeFilter" onchange="loadVisa()">
+              <option value="">All Types</option>
+              <option value="study_visa">Study Visa</option>
+              <option value="work_visa">Work Visa</option>
+              <option value="tourist_visa">Tourist Visa</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Type</th>
+                <th>Destination</th>
+                <th>Travel Date</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="visaBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="pagination-info" id="visaPagInfo">–</span>
+          <div class="pagination-btns" id="visaPagBtns"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TOURS VIEW ══ -->
+    <div class="view" id="view-tours">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Tour Bookings</div>
+          <select class="filter-select" id="tourStatusFilter" onchange="loadTours()">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Tour</th>
+                <th>Category</th>
+                <th>Travel Date</th>
+                <th>Travelers</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="toursBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ FLIGHTS VIEW ══ -->
+    <div class="view" id="view-flights">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Flight Bookings</div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Route</th>
+                <th>Departure</th>
+                <th>Passengers</th>
+                <th>Cabin</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="flightsBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MESSAGES VIEW ══ -->
+    <div class="view" id="view-messages">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Contact Messages</div>
+          <select class="filter-select" id="msgFilter" onchange="loadMessages()">
+            <option value="">All Messages</option>
+            <option value="false">Unread</option>
+            <option value="true">Read</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>Subject</th>
+                <th>Service</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="messagesBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ APPOINTMENTS VIEW ══ -->
+    <div class="view" id="view-appointments">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Appointment Requests</div>
+            <div class="panel-subtitle" id="apptCount">Loading…</div>
+          </div>
+          <div class="filter-bar">
+            <input type="date" class="filter-select" id="apptDateFrom" placeholder="From" style="padding:7px 10px;font-size:0.8rem" onchange="loadAppointments()">
+            <input type="date" class="filter-select" id="apptDateTo" placeholder="To" style="padding:7px 10px;font-size:0.8rem" onchange="loadAppointments()">
+            <select class="filter-select" id="apptServiceFilter" onchange="loadAppointments()">
+              <option value="">All Services</option>
+              <option value="Study Visa">Study Visa</option>
+              <option value="Work Visa">Work Visa</option>
+              <option value="Tourist Visa">Tourist Visa</option>
+              <option value="Tours">Tours</option>
+              <option value="Flight Booking">Flight Booking</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Service</th>
+                <th>Appointment Date &amp; Time</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="apptBody">
+              <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span class="pagination-info" id="apptPagInfo">–</span>
+          <div class="pagination-btns" id="apptPagBtns"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MANAGE TOURS VIEW ══ -->
+    <div class="view" id="view-manage-tours">
+      <div class="panel">
+        <div class="panel-header">
+          <div><div class="panel-title">Manage Tours</div><div class="panel-subtitle" id="toursContentCount">Loading…</div></div>
+          <button class="btn btn-primary" onclick="openTourModal()"><i class="fas fa-plus"></i> Add New Tour</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Duration</th><th>Price</th><th>Badge</th><th>Featured</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="toursContentBody"><tr><td colspan="8" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ OPPORTUNITIES VIEW ══ -->
+    <div class="view" id="view-opportunities">
+      <div class="panel">
+        <div class="panel-header">
+          <div><div class="panel-title">Jobs & Scholarships</div><div class="panel-subtitle" id="oppsCount">Loading…</div></div>
+          <div style="display:flex;gap:10px">
+            <select class="filter-select" id="oppTypeFilter" onchange="loadOpportunities()">
+              <option value="">All Types</option>
+              <option value="job">Jobs</option>
+              <option value="scholarship">Scholarships</option>
+            </select>
+            <button class="btn btn-primary" onclick="openOppModal()"><i class="fas fa-plus"></i> Add New</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Type</th><th>Country</th><th>Organization</th><th>Deadline</th><th>Featured</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="oppsBody"><tr><td colspan="8" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REVIEWS VIEW ══ -->
+    <div class="view" id="view-reviews">
+      <div class="panel">
+        <div class="panel-header">
+          <div><div class="panel-title">Client Reviews</div><div class="panel-subtitle" id="reviewsCount">Loading…</div></div>
+          <select class="filter-select" id="reviewStatusFilter" onchange="loadReviews()">
+            <option value="">All Reviews</option>
+            <option value="false">Pending Approval</option>
+            <option value="true">Approved</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Client</th><th>Service</th><th>Destination</th><th>Rating</th><th>Review</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="reviewsBody"><tr><td colspan="8" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ NEWSLETTER VIEW ══ -->
+    <div class="view" id="view-newsletter">
+      <!-- Stats row -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:24px" id="nlStats">
+        <div class="panel"><div class="panel-body" style="text-align:center">
+          <div style="font-size:2rem;font-weight:900;color:white" id="nl-total">–</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Total Subscribers</div>
+        </div></div>
+        <div class="panel"><div class="panel-body" style="text-align:center">
+          <div style="font-size:2rem;font-weight:900;color:var(--green)" id="nl-active">–</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Active</div>
+        </div></div>
+        <div class="panel"><div class="panel-body" style="text-align:center">
+          <div style="font-size:2rem;font-weight:900;color:var(--yellow)" id="nl-unsub">–</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em">Unsubscribed</div>
+        </div></div>
+      </div>
+
+      <div class="grid-2" style="gap:24px">
+        <!-- Subscribers list -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Subscribers</div>
+              <div class="panel-subtitle" id="nlSubCount">Loading…</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="exportSubscribers()">
+              <i class="fas fa-download"></i> Export CSV
+            </button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>Email</th><th>Status</th><th>Subscribed</th></tr></thead>
+              <tbody id="nlSubBody">
+                <tr><td colspan="3" style="text-align:center;padding:40px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span class="pagination-info" id="nlPagInfo">–</span>
+            <div class="pagination-btns" id="nlPagBtns"></div>
+          </div>
+        </div>
+
+        <!-- Broadcast email panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title"><i class="fas fa-paper-plane" style="margin-right:8px;color:var(--accent-l)"></i>Send Broadcast Email</div>
+              <div class="panel-subtitle">Powered by Brevo API · sends to all active subscribers</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="broadcastResult" style="display:none;padding:12px 16px;border-radius:10px;font-size:0.84rem;font-weight:600;margin-bottom:20px"></div>
+
+            <div class="form-field">
+              <label class="form-label">Email Subject *</label>
+              <input type="text" class="form-input" id="bcSubject" placeholder="e.g. New Rwanda Safari Packages Available!">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Preview Text</label>
+              <input type="text" class="form-input" id="bcPreview" placeholder="Short description shown in inbox preview">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Email Content (HTML supported) *</label>
+              <textarea class="form-textarea" id="bcContent" rows="8"
+                placeholder="Write your email content here. You can use HTML for formatting.&#10;&#10;Example:&#10;&lt;h2&gt;Exciting News!&lt;/h2&gt;&#10;&lt;p&gt;Check out our latest offers...&lt;/p&gt;"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Template</label>
+              <select class="form-select" id="bcTemplate" onchange="applyTemplate(this.value)">
+                <option value="">— No template —</option>
+                <option value="promo">Promotional Offer</option>
+                <option value="update">News & Updates</option>
+                <option value="visa">Visa Deadline Alert</option>
+              </select>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:20px;font-size:0.8rem;color:var(--muted)">
+              <i class="fas fa-info-circle" style="color:var(--blue);margin-right:6px"></i>
+              This will send to all <strong id="bcCount" style="color:white">–</strong> active subscribers. Make sure your Brevo API key is configured in <code style="color:var(--accent-l)">.env</code>.
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="sendBroadcast()" id="bcBtn">
+              <i class="fas fa-paper-plane"></i> Send to All Subscribers
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══ APPOINTMENTS VIEW (injected here before modals) ══ -->
+<script>
+// Appointments view is injected via JS since it's in the content area
+</script>
+
+<!-- ══ MODALS ══ -->
+
+<!-- Update Visa Status Modal -->
+<div class="modal-overlay" id="modalVisaStatus">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Update Application Status</span>
+      <button class="modal-close" onclick="closeModal('modalVisaStatus')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="visaModalId">
+      <div class="form-field">
+        <label class="form-label">New Status</label>
+        <select class="form-select" id="visaModalStatus">
+          <option value="submitted">Submitted</option>
+          <option value="in_review">In Review</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Admin Notes (optional)</label>
+        <textarea class="form-textarea" id="visaModalNotes" placeholder="Notes visible to staff only…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalVisaStatus')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitVisaStatus()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Update User Modal -->
+<div class="modal-overlay" id="modalUser">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Update User</span>
+      <button class="modal-close" onclick="closeModal('modalUser')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="userModalId">
+      <div id="userModalInfo" style="margin-bottom:20px;padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;font-size:0.84rem;color:var(--muted)"></div>
+      <div class="form-field">
+        <label class="form-label">Role</label>
+        <select class="form-select" id="userModalRole">
+          <option value="client">Client</option>
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Account Status</label>
+        <select class="form-select" id="userModalStatus">
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+          <option value="suspended">Suspended</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalUser')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitUserUpdate()"><i class="fas fa-save"></i> Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Update Booking Status Modal -->
+<div class="modal-overlay" id="modalBooking">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="bookingModalTitle">Update Booking</span>
+      <button class="modal-close" onclick="closeModal('modalBooking')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="bookingModalId">
+      <input type="hidden" id="bookingModalType">
+      <div class="form-field">
+        <label class="form-label">Status</label>
+        <select class="form-select" id="bookingModalStatus">
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modalBooking')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitBookingStatus()"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+/* ════ AUTH ════ */
+function getToken() { return sessionStorage.getItem('rt_access_token'); }
+
+async function apiFetch(path, opts = {}) {
+  const token = getToken();
+  const res = await fetch(API + path, {
+    ...opts,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(opts.headers || {}),
+    },
+  });
+
+  // Try refresh if 401
+  if (res.status === 401) {
+    const ref = await fetch(API + '/auth/refresh', { method: 'POST', credentials: 'include' });
+    if (ref.ok) {
+      const d = await ref.json();
+      sessionStorage.setItem('rt_access_token', d.data.accessToken);
+      return apiFetch(path, opts); // retry
+    }
+    window.location.href = 'login.html';
+    return null;
+  }
+
+  return res;
+}
+
+/* ════ INIT ════ */
+window.addEventListener('DOMContentLoaded', async () => {
+  // Guard: redirect if not logged in
+  if (!getToken()) {
+    const userStr = sessionStorage.getItem('rt_user');
+    if (!userStr) { window.location.href = 'login.html'; return; }
+  }
+
+  const user = JSON.parse(sessionStorage.getItem('rt_user') || '{}');
+  const name = (user.firstName || '') + ' ' + (user.lastName || '');
+  document.getElementById('sidebarName').textContent = name.trim() || 'Admin';
+  document.getElementById('sidebarRole').textContent = user.role || 'administrator';
+  document.getElementById('sidebarAvatar').textContent =
+    ((user.firstName || 'A')[0] + (user.lastName || '')[0]).toUpperCase();
+
+  // Restrict non-admin
+  if (user.role && user.role !== 'admin' && user.role !== 'staff') {
+    window.location.href = 'index.html';
+    return;
+  }
+
+  loadAll();
+});
+
+function logout() {
+  apiFetch('/auth/logout', { method: 'POST' }).finally(() => {
+    sessionStorage.clear();
+    window.location.href = 'login.html';
+  });
+}
+
+/* ════ NAVIGATION ════ */
+const VIEW_TITLES = {
+  dashboard: 'Dashboard',
+  users: 'Users',
+  visa: 'Visa Applications',
+  tours: 'Tour Bookings',
+  flights: 'Flight Bookings',
+  messages: 'Messages',
+  appointments: 'Appointments',
+  'manage-tours': 'Manage Tours',
+  opportunities: 'Jobs & Scholarships',
+  reviews: 'Client Reviews',
+  newsletter: 'Newsletter',
+};
+
+const VIEW_LOADERS = {
+  dashboard: loadDashboard,
+  users: loadUsers,
+  visa: loadVisa,
+  tours: loadTours,
+  flights: loadFlights,
+  messages: loadMessages,
+  appointments: loadAppointments,
+  'manage-tours': loadManageTours,
+  opportunities: loadOpportunities,
+  reviews: loadAdminReviews,
+  newsletter: loadNewsletter,
+};
+
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = VIEW_TITLES[id] || id;
+  if (VIEW_LOADERS[id]) VIEW_LOADERS[id]();
+  toggleSidebar(false);
+}
+
+function toggleSidebar(force) {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('sidebarOverlay');
+  const open = force === undefined ? !s.classList.contains('open') : force;
+  s.classList.toggle('open', open);
+  o.classList.toggle('open', open);
+}
+
+/* ════ LOAD ALL ════ */
+async function loadAll() {
+  const icon = document.getElementById('refreshIcon');
+  icon.classList.add('fa-spin');
+  await Promise.all([loadDashboard(), loadVisa(), loadMessages()]);
+  icon.classList.remove('fa-spin');
+}
+
+/* ════ DASHBOARD ════ */
+async function loadDashboard() {
+  const res = await apiFetch('/admin/dashboard');
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const d = data;
+
+  // Stat cards
+  const grid = document.getElementById('statsGrid');
+  grid.innerHTML = `
+    ${statCard('Users', d.users.total, d.users.new_this_month, '+' + d.users.new_this_month + ' this month', 'fa-users', 'rgba(96,165,250,0.15)', 'var(--blue)', 'up')}
+    ${statCard('Visa Apps', d.visaApps.total, d.visaApps.submitted, d.visaApps.submitted + ' pending review', 'fa-passport', 'rgba(251,191,36,0.15)', 'var(--yellow)', 'neutral')}
+    ${statCard('Bookings', Number(d.tourBookings.total) + Number(d.flightBookings.total), null, d.tourBookings.total + ' tours · ' + d.flightBookings.total + ' flights', 'fa-plane', 'rgba(167,139,250,0.15)', '#a78bfa', 'neutral')}
+    ${statCard('Revenue', '$' + Number(d.totalRevenue).toLocaleString(), null, 'From confirmed payments', 'fa-dollar-sign', 'rgba(74,222,128,0.15)', 'var(--green)', 'up')}
+  `;
+
+  // Badges
+  document.getElementById('visaBadge').textContent = d.visaApps.submitted || 0;
+  document.getElementById('msgBadge').textContent = d.contacts.unread || 0;
+  const notifDot = document.getElementById('notifDot');
+  notifDot.style.display = d.contacts.unread > 0 ? 'block' : 'none';
+
+  // Quick stats
+  document.getElementById('db-tourPending').textContent   = d.tourBookings.pending;
+  document.getElementById('db-tourConfirmed').textContent = d.tourBookings.confirmed;
+  document.getElementById('db-flightPending').textContent   = d.flightBookings.pending;
+  document.getElementById('db-flightConfirmed').textContent = d.flightBookings.confirmed;
+  document.getElementById('db-revenue').textContent = '$' + Number(d.totalRevenue).toLocaleString();
+
+  // Load mini tables
+  loadDashVisa();
+  loadDashMessages();
+}
+
+function statCard(label, value, sub, desc, icon, iconBg, iconColor, trend) {
+  return `
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-card-icon" style="background:${iconBg}; color:${iconColor}"><i class="fas ${icon}"></i></div>
+        ${sub !== null ? `<span class="stat-change ${trend}">${trend === 'up' ? '↑' : '→'} ${sub}</span>` : ''}
+      </div>
+      <div class="stat-value">${value}</div>
+      <div class="stat-label">${label}</div>
+      <div style="font-size:0.72rem;color:var(--muted);margin-top:4px">${desc}</div>
+    </div>`;
+}
+
+</script>
+<script>
+/* ════ DASHBOARD MINI TABLES ════ */
+async function loadDashVisa() {
+  const res = await apiFetch('/visa?limit=5');
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const tbody = document.getElementById('dashVisaBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">No applications yet</td></tr>'; return; }
+  tbody.innerHTML = data.map(a => `
+    <tr>
+      <td><div class="user-cell"><div class="avatar">${initials(a.first_name, a.last_name)}</div><div><div class="user-cell-name">${a.first_name} ${a.last_name}</div><div class="user-cell-email">${a.email}</div></div></div></td>
+      <td>${serviceLabel(a.service_type)}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td style="color:var(--muted)">${timeAgo(a.submitted_at || a.created_at)}</td>
+    </tr>`).join('');
+}
+
+async function loadDashMessages() {
+  const res = await apiFetch('/contact?limit=5');
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const tbody = document.getElementById('dashMsgBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px">No messages yet</td></tr>'; return; }
+  tbody.innerHTML = data.map(m => `
+    <tr>
+      <td><div class="user-cell-name">${m.name}</div><div class="user-cell-email">${m.email}</div></td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.subject || '—'}</td>
+      <td style="color:var(--muted);white-space:nowrap">${timeAgo(m.created_at)}</td>
+      <td>${m.is_read ? '' : '<span class="badge badge-blue">Unread</span>'}</td>
+    </tr>`).join('');
+}
+
+/* ════ USERS ════ */
+let usersPage = 1;
+async function loadUsers() {
+  const role   = document.getElementById('userRoleFilter').value;
+  const status = document.getElementById('userStatusFilter').value;
+  const params = new URLSearchParams({ page: usersPage, limit: 20 });
+  if (role)   params.set('role', role);
+  if (status) params.set('status', status);
+
+  const res = await apiFetch(`/admin/users?${params}`);
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+
+  document.getElementById('usersCount').textContent = `${pagination.total} users total`;
+
+  const tbody = document.getElementById('usersBody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-users"></i><p>No users found</p></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.map(u => `
+    <tr>
+      <td>
+        <div class="user-cell">
+          <div class="avatar">${initials(u.first_name, u.last_name)}</div>
+          <div>
+            <div class="user-cell-name">${u.first_name} ${u.last_name}</div>
+            <div class="user-cell-email">${u.email}</div>
+          </div>
+        </div>
+      </td>
+      <td style="color:var(--muted)">${u.phone || '—'}</td>
+      <td>${u.service_interest ? serviceLabel(u.service_interest) : '—'}</td>
+      <td><span class="badge ${roleBadge(u.role)}">${u.role}</span></td>
+      <td>${statusBadge(u.status)}</td>
+      <td style="color:var(--muted);white-space:nowrap">${formatDate(u.created_at)}</td>
+      <td>
+        <button class="btn btn-ghost btn-sm btn-icon" title="Edit" onclick="openUserModal('${u.id}','${u.first_name} ${u.last_name}','${u.email}','${u.role}','${u.status}')">
+          <i class="fas fa-edit"></i>
+        </button>
+      </td>
+    </tr>`).join('');
+
+  renderPagination('usersPag', pagination, (p) => { usersPage = p; loadUsers(); });
+}
+
+function openUserModal(id, name, email, role, status) {
+  document.getElementById('userModalId').value = id;
+  document.getElementById('userModalInfo').innerHTML = `<strong style="color:white">${name}</strong><br>${email}`;
+  document.getElementById('userModalRole').value = role;
+  document.getElementById('userModalStatus').value = status;
+  openModal('modalUser');
+}
+
+async function submitUserUpdate() {
+  const id     = document.getElementById('userModalId').value;
+  const role   = document.getElementById('userModalRole').value;
+  const status = document.getElementById('userModalStatus').value;
+  const res = await apiFetch(`/admin/users/${id}`, { method: 'PATCH', body: JSON.stringify({ role, status }) });
+  if (res && res.ok) {
+    closeModal('modalUser');
+    toast('User updated successfully', 'success');
+    loadUsers();
+  } else {
+    toast('Failed to update user', 'error');
+  }
+}
+
+/* ════ VISA APPLICATIONS ════ */
+let visaPage = 1;
+async function loadVisa() {
+  const status = document.getElementById('visaStatusFilter')?.value || '';
+  const type   = document.getElementById('visaTypeFilter')?.value   || '';
+  const params = new URLSearchParams({ page: visaPage, limit: 20 });
+  if (status) params.set('status', status);
+  if (type)   params.set('type', type);
+
+  const res = await apiFetch(`/visa?${params}`);
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+
+  if (document.getElementById('visaCount'))
+    document.getElementById('visaCount').textContent = `${pagination.total} applications total`;
+
+  const tbody = document.getElementById('visaBody');
+  if (!tbody) return;
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-passport"></i><p>No applications found</p></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = data.map(a => `
+    <tr>
+      <td><div class="user-cell"><div class="avatar">${initials(a.first_name, a.last_name)}</div><div><div class="user-cell-name">${a.first_name} ${a.last_name}</div><div class="user-cell-email">${a.email}</div></div></div></td>
+      <td>${serviceLabel(a.service_type)}</td>
+      <td>${a.destination}</td>
+      <td style="color:var(--muted)">${a.travel_date ? formatDate(a.travel_date) : '—'}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td style="color:var(--muted);white-space:nowrap">${timeAgo(a.submitted_at || a.created_at)}</td>
+      <td>
+        <button class="btn btn-ghost btn-sm" onclick="openVisaModal('${a.id}','${a.status}')">
+          <i class="fas fa-edit"></i> Update
+        </button>
+      </td>
+    </tr>`).join('');
+
+  if (document.getElementById('visaPagInfo'))
+    renderPagination('visaPag', pagination, (p) => { visaPage = p; loadVisa(); });
+}
+
+function openVisaModal(id, status) {
+  document.getElementById('visaModalId').value = id;
+  document.getElementById('visaModalStatus').value = status;
+  document.getElementById('visaModalNotes').value = '';
+  openModal('modalVisaStatus');
+}
+
+async function submitVisaStatus() {
+  const id     = document.getElementById('visaModalId').value;
+  const status = document.getElementById('visaModalStatus').value;
+  const notes  = document.getElementById('visaModalNotes').value;
+  const res = await apiFetch(`/visa/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, adminNotes: notes }) });
+  if (res && res.ok) {
+    closeModal('modalVisaStatus');
+    toast('Application updated. Email sent to client.', 'success');
+    loadVisa(); loadDashboard();
+  } else {
+    toast('Update failed', 'error');
+  }
+}
+
+/* ════ TOURS ════ */
+async function loadTours() {
+  const status = document.getElementById('tourStatusFilter')?.value || '';
+  const params = new URLSearchParams({ limit: 50 });
+  if (status) params.set('status', status);
+
+  const res = await apiFetch(`/bookings/tours?${params}`);
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const tbody = document.getElementById('toursBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-map-marked-alt"></i><p>No tour bookings yet</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(b => `
+    <tr>
+      <td><div class="user-cell-name">${b.first_name} ${b.last_name}</div><div class="user-cell-email">${b.email}</div></td>
+      <td>${b.tour_name}</td>
+      <td style="text-transform:capitalize">${b.tour_category || '—'}</td>
+      <td style="color:var(--muted)">${formatDate(b.travel_date)}</td>
+      <td>${b.num_travelers}</td>
+      <td>${statusBadge(b.status)}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="openBookingModal('${b.id}','tour','${b.status}','${b.tour_name}')"><i class="fas fa-edit"></i></button></td>
+    </tr>`).join('');
+}
+
+/* ════ FLIGHTS ════ */
+async function loadFlights() {
+  const res = await apiFetch('/bookings/flights?limit=50');
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const tbody = document.getElementById('flightsBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-plane"></i><p>No flight bookings yet</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(b => `
+    <tr>
+      <td><div class="user-cell-name">${b.first_name} ${b.last_name}</div><div class="user-cell-email">${b.email}</div></td>
+      <td><strong>${b.origin}</strong> → <strong>${b.destination}</strong></td>
+      <td style="color:var(--muted)">${formatDate(b.departure_date)}</td>
+      <td>${b.passengers}</td>
+      <td style="text-transform:capitalize">${b.cabin_class}</td>
+      <td>${statusBadge(b.status)}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="openBookingModal('${b.id}','flight','${b.status}','${b.origin}→${b.destination}')"><i class="fas fa-edit"></i></button></td>
+    </tr>`).join('');
+}
+
+function openBookingModal(id, type, status, name) {
+  document.getElementById('bookingModalId').value = id;
+  document.getElementById('bookingModalType').value = type;
+  document.getElementById('bookingModalStatus').value = status;
+  document.getElementById('bookingModalTitle').textContent = 'Update ' + (type === 'tour' ? 'Tour' : 'Flight') + ': ' + name;
+  openModal('modalBooking');
+}
+
+async function submitBookingStatus() {
+  const id     = document.getElementById('bookingModalId').value;
+  const type   = document.getElementById('bookingModalType').value;
+  const status = document.getElementById('bookingModalStatus').value;
+  const path   = type === 'tour' ? `/bookings/tours/${id}/status` : `/bookings/flights/${id}/status`;
+  const res = await apiFetch(path, { method: 'PATCH', body: JSON.stringify({ status }) });
+  if (res && res.ok) {
+    closeModal('modalBooking');
+    toast('Booking status updated', 'success');
+    type === 'tour' ? loadTours() : loadFlights();
+    loadDashboard();
+  } else {
+    toast('Update failed', 'error');
+  }
+}
+
+/* ════ MESSAGES ════ */
+async function loadMessages() {
+  const isRead = document.getElementById('msgFilter')?.value;
+  const params = new URLSearchParams({ limit: 50 });
+  if (isRead !== '') params.set('isRead', isRead);
+
+  const res = await apiFetch(`/contact?${params}`);
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+  const tbody = document.getElementById('messagesBody');
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-envelope-open"></i><p>No messages found</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(m => `
+    <tr style="${m.is_read ? '' : 'background:rgba(96,165,250,0.03)'}">
+      <td>
+        <div class="user-cell-name">${m.name}</div>
+        <div class="user-cell-email">${m.email}${m.phone ? ' · ' + m.phone : ''}</div>
+      </td>
+      <td>${m.subject || '—'}</td>
+      <td>${m.service_type ? serviceLabel(m.service_type) : '—'}</td>
+      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)">${m.message}</td>
+      <td style="color:var(--muted);white-space:nowrap">${timeAgo(m.created_at)}</td>
+      <td>${m.is_read ? '<span class="badge badge-gray">Read</span>' : '<span class="badge badge-blue">Unread</span>'}</td>
+      <td>
+        ${!m.is_read ? `<button class="btn btn-ghost btn-sm" onclick="markRead('${m.id}')"><i class="fas fa-check"></i> Read</button>` : ''}
+        <a href="mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject || 'Your inquiry')}" class="btn btn-ghost btn-sm"><i class="fas fa-reply"></i></a>
+      </td>
+    </tr>`).join('');
+}
+
+async function markRead(id) {
+  const res = await apiFetch(`/contact/${id}/read`, { method: 'PATCH' });
+  if (res && res.ok) { toast('Marked as read', 'success'); loadMessages(); loadDashboard(); }
+}
+
+/* ════ APPOINTMENTS ════ */
+async function loadAppointments() {
+  const from    = document.getElementById('apptDateFrom')?.value || '';
+  const to      = document.getElementById('apptDateTo')?.value   || '';
+  const service = document.getElementById('apptServiceFilter')?.value || '';
+
+  const res = await apiFetch('/contact?limit=100');
+  if (!res || !res.ok) return;
+  const { data } = await res.json();
+
+  // Filter to appointment messages (subject contains "Appointment Request")
+  let appts = (data || []).filter(m => m.subject && m.subject.includes('Appointment Request'));
+
+  if (service) appts = appts.filter(m => m.message && m.message.includes(service));
+  if (from)    appts = appts.filter(m => new Date(m.created_at) >= new Date(from));
+  if (to)      appts = appts.filter(m => new Date(m.created_at) <= new Date(to + 'T23:59:59'));
+
+  const tbody = document.getElementById('apptsBody');
+  if (!tbody) return;
+
+  if (!appts.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-calendar-check"></i><p>No appointments found</p></div></td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = appts.map(m => {
+    // Parse appointment details from message body
+    const dateMatch    = m.message?.match(/Date:\s*(.+)/);
+    const timeMatch    = m.message?.match(/Time:\s*(.+)/);
+    const serviceMatch = m.message?.match(/Service:\s*(.+)/);
+    const apptDate    = dateMatch?.[1]?.trim()    || '–';
+    const apptTime    = timeMatch?.[1]?.trim()    || '–';
+    const svc         = serviceMatch?.[1]?.trim() || m.service_type || '–';
+
+    return `<tr style="${m.is_read ? '' : 'background:rgba(96,165,250,0.03)'}">
+      <td>
+        <div class="user-cell-name">${m.name}</div>
+        <div class="user-cell-email">${m.email}</div>
+      </td>
+      <td>${svc}</td>
+      <td style="font-weight:600;white-space:nowrap">${apptDate}</td>
+      <td style="white-space:nowrap">${apptTime}</td>
+      <td style="color:var(--muted);white-space:nowrap">${timeAgo(m.created_at)}</td>
+      <td>${m.is_read ? '<span class="badge badge-green">Confirmed</span>' : '<span class="badge badge-yellow">Pending</span>'}</td>
+      <td style="display:flex;gap:6px;flex-wrap:nowrap">
+        ${!m.is_read ? `<button class="btn btn-ghost btn-sm" onclick="confirmAppt('${m.id}','${m.email}','${m.name}')"><i class="fas fa-check"></i> Confirm</button>` : ''}
+        <a href="mailto:${m.email}?subject=Appointment Confirmation" class="btn btn-ghost btn-sm"><i class="fas fa-reply"></i></a>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function confirmAppt(id, email, name) {
+  const res = await apiFetch(`/contact/${id}/read`, { method: 'PATCH' });
+  if (res && res.ok) {
+    toast(`Appointment confirmed for ${name}`, 'success');
+    loadAppointments();
+  } else {
+    toast('Failed to confirm', 'error');
+  }
+}
+
+/* ════ HELPERS ════ */
+function initials(first, last) { return ((first||'')[0]+(last||'')[0]).toUpperCase()||'?'; }
+
+function formatDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+function timeAgo(d) {
+  if (!d) return '—';
+  const diff = Date.now() - new Date(d).getTime();
+  const mins = Math.floor(diff/60000);
+  if (mins < 1)   return 'just now';
+  if (mins < 60)  return mins + 'm ago';
+  if (mins < 1440)return Math.floor(mins/60) + 'h ago';
+  return Math.floor(mins/1440) + 'd ago';
+}
+
+function statusBadge(s) {
+  const map = {
+    active: 'badge-green', pending: 'badge-yellow', suspended: 'badge-red',
+    submitted: 'badge-blue', in_review: 'badge-yellow', approved: 'badge-green',
+    rejected: 'badge-red', cancelled: 'badge-gray', draft: 'badge-gray',
+    confirmed: 'badge-green', completed: 'badge-purple',
+  };
+  return `<span class="badge ${map[s]||'badge-gray'}">${s?.replace(/_/g,' ')}</span>`;
+}
+
+function roleBadge(r) { return { admin:'badge-red', staff:'badge-yellow', client:'badge-blue' }[r]||'badge-gray'; }
+
+function serviceLabel(s) {
+  return { study_visa:'Study Visa', work_visa:'Work Visa', tourist_visa:'Tourist Visa',
+           tours:'Tours', flight:'Flight', other:'Other' }[s] || s;
+}
+
+function renderPagination(prefix, pag, cb) {
+  const info = document.getElementById(prefix + 'Info');
+  const btns = document.getElementById(prefix + 'Btns');
+  if (!info || !btns) return;
+  const total = pag.total, limit = pag.limit, page = pag.page;
+  const pages = Math.ceil(total / limit);
+  info.textContent = `Showing ${Math.min((page-1)*limit+1, total)}–${Math.min(page*limit, total)} of ${total}`;
+  btns.innerHTML = '';
+  for (let i = 1; i <= Math.min(pages, 7); i++) {
+    const b = document.createElement('button');
+    b.className = 'page-btn' + (i === page ? ' active' : '');
+    b.textContent = i;
+    b.onclick = () => cb(i);
+    btns.appendChild(b);
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function toast(msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle success-i':'fa-exclamation-circle error-i'}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+function onSearch(val) {
+  // Filter visible table rows
+  const active = document.querySelector('.view.active');
+  if (!active) return;
+  const rows = active.querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+/* ════ MISSING HELPERS ════ */
+
+function toast(msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  if (!c) return;
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle success-i' : 'fa-exclamation-circle error-i'}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
+
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+}
+
+function onSearch(val) {
+  const active = document.querySelector('.view.active');
+  if (!active) return;
+  const rows = active.querySelectorAll('tbody tr');
+  const q = val.toLowerCase();
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ════ MANAGE TOURS (Content) ════ */
+async function loadManageTours() {
+  const tbody = document.getElementById('toursContentBody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+  const res = await apiFetch('/content/tours?limit=100');
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+  document.getElementById('toursContentCount').textContent = `${(pagination||{}).total || data.length} tours total`;
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><i class="fas fa-globe-africa"></i><p>No tours yet. Add your first tour.</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(t => `
+    <tr>
+      <td><div style="font-weight:700;color:white">${t.title}</div><div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${t.location||'–'}</div></td>
+      <td><span class="badge badge-blue" style="text-transform:capitalize">${t.category}</span></td>
+      <td style="color:var(--muted)">${t.duration||'–'}</td>
+      <td style="font-weight:700;color:white">$${Number(t.price).toLocaleString()}</td>
+      <td>${t.badge ? `<span class="badge badge-yellow">${t.badge}</span>` : '–'}</td>
+      <td>${t.is_featured ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-gray">No</span>'}</td>
+      <td>${t.is_active ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-red">Archived</span>'}</td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="editTour('${t.id}')"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleTourFeatured('${t.id}',${!t.is_featured})" title="${t.is_featured?'Unfeature':'Feature'}"><i class="fas fa-star" style="color:${t.is_featured?'#fbbf24':'var(--muted)'}"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="archiveTour('${t.id}')"><i class="fas fa-archive"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+async function toggleTourFeatured(id, featured) {
+  const res = await apiFetch(`/content/tours/${id}`, { method:'PATCH', body: JSON.stringify({ isFeatured: featured }) });
+  if (res && res.ok) { toast(`Tour ${featured ? 'featured' : 'unfeatured'}`, 'success'); loadManageTours(); }
+}
+
+async function archiveTour(id) {
+  if (!confirm('Archive this tour? It will be hidden from the public site.')) return;
+  const res = await apiFetch(`/content/tours/${id}`, { method:'DELETE' });
+  if (res && res.ok) { toast('Tour archived', 'success'); loadManageTours(); }
+}
+
+function openTourModal(tour = null) {
+  // Build a simple prompt-based form for now — full modal below
+  const title = prompt('Tour Title:', tour?.title || '');
+  if (!title) return;
+  const category = prompt('Category (rwanda/africa/europe/asia/middle_east):', tour?.category || 'rwanda');
+  const price    = prompt('Price (USD):', tour?.price || '');
+  const duration = prompt('Duration (e.g. 3 Days):', tour?.duration || '');
+  const location = prompt('Location:', tour?.location || '');
+  const imageUrl = prompt('Image URL (Unsplash link):', tour?.image_url || '');
+  const badge    = prompt('Badge (Best Seller / Popular / leave blank):', tour?.badge || '');
+  const desc     = prompt('Short Description:', tour?.description || '');
+  const featured = confirm('Feature this tour?');
+
+  const body = { title, category, price: parseFloat(price), duration, location, imageUrl, badge: badge||null, description: desc, isFeatured: featured };
+  const method = tour ? 'PATCH' : 'POST';
+  const path   = tour ? `/content/tours/${tour.id}` : '/content/tours';
+
+  apiFetch(path, { method, body: JSON.stringify(body) }).then(res => {
+    if (res && res.ok) { toast(tour ? 'Tour updated' : 'Tour created', 'success'); loadManageTours(); }
+    else { toast('Failed to save tour', 'error'); }
+  });
+}
+
+function editTour(id) {
+  apiFetch(`/content/tours/${id}`).then(async res => {
+    if (res && res.ok) { const { data } = await res.json(); openTourModal(data); }
+  });
+}
+
+/* ════ OPPORTUNITIES (Content) ════ */
+async function loadOpportunities() {
+  const type  = document.getElementById('oppTypeFilter')?.value || '';
+  const tbody = document.getElementById('oppsBody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+
+  const params = new URLSearchParams({ limit: 100 });
+  if (type) params.set('type', type);
+  const res = await apiFetch(`/content/opportunities?${params}`);
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+  document.getElementById('oppsCount').textContent = `${(pagination||{}).total || data.length} opportunities`;
+
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><i class="fas fa-briefcase"></i><p>No opportunities yet.</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(o => `
+    <tr>
+      <td><div style="font-weight:700;color:white">${o.title}</div><div style="font-size:0.74rem;color:var(--muted);margin-top:2px">${o.description ? o.description.substring(0,60)+'…' : ''}</div></td>
+      <td><span class="badge ${o.type==='job'?'badge-blue':'badge-purple'}" style="text-transform:capitalize">${o.type}</span></td>
+      <td>${o.country}</td>
+      <td style="color:var(--muted)">${o.organization||'–'}</td>
+      <td style="color:var(--muted)">${o.deadline ? formatDate(o.deadline) : '–'}</td>
+      <td>${o.is_featured ? '<span class="badge badge-green">Yes</span>' : '<span class="badge badge-gray">No</span>'}</td>
+      <td>${o.is_active ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-red">Archived</span>'}</td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="toggleOppFeatured('${o.id}',${!o.is_featured})"><i class="fas fa-star" style="color:${o.is_featured?'#fbbf24':'var(--muted)'}"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="archiveOpp('${o.id}')"><i class="fas fa-archive"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+async function toggleOppFeatured(id, featured) {
+  const res = await apiFetch(`/content/opportunities/${id}`, { method:'PATCH', body: JSON.stringify({ isFeatured: featured }) });
+  if (res && res.ok) { toast(`Opportunity ${featured?'featured':'unfeatured'}`, 'success'); loadOpportunities(); }
+}
+
+async function archiveOpp(id) {
+  if (!confirm('Archive this opportunity?')) return;
+  const res = await apiFetch(`/content/opportunities/${id}`, { method:'DELETE' });
+  if (res && res.ok) { toast('Archived', 'success'); loadOpportunities(); }
+}
+
+function openOppModal() {
+  const type   = prompt('Type (job / scholarship):', 'job');
+  if (!type) return;
+  const title  = prompt('Title:', '');
+  if (!title) return;
+  const country= prompt('Country:', '');
+  const org    = prompt('Organization:', '');
+  const desc   = prompt('Description:', '');
+  const reqs   = prompt('Requirements:', '');
+  const benefits = prompt('Benefits:', '');
+  const deadline = prompt('Deadline (YYYY-MM-DD or leave blank):', '');
+  const featured = confirm('Feature this opportunity?');
+
+  const body = { type, title, country, organization: org||null, description: desc||null,
+                 requirements: reqs||null, benefits: benefits||null,
+                 deadline: deadline||null, isFeatured: featured };
+  apiFetch('/content/opportunities', { method:'POST', body: JSON.stringify(body) }).then(res => {
+    if (res && res.ok) { toast('Opportunity created', 'success'); loadOpportunities(); }
+    else { toast('Failed to create', 'error'); }
+  });
+}
+
+/* ════ REVIEWS (Content) ════ */
+async function loadAdminReviews() {
+  const approved = document.getElementById('reviewStatusFilter')?.value;
+  const tbody = document.getElementById('reviewsBody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>';
+  const params = new URLSearchParams({ limit: 100 });
+  if (approved !== undefined && approved !== '') params.set('approved', approved);
+  const res = await apiFetch(`/content/reviews/all?${params}`);
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+  document.getElementById('reviewsCount').textContent = `${(pagination||{}).total || data.length} reviews`;
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><i class="fas fa-star"></i><p>No reviews found.</p></div></td></tr>'; return; }
+  tbody.innerHTML = data.map(r => `
+    <tr style="${!r.is_approved?'background:rgba(96,165,250,0.03)':''}">
+      <td><div style="font-weight:700;color:white">${r.name}</div><div style="font-size:0.74rem;color:var(--muted)">${r.email||''}</div></td>
+      <td>${r.service_type ? serviceLabel(r.service_type) : '–'}</td>
+      <td style="color:var(--muted)">${r.destination||'–'}</td>
+      <td>${'★'.repeat(r.rating||5)}</td>
+      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)">"${r.quote}"</td>
+      <td style="color:var(--muted);white-space:nowrap">${timeAgo(r.created_at)}</td>
+      <td>
+        ${r.is_approved ? '<span class="badge badge-green">Approved</span>' : '<span class="badge badge-yellow">Pending</span>'}
+        ${r.is_featured ? '<span class="badge badge-purple" style="margin-left:4px">Featured</span>' : ''}
+      </td>
+      <td style="display:flex;gap:5px;flex-wrap:nowrap">
+        ${!r.is_approved ? `<button class="btn btn-ghost btn-sm" onclick="approveReview('${r.id}')"><i class="fas fa-check"></i> Approve</button>` : ''}
+        <button class="btn btn-ghost btn-sm" onclick="toggleReviewFeatured('${r.id}',${!r.is_featured})" title="${r.is_featured?'Unfeature':'Feature'}"><i class="fas fa-star" style="color:${r.is_featured?'#fbbf24':'var(--muted)'}"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="deleteReview('${r.id}')"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+async function approveReview(id) {
+  const res = await apiFetch(`/content/reviews/${id}`, { method:'PATCH', body: JSON.stringify({ isApproved: true }) });
+  if (res && res.ok) { toast('Review approved', 'success'); loadAdminReviews(); }
+}
+
+async function toggleReviewFeatured(id, featured) {
+  const res = await apiFetch(`/content/reviews/${id}`, { method:'PATCH', body: JSON.stringify({ isFeatured: featured }) });
+  if (res && res.ok) { toast(`Review ${featured?'featured':'unfeatured'}`, 'success'); loadAdminReviews(); }
+}
+
+async function deleteReview(id) {
+  if (!confirm('Delete this review permanently?')) return;
+  const res = await apiFetch(`/content/reviews/${id}`, { method:'DELETE' });
+  if (res && res.ok) { toast('Review deleted', 'success'); loadAdminReviews(); }
+}
+
+/* ════ NEWSLETTER ════ */
+let nlPage = 1;
+
+async function loadNewsletter() {
+  // Load stats
+  const [activeRes, unsubRes] = await Promise.all([
+    apiFetch('/newsletter/subscribers?status=active&limit=1'),
+    apiFetch('/newsletter/subscribers?status=unsubscribed&limit=1'),
+  ]);
+
+  if (activeRes && activeRes.ok) {
+    const { pagination } = await activeRes.json();
+    document.getElementById('nl-active').textContent = pagination.total;
+    document.getElementById('nl-total').textContent  = pagination.total;
+    document.getElementById('bcCount').textContent   = pagination.total;
+  }
+  if (unsubRes && unsubRes.ok) {
+    const { pagination } = await unsubRes.json();
+    document.getElementById('nl-unsub').textContent = pagination.total;
+    const active = parseInt(document.getElementById('nl-active').textContent) || 0;
+    document.getElementById('nl-total').textContent = active + pagination.total;
+  }
+
+  loadSubscribers();
+}
+
+async function loadSubscribers() {
+  const params = new URLSearchParams({ status: 'active', page: nlPage, limit: 20 });
+  const res = await apiFetch(`/newsletter/subscribers?${params}`);
+  if (!res || !res.ok) return;
+  const { data, pagination } = await res.json();
+
+  document.getElementById('nlSubCount').textContent = `${pagination.total} active subscribers`;
+
+  const tbody = document.getElementById('nlSubBody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr><td colspan="3"><div class="empty-state"><i class="fas fa-envelope-open"></i><p>No subscribers yet</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.map(s => `
+    <tr>
+      <td style="color:white">${s.email}</td>
+      <td><span class="badge badge-green">Active</span></td>
+      <td style="color:var(--muted)">${formatDate(s.subscribed_at)}</td>
+    </tr>`).join('');
+
+  renderPagination('nlPag', pagination, p => { nlPage = p; loadSubscribers(); });
+}
+
+function exportSubscribers() {
+  toast('Fetching subscribers for export…', 'success');
+  apiFetch('/newsletter/subscribers?status=active&limit=9999').then(async res => {
+    if (!res || !res.ok) { toast('Export failed', 'error'); return; }
+    const { data } = await res.json();
+    const csv = 'Email,Status,Subscribed At\n' + data.map(s => `${s.email},${s.status},${s.subscribed_at}`).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = 'subscribers.csv'; a.click();
+    URL.revokeObjectURL(url);
+    toast(`Exported ${data.length} subscribers`, 'success');
+  });
+}
+
+function applyTemplate(type) {
+  const templates = {
+    promo: `<div style="font-family:sans-serif;max-width:600px;margin:auto">
+  <h2 style="color:#7f1d1d">🎉 Special Offer from Rama Travels!</h2>
+  <p>Dear Subscriber,</p>
+  <p>We have an exclusive deal just for you. [Add offer details here]</p>
+  <a href="https://ramatravels.com" style="display:inline-block;padding:12px 28px;background:#7f1d1d;color:white;text-decoration:none;border-radius:8px;font-weight:600;margin:16px 0">View Offer</a>
+  <p style="color:#6b7280;font-size:13px">Rama Travels Rwanda · +250 788 000 000</p>
+</div>`,
+    update: `<div style="font-family:sans-serif;max-width:600px;margin:auto">
+  <h2 style="color:#1f2937">📰 News from Rama Travels</h2>
+  <p>Dear Subscriber,</p>
+  <p>[Your news update content here]</p>
+  <p>Stay tuned for more exciting updates from the Rama Travels team.</p>
+  <p style="color:#6b7280;font-size:13px">Best regards,<br>The Rama Travels Team</p>
+</div>`,
+    visa: `<div style="font-family:sans-serif;max-width:600px;margin:auto">
+  <h2 style="color:#7f1d1d">⚠️ Important Visa Update</h2>
+  <p>Dear Subscriber,</p>
+  <p>We want to inform you about an important update regarding visa processing for [destination].</p>
+  <p>[Add visa update details here]</p>
+  <a href="https://ramatravels.com/contact.html" style="display:inline-block;padding:12px 28px;background:#7f1d1d;color:white;text-decoration:none;border-radius:8px;font-weight:600;margin:16px 0">Contact Us</a>
+  <p style="color:#6b7280;font-size:13px">Rama Travels Rwanda · info@ramatravels.com</p>
+</div>`,
+  };
+  if (templates[type]) {
+    document.getElementById('bcContent').value = templates[type];
+  }
+}
+
+async function sendBroadcast() {
+  const subject = document.getElementById('bcSubject').value.trim();
+  const htmlContent = document.getElementById('bcContent').value.trim();
+  const result = document.getElementById('broadcastResult');
+
+  if (!subject || !htmlContent) {
+    result.style.display = 'block';
+    result.style.background = 'rgba(248,113,113,0.1)';
+    result.style.border = '1px solid rgba(248,113,113,0.25)';
+    result.style.color = 'var(--red)';
+    result.innerHTML = '<i class="fas fa-exclamation-circle"></i> Subject and email content are required.';
+    return;
+  }
+
+  if (!confirm(`Send this email to all active subscribers? This cannot be undone.`)) return;
+
+  const btn = document.getElementById('bcBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+  const res = await apiFetch('/newsletter/broadcast', {
+    method: 'POST',
+    body: JSON.stringify({ subject, htmlContent }),
+  });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send to All Subscribers';
+  result.style.display = 'block';
+
+  if (res && res.ok) {
+    const data = await res.json();
+    result.style.background = 'rgba(74,222,128,0.1)';
+    result.style.border = '1px solid rgba(74,222,128,0.25)';
+    result.style.color = 'var(--green)';
+    result.innerHTML = `<i class="fas fa-check-circle"></i> ${data.message}`;
+    toast(data.message, 'success');
+    // Clear form
+    document.getElementById('bcSubject').value = '';
+    document.getElementById('bcContent').value = '';
+    document.getElementById('bcPreview').value = '';
+  } else {
+    const data = res ? await res.json() : {};
+    result.style.background = 'rgba(248,113,113,0.1)';
+    result.style.border = '1px solid rgba(248,113,113,0.25)';
+    result.style.color = 'var(--red)';
+    result.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${data.message || 'Failed to send broadcast. Check your Brevo API key in .env'}`;
+    toast('Broadcast failed', 'error');
+  }
+}
+</script>
+</body>
+</html>

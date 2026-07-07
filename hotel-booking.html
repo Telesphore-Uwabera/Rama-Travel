@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book hotels and accommodation worldwide with Rama Travels. Handpicked hotels, best rates, and 24/7 support.">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>Hotel Booking | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .page-hero { min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 60px;background:linear-gradient(180deg,rgba(10,13,20,0.88),rgba(10,13,20,0.6)),url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=82') center/cover; }
+    .page-hero-label { display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#ef4444;margin-bottom:16px; }
+    .page-hero-label::before { content:'';width:24px;height:2px;background:#ef4444; }
+    .page-hero-title { font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:white;line-height:1.1;margin-bottom:14px;letter-spacing:-0.02em; }
+    .page-hero-subtitle { font-size:1rem;color:rgba(255,255,255,0.62);max-width:560px; }
+    .search-card { background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:24px;padding:36px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+    .search-grid { display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;align-items:end;margin-bottom:24px; }
+    .s-field { display:flex;flex-direction:column;gap:7px; }
+    .s-label { font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.1em; }
+    .s-input, .s-select { padding:13px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:white;font-family:inherit;font-size:0.87rem;outline:none;transition:border-color 0.2s;width:100%; }
+    .s-input:focus,.s-select:focus { border-color:rgba(239,68,68,0.5); }
+    .s-select option { background:#111827; }
+    .s-select { cursor:pointer;appearance:none;-webkit-appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 12px center;padding-right:30px; }
+    .search-row2 { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px; }
+    .search-btn { width:100%;padding:15px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px; }
+    .search-btn:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(127,29,29,0.4); }
+    .why-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+    .why-card { background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:28px 24px;text-align:center; }
+    .why-icon { font-size:2rem;margin-bottom:14px;background:linear-gradient(135deg,#ef4444,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .why-title { font-size:0.95rem;font-weight:700;color:white;margin-bottom:8px; }
+    .why-desc { font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.7; }
+    .hotels-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px; }
+    .hotel-card { background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden;transition:all 0.3s;cursor:pointer; }
+    .hotel-card:hover { transform:translateY(-4px);border-color:rgba(239,68,68,0.3);box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+    .hotel-img { height:180px;object-fit:cover;width:100%;display:block; }
+    .hotel-body { padding:18px 20px; }
+    .hotel-stars { color:#f59e0b;font-size:0.78rem;margin-bottom:6px; }
+    .hotel-name { font-size:0.98rem;font-weight:800;color:white;margin-bottom:4px; }
+    .hotel-city { font-size:0.78rem;color:rgba(255,255,255,0.45);margin-bottom:10px;display:flex;align-items:center;gap:5px; }
+    .hotel-amenities { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px; }
+    .amen-pill { padding:3px 9px;background:rgba(255,255,255,0.06);border-radius:6px;font-size:0.72rem;color:rgba(255,255,255,0.55); }
+    .hotel-footer { display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06); }
+    .hotel-price { font-size:1rem;font-weight:900;color:white; }
+    .hotel-price span { font-size:0.72rem;color:rgba(255,255,255,0.4);font-weight:400; }
+    .inquire-btn { padding:8px 16px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all 0.2s; }
+    .inquire-btn:hover { transform:translateY(-1px);box-shadow:0 4px 12px rgba(127,29,29,0.4); }
+    .dest-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:14px; }
+    .dest-chip { display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:12px;cursor:pointer;transition:all 0.2s; }
+    .dest-chip:hover { background:rgba(127,29,29,0.15);border-color:rgba(239,68,68,0.3); }
+    .dest-flag { font-size:1.4rem; }
+    .dest-name { font-size:0.85rem;font-weight:600;color:white; }
+    .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s; }
+    .modal-overlay.open { opacity:1;pointer-events:all; }
+    .modal { background:#0d1117;border:1px solid rgba(255,255,255,0.08);border-radius:20px;width:min(520px,95vw);max-height:90vh;overflow-y:auto;padding:32px 36px; }
+    .modal-title { font-size:1.2rem;font-weight:900;color:white;margin-bottom:4px; }
+    .modal-sub { font-size:0.82rem;color:rgba(255,255,255,0.4);margin-bottom:24px; }
+    .modal-close-row { display:flex;align-items:center;justify-content:space-between;margin-bottom:20px; }
+    .modal-x { background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:white;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.85rem; }
+    .m-field { margin-bottom:18px; }
+    .m-label { font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:block; }
+    .m-input,.m-textarea { width:100%;padding:11px 0;border:none;border-bottom:1.5px solid rgba(255,255,255,0.15);background:transparent;color:white;font-family:inherit;font-size:0.88rem;outline:none;transition:border-color 0.2s; }
+    .m-input:focus,.m-textarea:focus { border-bottom-color:rgba(239,68,68,0.7); }
+    .m-input::placeholder,.m-textarea::placeholder { color:rgba(255,255,255,0.2); }
+    .m-textarea { resize:none;min-height:70px; }
+    .m-grid-2 { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+    .m-submit { width:100%;padding:14px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:8px; }
+    .m-submit:hover { transform:translateY(-2px);box-shadow:0 6px 20px rgba(127,29,29,0.4); }
+    .m-submit:disabled { opacity:0.6;cursor:not-allowed;transform:none; }
+    @media (max-width:1100px) { .hotels-grid { grid-template-columns:1fr 1fr; } .dest-grid { grid-template-columns:repeat(4,1fr); } }
+    @media (max-width:900px) { .search-grid { grid-template-columns:1fr 1fr; } .search-row2 { grid-template-columns:1fr 1fr; } .why-grid { grid-template-columns:1fr; } }
+    @media (max-width:640px) { .hotels-grid { grid-template-columns:1fr; } .dest-grid { grid-template-columns:repeat(2,1fr); } .search-grid { grid-template-columns:1fr; } .search-row2 { grid-template-columns:1fr; } .search-card { padding:24px 20px; } .modal { padding:24px 20px; } .m-grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+    <ul class="navbar-menu"></ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+<a href="index.html" style="position:fixed;top:20px;right:24px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255,255,255,0.75);font-size:0.84rem;font-weight:600;text-decoration:none;backdrop-filter:blur(10px)"><i class="fas fa-home"></i> Home</a>
+
+<section class="page-hero page-hero-hotel-booking">
+  <span class="page-hero-label">Accommodation</span>
+  <h1 class="page-hero-title">Hotel &amp; <span class="gradient-text">Accommodation</span></h1>
+  <p class="page-hero-subtitle">Handpicked hotels worldwide at the best rates, with 24/7 support for a seamless stay.</p>
+</section>
+
+<section class="section" style="padding:70px 0 40px">
+  <div class="container">
+    <div class="search-card reveal">
+      <h2 style="font-size:1.2rem;font-weight:800;color:white;margin-bottom:24px;display:flex;align-items:center;gap:10px"><i class="fas fa-search" style="color:#ef4444"></i> Find Your Hotel</h2>
+      <div class="search-grid">
+        <div class="s-field">
+          <label class="s-label">Destination City</label>
+          <select class="s-select" id="srchDest">
+            <option value="">Select city…</option>
+            <optgroup label="Africa"><option>Kigali, Rwanda</option><option>Nairobi, Kenya</option><option>Cape Town, South Africa</option><option>Zanzibar, Tanzania</option><option>Accra, Ghana</option><option>Lagos, Nigeria</option></optgroup>
+            <optgroup label="Europe"><option>London, UK</option><option>Paris, France</option><option>Berlin, Germany</option><option>Amsterdam, Netherlands</option><option>Rome, Italy</option><option>Barcelona, Spain</option></optgroup>
+            <optgroup label="Middle East"><option>Dubai, UAE</option><option>Abu Dhabi, UAE</option><option>Doha, Qatar</option></optgroup>
+            <optgroup label="Asia"><option>Bangkok, Thailand</option><option>Singapore</option><option>Tokyo, Japan</option><option>Beijing, China</option></optgroup>
+            <optgroup label="Americas"><option>New York, USA</option><option>Toronto, Canada</option><option>Montreal, Canada</option></optgroup>
+            <optgroup label="Oceania"><option>Sydney, Australia</option><option>Melbourne, Australia</option></optgroup>
+          </select>
+        </div>
+        <div class="s-field"><label class="s-label">Check-in Date</label><input class="s-input" type="date" id="srchCheckin"></div>
+        <div class="s-field"><label class="s-label">Check-out Date</label><input class="s-input" type="date" id="srchCheckout"></div>
+        <div class="s-field">
+          <label class="s-label">Guests</label>
+          <select class="s-select" id="srchGuests">
+            <option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option>
+            <option value="5">5 Guests</option><option value="6">6 Guests</option><option value="7">7 Guests</option><option value="8+">8+ Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-row2">
+        <div class="s-field">
+          <label class="s-label">Room Type</label>
+          <select class="s-select" id="srchRoom"><option>Standard</option><option>Deluxe</option><option>Suite</option><option>Apartment</option></select>
+        </div>
+        <div class="s-field">
+          <label class="s-label">Budget Range (per night)</label>
+          <select class="s-select" id="srchBudget">
+            <option>Under $50</option><option>$50 – $100</option><option>$100 – $200</option><option>$200 – $400</option><option>$400+</option>
+          </select>
+        </div>
+        <div class="s-field" style="justify-content:flex-end">
+          <button class="search-btn" onclick="openInquiryModal('Custom Hotel Inquiry','')"><i class="fas fa-search"></i> Find Hotels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-darker" style="padding:50px 0">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon"><i class="fas fa-hotel"></i></div><div class="why-title">Handpicked Hotels</div><div class="why-desc">Every hotel is personally vetted for quality, safety, and value. No surprises when you arrive.</div></div>
+      <div class="why-card reveal delay-1"><div class="why-icon"><i class="fas fa-tag"></i></div><div class="why-title">Best Rates</div><div class="why-desc">We negotiate exclusive rates with hotels worldwide, ensuring you get the lowest price guaranteed.</div></div>
+      <div class="why-card reveal delay-2"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-title">24/7 Support</div><div class="why-desc">Our team is available around the clock to assist with booking changes, upgrades, or emergencies.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding:70px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label reveal">Featured</div>
+      <h2 class="reveal delay-1" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:white;letter-spacing:-0.02em;margin-top:8px">Popular Hotels</h2>
+      <p class="reveal delay-2" style="color:rgba(255,255,255,0.5);margin-top:10px;font-size:0.9rem">Handpicked stays for every budget and preference</p>
+    </div>
+    <div class="hotels-grid">
+      <div class="hotel-card reveal delay-1">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80" alt="Kigali Marriott Hotel" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">Kigali Marriott Hotel</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>Kigali, Rwanda</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-wifi"></i> WiFi</span><span class="amen-pill"><i class="fas fa-swimming-pool"></i> Pool</span><span class="amen-pill"><i class="fas fa-utensils"></i> Breakfast</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$180 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('Kigali Marriott Hotel','Kigali, Rwanda')">Inquire</button></div>
+        </div>
+      </div>
+      <div class="hotel-card reveal delay-2">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="The Savoy London" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">The Savoy London</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>London, UK</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-wifi"></i> WiFi</span><span class="amen-pill"><i class="fas fa-spa"></i> Spa</span><span class="amen-pill"><i class="fas fa-dumbbell"></i> Gym</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$420 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('The Savoy London','London, UK')">Inquire</button></div>
+        </div>
+      </div>
+      <div class="hotel-card reveal delay-3">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600&q=80" alt="Burj Al Arab Dubai" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">Jumeirah Beach Hotel</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>Dubai, UAE</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-swimming-pool"></i> Pool</span><span class="amen-pill"><i class="fas fa-umbrella-beach"></i> Beach</span><span class="amen-pill"><i class="fas fa-utensils"></i> All-inclusive</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$340 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('Jumeirah Beach Hotel','Dubai, UAE')">Inquire</button></div>
+        </div>
+      </div>
+      <div class="hotel-card reveal delay-1">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80" alt="Zanzibar Beach Resort" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">Zanzibar Beach Resort</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>Zanzibar, Tanzania</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-swimming-pool"></i> Pool</span><span class="amen-pill"><i class="fas fa-umbrella-beach"></i> Beach</span><span class="amen-pill"><i class="fas fa-wifi"></i> WiFi</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$120 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('Zanzibar Beach Resort','Zanzibar, Tanzania')">Inquire</button></div>
+        </div>
+      </div>
+      <div class="hotel-card reveal delay-2">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80" alt="Hotel Paris Le Marais" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">Hotel Le Marais Paris</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>Paris, France</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-wifi"></i> WiFi</span><span class="amen-pill"><i class="fas fa-coffee"></i> Breakfast</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$220 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('Hotel Le Marais Paris','Paris, France')">Inquire</button></div>
+        </div>
+      </div>
+      <div class="hotel-card reveal delay-3">
+        <img class="hotel-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Sydney Harbour Hotel" loading="lazy">
+        <div class="hotel-body">
+          <div class="hotel-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <div class="hotel-name">Park Hyatt Sydney</div>
+          <div class="hotel-city"><i class="fas fa-map-marker-alt"></i>Sydney, Australia</div>
+          <div class="hotel-amenities"><span class="amen-pill"><i class="fas fa-swimming-pool"></i> Pool</span><span class="amen-pill"><i class="fas fa-spa"></i> Spa</span><span class="amen-pill"><i class="fas fa-wifi"></i> WiFi</span></div>
+          <div class="hotel-footer"><div class="hotel-price">$380 <span>/night</span></div><button class="inquire-btn" onclick="openInquiryModal('Park Hyatt Sydney','Sydney, Australia')">Inquire</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-darker" style="padding:50px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="section-label">Destinations</div>
+      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:white;margin-top:8px;letter-spacing:-0.02em">Popular Destinations</h2>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-chip reveal" onclick="openInquiryModal('Hotel in Dubai, UAE','')"><div class="dest-flag">🇦🇪</div><div class="dest-name">Dubai</div></div>
+      <div class="dest-chip reveal delay-1" onclick="openInquiryModal('Hotel in London, UK','')"><div class="dest-flag">🇬🇧</div><div class="dest-name">London</div></div>
+      <div class="dest-chip reveal delay-2" onclick="openInquiryModal('Hotel in Paris, France','')"><div class="dest-flag">🇫🇷</div><div class="dest-name">Paris</div></div>
+      <div class="dest-chip reveal delay-3" onclick="openInquiryModal('Hotel in Toronto, Canada','')"><div class="dest-flag">🇨🇦</div><div class="dest-name">Toronto</div></div>
+      <div class="dest-chip reveal" onclick="openInquiryModal('Hotel in New York, USA','')"><div class="dest-flag">🇺🇸</div><div class="dest-name">New York</div></div>
+      <div class="dest-chip reveal delay-1" onclick="openInquiryModal('Hotel in Zanzibar, Tanzania','')"><div class="dest-flag">🇹🇿</div><div class="dest-name">Zanzibar</div></div>
+      <div class="dest-chip reveal delay-2" onclick="openInquiryModal('Hotel in Sydney, Australia','')"><div class="dest-flag">🇦🇺</div><div class="dest-name">Sydney</div></div>
+      <div class="dest-chip reveal delay-3" onclick="openInquiryModal('Hotel in Berlin, Germany','')"><div class="dest-flag">🇩🇪</div><div class="dest-name">Berlin</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Inquiry Modal -->
+<div class="modal-overlay" id="inquiryModal">
+  <div class="modal">
+    <div class="modal-close-row">
+      <div><div class="modal-title" id="modalHotelName">Hotel Inquiry</div><div class="modal-sub" id="modalHotelCity">Fill in your details and we'll get back to you within 2 hours.</div></div>
+      <div class="modal-x" onclick="closeModal()"><i class="fas fa-times"></i></div>
+    </div>
+    <div id="modalSuccessState" style="display:none;text-align:center;padding:30px 0">
+      <div style="width:60px;height:60px;background:rgba(74,222,128,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#4ade80;margin:0 auto 16px"><i class="fas fa-check"></i></div>
+      <h3 style="font-size:1.1rem;font-weight:800;color:white;margin-bottom:8px">Inquiry Sent!</h3>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.88rem">We'll confirm your hotel options within 2 hours.</p>
+      <button onclick="closeModal()" style="margin-top:20px;padding:10px 24px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer">Close</button>
+    </div>
+    <form id="inquiryForm" onsubmit="submitInquiry(event)">
+      <div class="m-grid-2">
+        <div class="m-field"><label class="m-label">Full Name *</label><input class="m-input" id="mName" placeholder="Your name" required></div>
+        <div class="m-field"><label class="m-label">Email *</label><input class="m-input" id="mEmail" type="email" placeholder="your@email.com" required></div>
+      </div>
+      <div class="m-grid-2">
+        <div class="m-field"><label class="m-label">Phone</label><input class="m-input" id="mPhone" placeholder="+250 7XX XXX XXX"></div>
+        <div class="m-field"><label class="m-label">Check-in Date *</label><input class="m-input" id="mCheckin" type="date" required></div>
+      </div>
+      <div class="m-grid-2">
+        <div class="m-field"><label class="m-label">Check-out Date *</label><input class="m-input" id="mCheckout" type="date" required></div>
+        <div class="m-field"><label class="m-label">Guests</label><input class="m-input" id="mGuests" type="number" min="1" max="20" placeholder="2"></div>
+      </div>
+      <div class="m-field"><label class="m-label">Message / Special Requests</label><textarea class="m-textarea" id="mMessage" placeholder="Room preferences, arrival time, special requests…"></textarea></div>
+      <div id="mError" style="display:none;padding:10px 14px;background:rgba(248,113,113,0.1);border-radius:8px;color:#f87171;font-size:0.82rem;margin-bottom:12px"></div>
+      <button type="submit" class="m-submit" id="mSubmitBtn"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+    </form>
+  </div>
+</div>
+
+<footer><div class="footer-top"><div class="container"><div class="footer-grid"></div></div></div></footer>
+<script src="shared.js"></script>
+<script>
+let currentHotel = '';
+function openInquiryModal(hotel, city) {
+  currentHotel = hotel;
+  document.getElementById('modalHotelName').textContent = hotel || 'Hotel Inquiry';
+  document.getElementById('modalHotelCity').textContent = city ? `${city} — Fill in your details below.` : 'Fill in your details and we\'ll get back to you within 2 hours.';
+  document.getElementById('inquiryForm').style.display = 'block';
+  document.getElementById('modalSuccessState').style.display = 'none';
+  document.getElementById('mSubmitBtn').disabled = false;
+  document.getElementById('mSubmitBtn').innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry';
+  // Pre-fill from search if available
+  const ci = document.getElementById('srchCheckin').value;
+  const co = document.getElementById('srchCheckout').value;
+  const g = document.getElementById('srchGuests').value;
+  if (ci) document.getElementById('mCheckin').value = ci;
+  if (co) document.getElementById('mCheckout').value = co;
+  if (g) document.getElementById('mGuests').value = g;
+  document.getElementById('inquiryModal').classList.add('open');
+}
+function closeModal() { document.getElementById('inquiryModal').classList.remove('open'); }
+document.getElementById('inquiryModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+async function submitInquiry(e) {
+  e.preventDefault();
+  const err = document.getElementById('mError'); err.style.display = 'none';
+  const btn = document.getElementById('mSubmitBtn');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+  const checkin = document.getElementById('mCheckin').value;
+  const checkout = document.getElementById('mCheckout').value;
+  const msg = `Hotel: ${currentHotel}\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nGuests: ${document.getElementById('mGuests').value || 1}\n\n${document.getElementById('mMessage').value}`;
+  const body = { name: document.getElementById('mName').value, email: document.getElementById('mEmail').value, phone: document.getElementById('mPhone').value, subject: `Hotel Inquiry: ${currentHotel}`, message: msg, serviceType: 'other' };
+  try {
+    const res = await fetch('http://localhost:5000/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.ok) { document.getElementById('inquiryForm').style.display = 'none'; document.getElementById('modalSuccessState').style.display = 'block'; }
+    else { const d = await res.json(); err.textContent = d.message || 'Failed. Please try again.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry'; }
+  } catch(ex) { err.textContent = 'Connection error.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Inquiry'; }
+}
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('srchCheckin').min = today;
+document.getElementById('srchCheckout').min = today;
+document.getElementById('srchCheckin').addEventListener('change', function() { document.getElementById('srchCheckout').min = this.value; document.getElementById('mCheckin').min = this.value; });
+</script>
+</body>
+</html>

@@ -162,6 +162,19 @@
 
     .sv-hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
+    @media (max-width: 640px) {
+      .sv-hero-actions { flex-direction: row; flex-wrap: nowrap; gap: 10px; }
+      .sv-btn-primary, .sv-btn-outline {
+        flex: 1;
+        min-width: 0;
+        padding: 13px 16px;
+        font-size: 0.85rem;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+      }
+    }
+
     .sv-btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 16px 32px;
@@ -560,14 +573,68 @@
       display: inline-block;
     }
 
+    /* sv-campus-feature — icon on top, text below */
+    .sv-campus-feature {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 22px 20px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+    .sv-campus-feature:hover {
+      border-color: rgba(239,68,68,0.2);
+      background: rgba(127,29,29,0.05);
+    }
+    .sv-campus-feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(127,29,29,0.25), rgba(239,68,68,0.12));
+      border: 1px solid rgba(252,165,165,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: #fca5a5;
+      flex-shrink: 0;
+    }
+    .sv-campus-feature strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .sv-campus-feature span, .sv-campus-feature div > *:not(strong) {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* sv-dest-card — icon on top */
+    .sv-dest-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Popular Study Destinations grid */
+    .sv-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
     @media (max-width: 1024px) {
-      .sv-hero { padding: 120px 0 80px; }
       .sv-dest-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .sv-hero { padding: 100px 0 60px; }
-      .sv-hero-title { font-size: 2.8rem; }
-      .sv-dest-grid { grid-template-columns: 1fr; }
+      .sv-dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .sv-campus-features { grid-template-columns: 1fr; }
+      .sv-hero-actions { flex-direction: row; flex-wrap: wrap; }
+      .sv-btn-primary, .sv-btn-outline { flex: 1 1 auto; min-width: 0; text-align: center; justify-content: center; }
+      #scholarshipsGrid { grid-template-columns: 1fr !important; }
     }
   </style>
 </head>
@@ -621,7 +688,7 @@
     </p>
 
     <div class="sv-hero-actions">
-      <a href="contact.html#appointment" class="sv-btn-primary">
+      <a href="javascript:void(0)" onclick="openBookingModal('study_visa')" class="sv-btn-primary">
         <i class="fas fa-graduation-cap"></i> Start My Application
       </a>
       <a href="#process" class="sv-btn-outline">
@@ -695,17 +762,29 @@
       <div class="sv-campus-copy">
         <p>Rama Travels connects you with top international universities, vibrant campus communities, and the support services you need to thrive overseas. See study environments chosen by students from Rwanda for their safety, academic strength and career opportunities.</p>
         <div class="sv-campus-features">
-          <div class="sv-campus-feature"><div class="sv-campus-feature-icon">🏛</div><div><strong>Iconic campuses</strong><br>Modern lecture halls, libraries and student lounges.</div></div>
-          <div class="sv-campus-feature"><div class="sv-campus-feature-icon">🌍</div><div><strong>Global student life</strong><br>Multicultural communities, internships and social support.</div></div>
-          <div class="sv-campus-feature"><div class="sv-campus-feature-icon">🎓</div><div><strong>Scholarship-ready</strong><br>Guidance for high-value scholarship applications and funding.</div></div>
-          <div class="sv-campus-feature"><div class="sv-campus-feature-icon">🛡</div><div><strong>Safe destinations</strong><br>Top cities with strong student protection and living standards.</div></div>
+          <div class="sv-campus-feature">
+            <div class="sv-campus-feature-icon"><i class="fas fa-university"></i></div>
+            <div><strong>Iconic Campuses</strong><br><span>Modern lecture halls, libraries and student lounges.</span></div>
+          </div>
+          <div class="sv-campus-feature">
+            <div class="sv-campus-feature-icon"><i class="fas fa-globe-americas"></i></div>
+            <div><strong>Global Student Life</strong><br><span>Multicultural communities, internships and social support.</span></div>
+          </div>
+          <div class="sv-campus-feature">
+            <div class="sv-campus-feature-icon"><i class="fas fa-award"></i></div>
+            <div><strong>Scholarship-Ready</strong><br><span>Guidance for high-value scholarship applications and funding.</span></div>
+          </div>
+          <div class="sv-campus-feature">
+            <div class="sv-campus-feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <div><strong>Safe Destinations</strong><br><span>Top cities with strong student protection and living standards.</span></div>
+          </div>
         </div>
       </div>
       <div class="sv-campus-images">
-        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="University campus exterior"><span>University Campus</span></div>
+        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80" alt="University campus exterior"><span>University Campus</span></div>
         <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Students on campus"><span>Student Life</span></div>
-        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" alt="Modern classroom"><span>Study Spaces</span></div>
-        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1474920342336-0df136eae59c?auto=format&fit=crop&w=1200&q=80" alt="University library"><span>Library & Research</span></div>
+        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80" alt="Modern classroom"><span>Study Spaces</span></div>
+        <div class="sv-campus-image"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80" alt="University library"><span>Library & Research</span></div>
       </div>
     </div>
   </div>
@@ -738,14 +817,54 @@
       <a href="contact.html" class="sv-btn-outline" style="padding:12px 24px;font-size:0.88rem">All Destinations →</a>
     </div>
     <div class="sv-dest-grid">
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/ca.svg" alt="Canada Flag"></div><div class="sv-dest-name">Canada</div><div class="sv-dest-stat">400+ Universities</div><span class="sv-dest-note">Post-grad work permit</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/gb.svg" alt="UK Flag"></div><div class="sv-dest-name">United Kingdom</div><div class="sv-dest-stat">150+ Universities</div><span class="sv-dest-note">Graduate route visa</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/us.svg" alt="US Flag"></div><div class="sv-dest-name">United States</div><div class="sv-dest-stat">800+ Universities</div><span class="sv-dest-note">F-1 / J-1 Visa</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/au.svg" alt="Australia Flag"></div><div class="sv-dest-name">Australia</div><div class="sv-dest-stat">40+ Universities</div><span class="sv-dest-note">Student Visa 500</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/de.svg" alt="Germany Flag"></div><div class="sv-dest-name">Germany</div><div class="sv-dest-stat">Free Tuition</div><span class="sv-dest-note">DAAD Scholarships</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/fr.svg" alt="France Flag"></div><div class="sv-dest-name">France</div><div class="sv-dest-stat">Grandes Écoles</div><span class="sv-dest-note">Eiffel Scholarships</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/ru.svg" alt="Russia Flag"></div><div class="sv-dest-name">Russia</div><div class="sv-dest-stat">Gov't Scholarships</div><span class="sv-dest-note">1,000+ slots/year</span></div>
-      <div class="sv-dest-card"><div class="sv-dest-emoji"><img src="https://flagcdn.com/cn.svg" alt="China Flag"></div><div class="sv-dest-name">China</div><div class="sv-dest-stat">CSC Scholarships</div><span class="sv-dest-note">Highly affordable</span></div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/ca.svg" alt="Canada"></span>
+        <div class="sv-dest-name">Canada</div>
+        <div class="sv-dest-stat">400+ Universities · PGWP</div>
+        <span class="sv-dest-note"><i class="fas fa-graduation-cap fa-xs"></i> Post-grad Work Permit</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/gb.svg" alt="UK"></span>
+        <div class="sv-dest-name">United Kingdom</div>
+        <div class="sv-dest-stat">150+ Universities · Russell Group</div>
+        <span class="sv-dest-note"><i class="fas fa-id-card fa-xs"></i> Graduate Route Visa</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/us.svg" alt="USA"></span>
+        <div class="sv-dest-name">United States</div>
+        <div class="sv-dest-stat">800+ Universities · Ivy League</div>
+        <span class="sv-dest-note"><i class="fas fa-passport fa-xs"></i> F-1 / J-1 Visa</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/au.svg" alt="Australia"></span>
+        <div class="sv-dest-name">Australia</div>
+        <div class="sv-dest-stat">40+ Universities · Group of 8</div>
+        <span class="sv-dest-note"><i class="fas fa-file-alt fa-xs"></i> Student Visa 500</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/de.svg" alt="Germany"></span>
+        <div class="sv-dest-name">Germany</div>
+        <div class="sv-dest-stat">Free / Low Tuition</div>
+        <span class="sv-dest-note"><i class="fas fa-star fa-xs"></i> DAAD Scholarships</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/fr.svg" alt="France"></span>
+        <div class="sv-dest-name">France</div>
+        <div class="sv-dest-stat">Grandes Écoles · Sorbonne</div>
+        <span class="sv-dest-note"><i class="fas fa-medal fa-xs"></i> Eiffel Scholarships</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/cn.svg" alt="China"></span>
+        <div class="sv-dest-name">China</div>
+        <div class="sv-dest-stat">Affordable Tuition</div>
+        <span class="sv-dest-note"><i class="fas fa-gift fa-xs"></i> CSC Scholarships</span>
+      </div>
+      <div class="sv-dest-card">
+        <span class="sv-dest-emoji"><img src="https://flagcdn.com/ae.svg" alt="UAE"></span>
+        <div class="sv-dest-name">UAE</div>
+        <div class="sv-dest-stat">Dubai · Abu Dhabi</div>
+        <span class="sv-dest-note"><i class="fas fa-briefcase fa-xs"></i> Work While Studying</span>
+      </div>
     </div>
   </div>
 </section>
@@ -788,13 +907,58 @@
   </div>
 </section>
 
+<!-- FEATURED SCHOLARSHIPS -->
+<section class="sv-features" style="padding:80px 0;background:#080b12" id="scholarships">
+  <div class="container">
+    <div class="sv-section-tag">Live Scholarships</div>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em;max-width:600px;margin-bottom:12px">Featured Scholarship Opportunities</h2>
+    <p style="color:rgba(255,255,255,0.45);margin-bottom:40px;max-width:560px;line-height:1.7">Current scholarships actively available to Rwandan students. Our team updates these regularly.</p>
+    <div id="scholarshipsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem"></i></div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <a href="javascript:void(0)" onclick="openBookingModal('study_visa')" class="sv-btn-primary"><i class="fas fa-graduation-cap"></i> Apply for Scholarship Guidance</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(async function loadScholarships() {
+  const grid = document.getElementById('scholarshipsGrid');
+  if (!grid) return;
+  try {
+    const res  = await fetch('http://localhost:5000/api/content/opportunities?type=scholarship&limit=6');
+    const data = await res.json();
+    const schols = data.data || [];
+    if (!schols.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)">No scholarships listed right now. <a href="contact.html" style="color:#fca5a5">Ask us for guidance.</a></div>'; return; }
+    grid.innerHTML = schols.map(s => `
+      <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:24px;transition:all 0.3s;display:flex;flex-direction:column;gap:10px" onmouseover="this.style.borderColor='rgba(239,68,68,0.3)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='none'">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div style="font-size:0.95rem;font-weight:800;color:white;line-height:1.3">${s.title}</div>
+          ${s.is_featured ? '<span style="padding:3px 9px;background:rgba(127,29,29,0.2);border-radius:100px;font-size:0.68rem;font-weight:700;color:#fca5a5;white-space:nowrap;flex-shrink:0">Featured</span>' : ''}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:4px"><i class="fas fa-university"></i> ${s.organization||s.country}</span>
+          <span style="font-size:0.75rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:4px"><i class="fas fa-globe"></i> ${s.country}</span>
+          ${s.deadline ? `<span style="font-size:0.75rem;color:#fbbf24;display:flex;align-items:center;gap:4px"><i class="fas fa-calendar-alt"></i> ${new Date(s.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>` : ''}
+        </div>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;flex:1">${s.description||''}</p>
+        ${s.benefits ? `<div style="font-size:0.76rem;color:rgba(74,222,128,0.8);padding:8px 12px;background:rgba(74,222,128,0.06);border-radius:8px"><i class="fas fa-star" style="margin-right:5px"></i>${s.benefits}</div>` : ''}
+        <button onclick="openBookingModal('study_visa','${s.country}')" style="width:100%;padding:9px;background:linear-gradient(135deg,rgba(127,29,29,0.3),rgba(239,68,68,0.2));border:1px solid rgba(239,68,68,0.25);border-radius:10px;color:#fca5a5;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;margin-top:auto" onmouseover="this.style.background='linear-gradient(135deg,#7f1d1d,#991b1b)';this.style.color='white'" onmouseout="this.style.background='linear-gradient(135deg,rgba(127,29,29,0.3),rgba(239,68,68,0.2))';this.style.color='#fca5a5'">Apply for This Scholarship</button>
+      </div>`).join('');
+  } catch(e) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)">Could not load scholarships. <a href="contact.html" style="color:#fca5a5">Contact us for guidance.</a></div>';
+  }
+})();
+</script>
+
 <!-- CTA -->
 <section class="sv-cta">
   <div class="container" style="position:relative;z-index:2">
     <h2 style="font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:white;letter-spacing:-0.03em;margin-bottom:16px">Ready to Study Abroad?</h2>
     <p style="font-size:1.05rem;color:rgba(255,255,255,0.48);margin-bottom:40px">Join 5,000+ students who achieved their academic dreams with Rama Travels.</p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-      <a href="contact.html#appointment" class="sv-btn-primary"><i class="fas fa-graduation-cap"></i> Get Free Consultation</a>
+      <a href="javascript:void(0)" onclick="openBookingModal('study_visa')" class="sv-btn-primary"><i class="fas fa-graduation-cap"></i> Get Free Consultation</a>
       <a href="work-visa.html" class="sv-btn-outline">Explore Work Visas</a>
     </div>
   </div>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>Verify Email | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    .verify-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: linear-gradient(135deg, #0a0d14 0%, #150505 60%, #0a0d14 100%);
+    }
+    .verify-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .verify-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .verify-icon.loading { background: rgba(96,165,250,0.12); color: #60a5fa; }
+    .verify-icon.success { background: rgba(74,222,128,0.12); color: #4ade80; border: 2px solid rgba(74,222,128,0.3); }
+    .verify-icon.error   { background: rgba(248,113,113,0.12); color: #f87171; border: 2px solid rgba(248,113,113,0.3); }
+    .verify-title { font-size: 1.5rem; font-weight: 800; color: white; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .verify-msg { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 32px; }
+    .verify-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      background: linear-gradient(135deg, #7f1d1d, #991b1b);
+      color: white; font-weight: 700; font-size: 0.92rem;
+      border: none; border-radius: 10px; cursor: pointer;
+      text-decoration: none; transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(127,29,29,0.35);
+    }
+    .verify-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(127,29,29,0.5); }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid rgba(96,165,250,0.2);
+      border-top-color: #60a5fa;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:20px;right:24px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255,255,255,0.75);font-size:0.84rem;font-weight:600;text-decoration:none;backdrop-filter:blur(10px)">
+  <i class="fas fa-home" style="font-size:0.8rem"></i> Home
+</a>
+
+<div class="verify-page">
+  <div class="verify-card">
+    <div class="verify-icon loading" id="verifyIcon"><div class="spinner"></div></div>
+    <h1 class="verify-title" id="verifyTitle">Verifying your email…</h1>
+    <p class="verify-msg" id="verifyMsg">Please wait while we confirm your email address.</p>
+    <div id="verifyAction" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+
+async function verifyEmail() {
+  const params = new URLSearchParams(window.location.search);
+  const token  = params.get('token');
+
+  const icon   = document.getElementById('verifyIcon');
+  const title  = document.getElementById('verifyTitle');
+  const msg    = document.getElementById('verifyMsg');
+  const action = document.getElementById('verifyAction');
+
+  if (!token) {
+    icon.className  = 'verify-icon error';
+    icon.innerHTML  = '<i class="fas fa-times"></i>';
+    title.textContent = 'Invalid Link';
+    msg.textContent = 'This verification link is missing a token. Please check your email and try again.';
+    action.innerHTML = '<a href="login.html" class="verify-btn"><i class="fas fa-sign-in-alt"></i> Back to Login</a>';
+    action.style.display = 'block';
+    return;
+  }
+
+  try {
+    const res  = await fetch(`${API}/auth/verify-email?token=${encodeURIComponent(token)}`);
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      icon.className  = 'verify-icon success';
+      icon.innerHTML  = '<i class="fas fa-check"></i>';
+      title.textContent = 'Email Verified!';
+      msg.textContent = 'Your email address has been confirmed. You can now sign in to your Rama Travels account.';
+      action.innerHTML = '<a href="login.html" class="verify-btn"><i class="fas fa-sign-in-alt"></i> Sign In</a>';
+    } else {
+      throw new Error(data.message || 'Verification failed');
+    }
+  } catch (err) {
+    icon.className  = 'verify-icon error';
+    icon.innerHTML  = '<i class="fas fa-times"></i>';
+    title.textContent = 'Verification Failed';
+    msg.textContent = err.message || 'This link may have expired or already been used. Please request a new verification email.';
+    action.innerHTML = '<a href="login.html" class="verify-btn"><i class="fas fa-sign-in-alt"></i> Back to Login</a>';
+  }
+
+  action.style.display = 'block';
+}
+
+verifyEmail();
+</script>
+</body>
+</html>

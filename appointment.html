@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book a free consultation with Rama Travels experts. Schedule your appointment for visa, study abroad, tours, or flight booking advice.">
+  <meta name="theme-color" content="#7f1d1d">
+  <title>Book an Appointment | Rama Travels Rwanda</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .page-hero { min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 6vw 60px; background: linear-gradient(180deg, rgba(17,24,39,0.88), rgba(17,24,39,0.65)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1800&q=82') center/cover; }
+    .page-hero-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #ef4444; margin-bottom: 16px; }
+    .page-hero-label::before { content:''; width: 24px; height: 2px; background: #ef4444; }
+    .page-hero-title { font-size: clamp(2rem,5vw,3.2rem); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .page-hero-subtitle { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 560px; }
+    .appt-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+    .appt-panel { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; overflow: hidden; }
+    .appt-panel-header { padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .appt-panel-title { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 4px; }
+    .appt-panel-sub { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .appt-panel-body { padding: 24px 28px; }
+    .calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .cal-month { font-size: 1rem; font-weight: 700; color: white; }
+    .cal-nav { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: white; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+    .cal-nav:hover { background: rgba(127,29,29,0.3); border-color: rgba(239,68,68,0.4); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+    .cal-day-name { text-align: center; font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; padding: 6px 0; }
+    .cal-day { text-align: center; padding: 9px 4px; font-size: 0.84rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; color: rgba(255,255,255,0.75); }
+    .cal-day:hover:not(.disabled):not(.empty) { background: rgba(127,29,29,0.25); color: white; }
+    .cal-day.today { color: #ef4444; font-weight: 700; }
+    .cal-day.selected { background: linear-gradient(135deg,#7f1d1d,#ef4444); color: white !important; font-weight: 700; }
+    .cal-day.disabled { color: rgba(255,255,255,0.18); cursor: not-allowed; }
+    .cal-day.other-month { color: rgba(255,255,255,0.2); }
+    .cal-day.empty { cursor: default; }
+    .slots-section { margin-top: 24px; }
+    .slots-label { font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .slots-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .slot-pill { padding: 10px 6px; text-align: center; font-size: 0.82rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; cursor: pointer; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.03); transition: all 0.2s; }
+    .slot-pill:hover { background: rgba(127,29,29,0.2); border-color: rgba(239,68,68,0.3); color: white; }
+    .slot-pill.selected { background: linear-gradient(135deg,#7f1d1d,#ef4444); border-color: transparent; color: white; }
+    .form-field { margin-bottom: 22px; }
+    .form-label { display: block; font-size: 0.74rem; font-weight: 700; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 12px 0; border: none;
+      border-bottom: 1.5px solid rgba(255,255,255,0.18);
+      background: transparent; color: white; font-size: 0.9rem; font-family: inherit; outline: none; transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-bottom-color: rgba(239,68,68,0.7); }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .form-select { cursor: pointer; appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0 center; padding-right: 20px; color-scheme: dark; }
+    .form-select option { background: #111827; }
+    .form-textarea { resize: vertical; min-height: 80px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .submit-btn {
+      width: 100%; padding: 15px; background: linear-gradient(135deg,#7f1d1d,#ef4444);
+      color: white; border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; transition: all 0.3s; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(127,29,29,0.4); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .success-state { text-align: center; padding: 40px 20px; }
+    .success-icon { width: 72px; height: 72px; background: rgba(74,222,128,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #4ade80; margin: 0 auto 20px; }
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .why-card { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 28px 24px; text-align: center; }
+    .why-icon { font-size: 2rem; margin-bottom: 14px; background: linear-gradient(135deg,#ef4444,#f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .why-title { font-size: 0.95rem; font-weight: 700; color: white; margin-bottom: 8px; }
+    .why-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .selected-datetime { display: flex; align-items: center; gap: 10px; padding: 12px 0; font-size: 0.88rem; color: rgba(255,255,255,0.6); border-bottom: 1.5px solid rgba(255,255,255,0.18); }
+    .selected-datetime i { color: #ef4444; }
+    @media (max-width: 900px) { .appt-grid { grid-template-columns: 1fr; } .why-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } .slots-grid { grid-template-columns: repeat(3,1fr); } }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><img src="logo.webp" alt="Rama Travel Logo"></a>
+    <ul class="navbar-menu"></ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn-ghost">Login</a>
+      <a href="register.html" class="btn-primary">Register <i class="fas fa-arrow-right fa-sm"></i></a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+<a href="index.html" style="position:fixed;top:20px;right:24px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:rgba(255,255,255,0.75);font-size:0.84rem;font-weight:600;text-decoration:none;backdrop-filter:blur(10px)"><i class="fas fa-home"></i> Home</a>
+
+<section class="page-hero page-hero-appointment">
+  <span class="page-hero-label">Free Consultation</span>
+  <h1 class="page-hero-title">Book Your <span class="gradient-text">Consultation</span></h1>
+  <p class="page-hero-subtitle">Speak with one of our expert advisors. We'll help you plan the perfect visa, travel, or study abroad journey.</p>
+</section>
+
+<section class="section" style="padding:80px 0">
+  <div class="container">
+    <div class="appt-grid">
+      <!-- LEFT: Calendar + Time Slots -->
+      <div>
+        <div class="appt-panel" style="margin-bottom:20px">
+          <div class="appt-panel-header">
+            <div class="appt-panel-title"><i class="fas fa-calendar-alt" style="color:#ef4444;margin-right:10px"></i>Select a Date</div>
+            <div class="appt-panel-sub">Weekends are unavailable</div>
+          </div>
+          <div class="appt-panel-body">
+            <div class="calendar-header">
+              <button class="cal-nav" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+              <div class="cal-month" id="calMonthLabel"></div>
+              <button class="cal-nav" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="cal-grid" id="calDayNames"></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+        </div>
+        <div class="appt-panel" id="slotsPanel" style="display:none">
+          <div class="appt-panel-header">
+            <div class="appt-panel-title"><i class="fas fa-clock" style="color:#ef4444;margin-right:10px"></i>Available Times</div>
+            <div class="appt-panel-sub" id="slotsDateLabel">Select a date first</div>
+          </div>
+          <div class="appt-panel-body">
+            <div class="slots-grid" id="slotsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Booking Form -->
+      <div class="appt-panel" id="formPanel">
+        <div class="appt-panel-header">
+          <div class="appt-panel-title"><i class="fas fa-user-check" style="color:#ef4444;margin-right:10px"></i>Your Details</div>
+          <div class="appt-panel-sub">Fill in your information to confirm</div>
+        </div>
+        <div class="appt-panel-body">
+          <!-- Success State -->
+          <div class="success-state" id="successState" style="display:none">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h3 style="font-size:1.3rem;font-weight:800;color:white;margin-bottom:10px">Appointment Booked!</h3>
+            <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;margin-bottom:24px">We'll confirm your appointment within 24 hours. Check your email for details.</p>
+            <button onclick="resetForm()" style="padding:11px 28px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:0.88rem">Book Another</button>
+          </div>
+          <!-- Form -->
+          <form id="apptForm" onsubmit="submitAppointment(event)">
+            <div class="form-grid-2">
+              <div class="form-field"><label class="form-label">Full Name *</label><input class="form-input" id="apptName" placeholder="Your full name" required></div>
+              <div class="form-field"><label class="form-label">Email Address *</label><input class="form-input" id="apptEmail" type="email" placeholder="your@email.com" required></div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field"><label class="form-label">Phone Number</label><input class="form-input" id="apptPhone" placeholder="+250 7XX XXX XXX"></div>
+              <div class="form-field">
+                <label class="form-label">Service Type *</label>
+                <select class="form-select" id="apptService" required>
+                  <option value="">Select a service…</option>
+                  <option value="Study Visa">Study Visa</option>
+                  <option value="Work Visa">Work Visa</option>
+                  <option value="Tourist Visa">Tourist Visa</option>
+                  <option value="Tours">Tours &amp; Travel</option>
+                  <option value="Flight Booking">Flight Booking</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Selected Date &amp; Time *</label>
+              <div class="selected-datetime" id="selectedDateTimeDisplay">
+                <i class="fas fa-calendar-check"></i>
+                <span id="selectedLabel">Please select a date and time slot</span>
+              </div>
+              <input type="hidden" id="apptDate" required>
+              <input type="hidden" id="apptTime" required>
+            </div>
+            <div class="form-field"><label class="form-label">Additional Notes</label><textarea class="form-textarea" id="apptNotes" placeholder="Tell us about your specific needs or questions…" rows="3"></textarea></div>
+            <div id="apptError" style="display:none;padding:12px 16px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:10px;color:#f87171;font-size:0.84rem;margin-bottom:16px"></div>
+            <button type="submit" class="submit-btn" id="apptSubmitBtn">
+              <i class="fas fa-calendar-check"></i> Confirm Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-darker" style="padding:60px 0">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px">
+      <div class="section-label">Why Book With Us</div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:white;letter-spacing:-0.02em;margin-top:8px">Expert Guidance, Every Step</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fas fa-comments-dollar"></i></div>
+        <div class="why-title">Free Consultation</div>
+        <div class="why-desc">No hidden fees. Your initial consultation is 100% free with zero obligations.</div>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="why-title">Expert Advisors</div>
+        <div class="why-desc">Our team has 15+ years of experience in visa, travel, and education consulting.</div>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon"><i class="fas fa-clock"></i></div>
+        <div class="why-title">Flexible Scheduling</div>
+        <div class="why-desc">Choose from morning or afternoon slots on weekdays that work best for you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="footer-top"><div class="container"><div class="footer-grid"></div></div></div></footer>
+
+<script src="shared.js"></script>
+<script>
+const SLOTS = ['9:00 AM','10:00 AM','11:00 AM','2:00 PM','3:00 PM','4:00 PM'];
+let selDate = null, selTime = null;
+let viewYear, viewMonth;
+
+function initCalendar() {
+  const now = new Date();
+  viewYear = now.getFullYear(); viewMonth = now.getMonth();
+  const names = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  document.getElementById('calDayNames').innerHTML = names.map(n => `<div class="cal-day-name">${n}</div>`).join('');
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthLabel').textContent = `${monthNames[viewMonth]} ${viewYear}`;
+  const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < firstDay; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(viewYear, viewMonth, d);
+    const dow = date.getDay();
+    const isWeekend = dow === 0 || dow === 6;
+    const isPast = date < today;
+    const dateStr = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = date.getTime() === today.getTime();
+    const isSel = dateStr === selDate;
+    let cls = 'cal-day';
+    if (isWeekend || isPast) cls += ' disabled';
+    else if (isSel) cls += ' selected';
+    else if (isToday) cls += ' today';
+    html += `<div class="${cls}" ${(!isWeekend && !isPast) ? `onclick="selectDate('${dateStr}',this)"` : ''}>${d}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function changeMonth(dir) {
+  viewMonth += dir;
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  renderCalendar();
+}
+
+function selectDate(dateStr, el) {
+  selDate = dateStr; selTime = null;
+  document.getElementById('apptDate').value = '';
+  document.getElementById('apptTime').value = '';
+  renderCalendar();
+  const panel = document.getElementById('slotsPanel');
+  panel.style.display = 'block';
+  const parts = dateStr.split('-');
+  const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+  const label = d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('slotsDateLabel').textContent = label;
+  document.getElementById('slotsGrid').innerHTML = SLOTS.map(s => `<div class="slot-pill" onclick="selectSlot('${s}',this)">${s}</div>`).join('');
+  updateDateTimeDisplay();
+}
+
+function selectSlot(time, el) {
+  selTime = time;
+  document.querySelectorAll('.slot-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('apptDate').value = selDate;
+  document.getElementById('apptTime').value = selTime;
+  updateDateTimeDisplay();
+}
+
+function updateDateTimeDisplay() {
+  const lbl = document.getElementById('selectedLabel');
+  if (selDate && selTime) {
+    const parts = selDate.split('-');
+    const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+    lbl.textContent = `${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${selTime}`;
+    lbl.style.color = 'white';
+  } else if (selDate) {
+    lbl.textContent = 'Date selected — now pick a time slot';
+  } else {
+    lbl.textContent = 'Please select a date and time slot';
+  }
+}
+
+async function submitAppointment(e) {
+  e.preventDefault();
+  const err = document.getElementById('apptError');
+  err.style.display = 'none';
+  if (!selDate || !selTime) { err.textContent = 'Please select a date and time slot.'; err.style.display = 'block'; return; }
+  const btn = document.getElementById('apptSubmitBtn');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Booking…';
+  const body = {
+    name: document.getElementById('apptName').value,
+    email: document.getElementById('apptEmail').value,
+    phone: document.getElementById('apptPhone').value,
+    serviceType: document.getElementById('apptService').value,
+    notes: document.getElementById('apptNotes').value,
+    appointmentDate: selDate, appointmentTime: selTime
+  };
+  try {
+    const res = await fetch('http://localhost:5000/api/appointments', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (res.ok) { document.getElementById('apptForm').style.display = 'none'; document.getElementById('successState').style.display = 'block'; }
+    else { err.textContent = data.message || 'Booking failed. Please try again.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Appointment'; }
+  } catch(ex) { err.textContent = 'Connection error. Please try again.'; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Appointment'; }
+}
+
+function resetForm() {
+  selDate = null; selTime = null;
+  document.getElementById('apptForm').reset();
+  document.getElementById('apptForm').style.display = 'block';
+  document.getElementById('successState').style.display = 'none';
+  document.getElementById('slotsPanel').style.display = 'none';
+  document.getElementById('apptDate').value = '';
+  document.getElementById('apptTime').value = '';
+  updateDateTimeDisplay(); renderCalendar();
+  document.getElementById('apptSubmitBtn').disabled = false;
+  document.getElementById('apptSubmitBtn').innerHTML = '<i class="fas fa-calendar-check"></i> Confirm Appointment';
+}
+
+document.addEventListener('DOMContentLoaded', initCalendar);
+</script>
+</body>
+</html>

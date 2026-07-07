@@ -190,7 +190,7 @@
 
           <!-- CTA Buttons -->
           <div class="reveal delay-4" style="display: flex; gap: 16px; flex-wrap: wrap;">
-            <a href="contact.html" class="btn-primary btn-primary-lg">
+            <a href="javascript:void(0)" onclick="openBookingModal('work_visa')" class="btn-primary btn-primary-lg">
               <i class="fas fa-calendar-check"></i> Book Free Consultation
             </a>
             <a href="#work-visa-process" class="btn-outline">
@@ -372,6 +372,53 @@
   </div>
 </section>
 
+<!-- ===== FEATURED JOB OPPORTUNITIES ===== -->
+<section class="section bg-darker" id="opportunities" style="padding:80px 0">
+  <div class="container">
+    <div class="section-header text-center" style="margin-bottom:48px">
+      <div class="section-label reveal">Live Opportunities</div>
+      <h2 class="section-title reveal delay-1" style="font-size:clamp(1.8rem,3vw,2.6rem)">Featured Job Opportunities</h2>
+      <p class="section-subtitle reveal delay-2">Positions actively seeking candidates from Rwanda. Updated regularly by our team.</p>
+    </div>
+    <div id="jobOppsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)"><i class="fas fa-spinner fa-spin" style="font-size:1.5rem"></i></div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <button onclick="openBookingModal('work_visa')" class="btn-primary btn-primary-lg" style="border:none;cursor:pointer"><i class="fas fa-paper-plane"></i> Apply for Work Visa</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(async function loadJobOpportunities() {
+  const grid = document.getElementById('jobOppsGrid');
+  if (!grid) return;
+  try {
+    const res  = await fetch('http://localhost:5000/api/content/opportunities?type=job&limit=6');
+    const data = await res.json();
+    const jobs = data.data || [];
+    if (!jobs.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)">No job listings available right now. <a href="contact.html" style="color:#fca5a5">Contact us</a> for opportunities.</div>'; return; }
+    grid.innerHTML = jobs.map(j => `
+      <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:24px;transition:all 0.3s" onmouseover="this.style.borderColor='rgba(239,68,68,0.3)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.transform='none'">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px">
+          <div style="font-size:1rem;font-weight:800;color:white;line-height:1.3">${j.title}</div>
+          ${j.is_featured ? '<span style="padding:3px 9px;background:rgba(127,29,29,0.2);border-radius:100px;font-size:0.68rem;font-weight:700;color:#fca5a5;white-space:nowrap">Featured</span>' : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <span style="font-size:0.78rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:5px"><i class="fas fa-building"></i> ${j.organization||'–'}</span>
+          <span style="font-size:0.78rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:5px"><i class="fas fa-map-marker-alt"></i> ${j.country}</span>
+          ${j.deadline ? `<span style="font-size:0.78rem;color:#fbbf24;display:flex;align-items:center;gap:5px"><i class="fas fa-clock"></i> Deadline: ${new Date(j.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>` : ''}
+        </div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:14px">${j.description||''}</p>
+        ${j.benefits ? `<div style="font-size:0.78rem;color:rgba(74,222,128,0.8);line-height:1.6;padding:10px 14px;background:rgba(74,222,128,0.06);border-radius:8px;margin-bottom:14px"><i class="fas fa-gift" style="margin-right:6px"></i>${j.benefits}</div>` : ''}
+        <button onclick="openBookingModal('work_visa','${j.country}')" style="width:100%;padding:10px;background:linear-gradient(135deg,rgba(127,29,29,0.3),rgba(239,68,68,0.2));border:1px solid rgba(239,68,68,0.25);border-radius:10px;color:#fca5a5;font-size:0.84rem;font-weight:600;cursor:pointer;transition:all 0.2s" onmouseover="this.style.background='linear-gradient(135deg,#7f1d1d,#991b1b)';this.style.color='white'" onmouseout="this.style.background='linear-gradient(135deg,rgba(127,29,29,0.3),rgba(239,68,68,0.2))';this.style.color='#fca5a5'">Apply for This Position</button>
+      </div>`).join('');
+  } catch(e) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)">Could not load opportunities. <a href="contact.html" style="color:#fca5a5">Contact us instead.</a></div>';
+  }
+})();
+</script>
+
 <!-- ===== CTA SECTION ===== -->
 <section class="cta-section section">
   <div class="container cta-content">
@@ -379,10 +426,10 @@
     <h2 class="cta-title reveal delay-1">Ready to Launch Your International Career?</h2>
     <p class="cta-subtitle reveal delay-2">Join thousands of professionals who have successfully built their careers abroad with Rama Travels.</p>
     <div class="cta-buttons reveal delay-3">
-      <a href="contact.html" class="btn-white">
+      <a href="javascript:void(0)" onclick="openBookingModal('work_visa')" class="btn-white">
         <i class="fas fa-calendar-check"></i> Book Free Consultation
       </a>
-      <a href="contact.html" class="btn-outline">
+      <a href="appointment.html" class="btn-outline">
         Contact Us
       </a>
     </div>
@@ -547,6 +594,9 @@
 @media (max-width: 680px) {
   .work-dest-grid {
     grid-template-columns: 1fr;
+  }
+  #jobOppsGrid {
+    grid-template-columns: 1fr !important;
   }
 }
 

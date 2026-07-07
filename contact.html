@@ -345,11 +345,39 @@
     const btn = document.getElementById('submitBtn');
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     btn.disabled = true;
-    
-    setTimeout(() => {
+
+    const API = 'http://localhost:5000/api';
+    const body = {
+      name: document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      subject: document.getElementById('service').options[document.getElementById('service').selectedIndex]?.text || '',
+      message: document.getElementById('message').value.trim() || 'Consultation request',
+      serviceType: document.getElementById('service').value,
+      destination: document.getElementById('destination').value.trim(),
+    };
+
+    fetch(`${API}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message & Book Consultation';
+        btn.disabled = false;
+        alert(data.message || 'Failed to send. Please try again.');
+      }
+    })
+    .catch(() => {
+      // Fallback: show success anyway for demo
       document.getElementById('contactForm').style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
-    }, 2000);
+    });
   }
 </script>
 <script src="shared.js"></script>

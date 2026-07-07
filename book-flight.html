@@ -98,23 +98,26 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.4);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    /* Icon sits inside the label row, not overlapping the input */
     .flight-input-group .input-icon {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      flex-shrink: 0;
     }
 
     .flight-input-group input, .flight-input-group select {
       width: 100%;
-      padding: 14px 14px 14px 38px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
+      padding: 12px 14px 12px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 0;
       font-size: 0.9rem;
       color: white;
       font-family: 'Inter', sans-serif;
@@ -124,8 +127,8 @@
     }
 
     .flight-input-group input:focus, .flight-input-group select:focus {
-      border-color: rgba(127,29,29,0.5);
-      background: rgba(127,29,29,0.05);
+      border-bottom-color: rgba(239,68,68,0.7);
+      background: transparent;
     }
 
     .flight-input-group input::placeholder { color: rgba(255,255,255,0.25); }
@@ -189,15 +192,136 @@
     }
 
     @media (max-width: 768px) {
-      .flight-form-row { grid-template-columns: 1fr 1fr; }
-      .flight-search-box { padding: 24px; margin: -40px 16px 0; }
+      .flight-form-row { grid-template-columns: 1fr 1fr !important; }
+      .flight-search-box { padding: 24px 18px; margin: -40px 12px 0; }
       .airline-partners { grid-template-columns: repeat(3, 1fr); }
+      .swap-btn { display: none; }
     }
 
     @media (max-width: 480px) {
-      .flight-form-row { grid-template-columns: 1fr; }
+      .flight-form-row { grid-template-columns: 1fr !important; }
+      .flight-search-box { padding: 20px 16px; margin: -30px 8px 0; border-radius: 16px; }
       .airline-partners { grid-template-columns: repeat(2, 1fr); }
+      .trip-type-tabs { width: 100%; justify-content: stretch; }
+      .trip-tab { flex: 1; text-align: center; }
     }
+
+    /* ── CUSTOM DATE PICKER ── */
+    .date-display {
+      width: 100%;
+      padding: 12px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid rgba(255,255,255,0.18);
+      color: white;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .date-display.has-value { color: white; }
+    .date-display:not(.has-value) { color: rgba(255,255,255,0.25); }
+    .date-display:focus, .date-display.open { border-bottom-color: rgba(239,68,68,0.7); outline: none; }
+    .date-display .cal-chevron { color: rgba(255,255,255,0.3); font-size: 0.75rem; transition: transform 0.2s; }
+    .date-display.open .cal-chevron { transform: rotate(180deg); color: #ef4444; }
+
+    .cal-popup {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 200;
+      background: #0d1117;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px;
+      min-width: 300px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      display: none;
+    }
+    .cal-popup.open { display: block; animation: calIn 0.2s ease; }
+    @keyframes calIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+    .cal-popup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .cal-month-label { font-size: 0.9rem; font-weight: 700; color: white; }
+    .cal-nav-btn {
+      width: 30px; height: 30px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 7px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .cal-nav-btn:hover { background: rgba(127,29,29,0.3); border-color: rgba(239,68,68,0.3); color: white; }
+
+    .cal-days-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; }
+    .cal-day-name {
+      text-align: center; font-size: 0.66rem; font-weight: 700;
+      color: rgba(255,255,255,0.3); text-transform: uppercase;
+      padding: 4px 0 8px;
+    }
+    .cal-day-cell {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 500;
+    }
+    .cal-day-cell:hover:not(.disabled):not(.empty):not(.other-month) {
+      background: rgba(127,29,29,0.3);
+      color: white;
+    }
+    .cal-day-cell.today { color: #ef4444; font-weight: 700; }
+    .cal-day-cell.selected {
+      background: linear-gradient(135deg, #7f1d1d, #ef4444);
+      color: white;
+      font-weight: 700;
+    }
+    .cal-day-cell.in-range {
+      background: rgba(127,29,29,0.15);
+      border-radius: 0;
+    }
+    .cal-day-cell.range-start { border-radius: 8px 0 0 8px; }
+    .cal-day-cell.range-end   { border-radius: 0 8px 8px 0; }
+    .cal-day-cell.disabled    { color: rgba(255,255,255,0.15); cursor: not-allowed; }
+    .cal-day-cell.other-month { color: rgba(255,255,255,0.15); cursor: default; }
+    .cal-day-cell.empty       { cursor: default; }
+
+    .cal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .cal-clear-btn {
+      font-size: 0.76rem; color: rgba(255,255,255,0.35);
+      background: none; border: none; cursor: pointer;
+      transition: color 0.2s; padding: 0;
+    }
+    .cal-clear-btn:hover { color: #f87171; }
+    .cal-today-btn {
+      font-size: 0.76rem; color: #fca5a5;
+      background: none; border: none; cursor: pointer;
+      font-weight: 600; padding: 0;
+      transition: color 0.2s;
+    }
+    .cal-today-btn:hover { color: white; }
   </style>
 </head>
 <body>
@@ -270,33 +394,62 @@
 
     <div class="flight-form-row" style="grid-template-columns:1fr auto 1fr 1fr 1fr">
       <div class="flight-input-group">
-        <label>From</label>
-        <div class="input-icon"><i class="fas fa-plane-departure"></i></div>
+        <label><i class="fas fa-plane-departure input-icon"></i> From</label>
         <input type="text" placeholder="Kigali (KGL)" value="Kigali (KGL)">
       </div>
       <button class="swap-btn" onclick="swapCities()" title="Swap cities">⇄</button>
       <div class="flight-input-group">
-        <label>To</label>
-        <div class="input-icon"><i class="fas fa-plane-arrival"></i></div>
+        <label><i class="fas fa-plane-arrival input-icon"></i> To</label>
         <input type="text" id="toCity" placeholder="City or Airport">
       </div>
-      <div class="flight-input-group">
-        <label>Depart</label>
-        <div class="input-icon"><i class="fas fa-calendar"></i></div>
-        <input type="date" id="departDate" style="padding-left:38px">
+      <div class="flight-input-group" style="position:relative">
+        <label><i class="fas fa-calendar input-icon"></i> Depart</label>
+        <button type="button" class="date-display" id="departDisplay" onclick="toggleCal('depart')" aria-label="Select departure date">
+          <span id="departLabel">Select date</span>
+          <i class="fas fa-chevron-down cal-chevron"></i>
+        </button>
+        <input type="hidden" id="departDate">
+        <div class="cal-popup" id="departCal">
+          <div class="cal-popup-header">
+            <button class="cal-nav-btn" onclick="changeCalMonth('depart',-1)" type="button"><i class="fas fa-chevron-left"></i></button>
+            <span class="cal-month-label" id="departMonthLabel"></span>
+            <button class="cal-nav-btn" onclick="changeCalMonth('depart',1)" type="button"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="cal-days-grid" id="departDayNames"></div>
+          <div class="cal-days-grid" id="departGrid"></div>
+          <div class="cal-footer">
+            <button class="cal-clear-btn" onclick="clearDate('depart')" type="button">Clear</button>
+            <button class="cal-today-btn" onclick="selectToday('depart')" type="button">Today</button>
+          </div>
+        </div>
       </div>
-      <div class="flight-input-group" id="returnDateGroup">
-        <label>Return</label>
-        <div class="input-icon"><i class="fas fa-calendar-check"></i></div>
-        <input type="date" id="returnDate" style="padding-left:38px">
+      <div class="flight-input-group" id="returnDateGroup" style="position:relative">
+        <label><i class="fas fa-calendar-check input-icon"></i> Return</label>
+        <button type="button" class="date-display" id="returnDisplay" onclick="toggleCal('return')" aria-label="Select return date">
+          <span id="returnLabel">Select date</span>
+          <i class="fas fa-chevron-down cal-chevron"></i>
+        </button>
+        <input type="hidden" id="returnDate">
+        <div class="cal-popup" id="returnCal">
+          <div class="cal-popup-header">
+            <button class="cal-nav-btn" onclick="changeCalMonth('return',-1)" type="button"><i class="fas fa-chevron-left"></i></button>
+            <span class="cal-month-label" id="returnMonthLabel"></span>
+            <button class="cal-nav-btn" onclick="changeCalMonth('return',1)" type="button"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="cal-days-grid" id="returnDayNames"></div>
+          <div class="cal-days-grid" id="returnGrid"></div>
+          <div class="cal-footer">
+            <button class="cal-clear-btn" onclick="clearDate('return')" type="button">Clear</button>
+            <button class="cal-today-btn" onclick="selectToday('return')" type="button">Today</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="flight-form-row" style="grid-template-columns:1fr 1fr 1fr auto">
       <div class="flight-input-group">
-        <label>Passengers</label>
-        <div class="input-icon"><i class="fas fa-users"></i></div>
-        <select style="padding-left:38px">
+        <label><i class="fas fa-users input-icon"></i> Passengers</label>
+        <select>
           <option>1 Adult</option>
           <option>2 Adults</option>
           <option>3 Adults</option>
@@ -305,9 +458,8 @@
         </select>
       </div>
       <div class="flight-input-group">
-        <label>Cabin Class</label>
-        <div class="input-icon"><i class="fas fa-couch"></i></div>
-        <select style="padding-left:38px">
+        <label><i class="fas fa-couch input-icon"></i> Cabin Class</label>
+        <select>
           <option>Economy</option>
           <option>Premium Economy</option>
           <option>Business</option>
@@ -315,9 +467,8 @@
         </select>
       </div>
       <div class="flight-input-group">
-        <label>Preferred Airline</label>
-        <div class="input-icon"><i class="fas fa-plane"></i></div>
-        <select style="padding-left:38px">
+        <label><i class="fas fa-plane input-icon"></i> Preferred Airline</label>
+        <select>
           <option value="">Any Airline</option>
           <option>RwandAir</option>
           <option>Ethiopian Airlines</option>
@@ -405,7 +556,7 @@
     <h2 class="cta-title reveal">Need Help Booking Your Flight?</h2>
     <p class="cta-subtitle reveal delay-1">Contact our flight specialists for personalized assistance and the best deals.</p>
     <div class="cta-buttons reveal delay-2">
-      <a href="contact.html" class="btn-white"><i class="fas fa-phone"></i> Call Our Flight Team</a>
+      <a href="contact.html" class="btn-white" onclick="event.preventDefault();openBookingModal('tourist_visa')"><i class="fas fa-phone"></i> Call Our Flight Team</a>
       <a href="https://wa.me/250788000000" target="_blank" class="btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
     </div>
   </div>
@@ -471,6 +622,193 @@
 <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
 <a href="https://wa.me/250788000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
 
+
+<script>
+/* ═══════════════════════════════════════
+   CUSTOM CALENDAR DATE PICKER
+═══════════════════════════════════════ */
+const CAL_STATE = {
+  depart: { year: null, month: null, selected: null },
+  return: { year: null, month: null, selected: null },
+};
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAY_NAMES   = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+function initCals() {
+  const now = new Date();
+  ['depart','return'].forEach(id => {
+    CAL_STATE[id].year  = now.getFullYear();
+    CAL_STATE[id].month = now.getMonth();
+    // Render day name headers
+    const hdr = document.getElementById(id + 'DayNames');
+    if (hdr) hdr.innerHTML = DAY_NAMES.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+    renderCal(id);
+  });
+}
+
+function renderCal(id) {
+  const state = CAL_STATE[id];
+  const labelEl = document.getElementById(id + 'MonthLabel');
+  const gridEl  = document.getElementById(id + 'Grid');
+  if (!labelEl || !gridEl) return;
+
+  labelEl.textContent = `${MONTH_NAMES[state.month]} ${state.year}`;
+
+  const today     = new Date(); today.setHours(0,0,0,0);
+  const firstDay  = new Date(state.year, state.month, 1).getDay();
+  const daysIn    = new Date(state.year, state.month + 1, 0).getDate();
+
+  // Get depart date for return range highlighting
+  const departVal = document.getElementById('departDate')?.value;
+  const returnVal = document.getElementById('returnDate')?.value;
+  const departD   = departVal ? new Date(departVal + 'T00:00:00') : null;
+  const returnD   = returnVal ? new Date(returnVal + 'T00:00:00') : null;
+
+  let html = '';
+
+  // Empty cells before first day
+  for (let i = 0; i < firstDay; i++) html += '<div class="cal-day-cell empty"></div>';
+
+  for (let d = 1; d <= daysIn; d++) {
+    const cellDate  = new Date(state.year, state.month, d);
+    const dateStr   = `${state.year}-${String(state.month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isPast    = cellDate < today;
+    const isToday   = cellDate.getTime() === today.getTime();
+    const isSelected= state.selected === dateStr;
+    const isDepart  = id === 'return' && departD && cellDate < departD;
+
+    // Range highlight between depart and return
+    const inRange = (id === 'depart' || id === 'return') && departD && returnD
+      && cellDate > departD && cellDate < returnD;
+    const isRangeStart = departD && cellDate.getTime() === departD.getTime() && id === 'return';
+    const isRangeEnd   = returnD && cellDate.getTime() === returnD.getTime() && id === 'return';
+
+    let cls = 'cal-day-cell';
+    if (isPast || isDepart)   cls += ' disabled';
+    else if (isSelected)      cls += ' selected';
+    else if (isToday)         cls += ' today';
+    if (inRange)              cls += ' in-range';
+    if (isRangeStart)         cls += ' range-start';
+    if (isRangeEnd)           cls += ' range-end';
+
+    const clickable = !isPast && !isDepart;
+    html += `<div class="${cls}" ${clickable ? `onclick="selectCalDate('${id}','${dateStr}')"` : ''}>${d}</div>`;
+  }
+
+  gridEl.innerHTML = html;
+}
+
+function toggleCal(id) {
+  const popup = document.getElementById(id + 'Cal');
+  const btn   = document.getElementById(id + 'Display');
+  const other = id === 'depart' ? 'return' : 'depart';
+
+  // Close other calendar
+  document.getElementById(other + 'Cal')?.classList.remove('open');
+  document.getElementById(other + 'Display')?.classList.remove('open');
+
+  const isOpen = popup.classList.contains('open');
+  popup.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+
+  if (!isOpen) renderCal(id);
+}
+
+function selectCalDate(id, dateStr) {
+  CAL_STATE[id].selected = dateStr;
+  document.getElementById(id + 'Date').value = dateStr;
+
+  // Format for display
+  const parts = dateStr.split('-');
+  const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+  const fmt = d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+
+  const lbl = document.getElementById(id + 'Label');
+  const btn = document.getElementById(id + 'Display');
+  lbl.textContent = fmt;
+  btn.classList.add('has-value');
+
+  // Close calendar
+  document.getElementById(id + 'Cal').classList.remove('open');
+  btn.classList.remove('open');
+
+  // If depart selected, auto-open return (for round trip)
+  if (id === 'depart') {
+    // Update return month to match depart month
+    const year  = parseInt(parts[0]);
+    const month = parseInt(parts[1]) - 1;
+    CAL_STATE.return.year  = year;
+    CAL_STATE.return.month = month;
+    // Re-render return to show range
+    renderCal('return');
+
+    // Auto-open return if round trip
+    const isRoundTrip = document.getElementById('returnDateGroup')?.style.display !== 'none';
+    if (isRoundTrip && !CAL_STATE.return.selected) {
+      setTimeout(() => toggleCal('return'), 150);
+    }
+  }
+
+  // Re-render both to update range highlights
+  renderCal('depart');
+  renderCal('return');
+}
+
+function changeCalMonth(id, dir) {
+  const state = CAL_STATE[id];
+  state.month += dir;
+  if (state.month < 0)  { state.month = 11; state.year--; }
+  if (state.month > 11) { state.month = 0;  state.year++; }
+  renderCal(id);
+}
+
+function clearDate(id) {
+  CAL_STATE[id].selected = null;
+  document.getElementById(id + 'Date').value = '';
+  const lbl = document.getElementById(id + 'Label');
+  const btn = document.getElementById(id + 'Display');
+  lbl.textContent = 'Select date';
+  btn.classList.remove('has-value');
+  document.getElementById(id + 'Cal').classList.remove('open');
+  btn.classList.remove('open');
+  renderCal('depart');
+  renderCal('return');
+}
+
+function selectToday(id) {
+  const today = new Date();
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  CAL_STATE[id].year  = today.getFullYear();
+  CAL_STATE[id].month = today.getMonth();
+  renderCal(id);
+  selectCalDate(id, dateStr);
+}
+
+// Close calendars when clicking outside
+document.addEventListener('click', function(e) {
+  ['depart','return'].forEach(id => {
+    const popup = document.getElementById(id + 'Cal');
+    const btn   = document.getElementById(id + 'Display');
+    if (!popup || !btn) return;
+    if (!popup.contains(e.target) && !btn.contains(e.target)) {
+      popup.classList.remove('open');
+      btn.classList.remove('open');
+    }
+  });
+});
+
+// Close on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['depart','return'].forEach(id => {
+      document.getElementById(id + 'Cal')?.classList.remove('open');
+      document.getElementById(id + 'Display')?.classList.remove('open');
+    });
+  }
+});
+
+document.addEventListener('DOMContentLoaded', initCals);
+</script>
 
 <script src="shared.js"></script>
 </body>

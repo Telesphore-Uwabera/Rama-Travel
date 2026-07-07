@@ -94,7 +94,7 @@
 <section class="page-hero page-hero-tours">
   <span class="page-hero-label">Explore The World</span>
   <h1 class="page-hero-title">Tours & <span class="gradient-text">Travel Packages</span></h1>
-  <p class="page-hero-subtitle">From Rwanda's breathtaking gorilla safaris to European city tours — discover the world with expert guidance</p>
+  <p class="page-hero-subtitle">From Rwanda's breathtaking gorilla safaris to European city tours � discover the world with expert guidance</p>
   
 </section>
 
@@ -102,7 +102,7 @@
 <section class="section bg-darker">
   <div class="container">
     <!-- Filter buttons -->
-    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:56px">
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-bottom:56px" class="visa-tabs-wrap">
       <button class="visa-tab active" onclick="filterTours('all', this)">All Tours</button>
       <button class="visa-tab" onclick="filterTours('rwanda', this)">Rwanda</button>
       <button class="visa-tab" onclick="filterTours('africa', this)">Africa</button>
@@ -111,156 +111,13 @@
     </div>
 
     <div class="tours-grid" id="toursGrid">
-      <!-- Rwanda Gorilla Trekking -->
-      <div class="tour-card reveal delay-1" data-category="rwanda">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=82" alt="Gorilla trekking in Volcanoes National Park" loading="lazy">
-          <span class="tour-card-badge">Best Seller</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Rwanda Gorilla Trekking</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 3 Days</span>
-            <span><i class="fas fa-users"></i> Max 8 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Volcanoes NP</span>
-          </div>
-          <p class="tour-card-desc">An extraordinary encounter with mountain gorillas in their natural habitat. Includes guided trekking, accommodation, and all meals in Volcanoes National Park.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$1,850 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Rwanda Cultural Tour -->
-      <div class="tour-card reveal delay-2" data-category="rwanda">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=82" alt="Rwanda cultural market experience" loading="lazy">
-          <span class="tour-card-badge">Popular</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Kigali Cultural Experience</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 5 Days</span>
-            <span><i class="fas fa-users"></i> Max 15 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Kigali & Beyond</span>
-          </div>
-          <p class="tour-card-desc">Immerse yourself in Rwanda's vibrant culture, history, and stunning landscapes. Visit genocide memorials, traditional villages, and local markets.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$950 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Akagera Safari -->
-      <div class="tour-card reveal delay-3" data-category="rwanda africa">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1200&q=82" alt="Akagera National Park wildlife safari" loading="lazy">
-          <span class="tour-card-badge">Wildlife</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Akagera Wildlife Safari</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 4 Days</span>
-            <span><i class="fas fa-users"></i> Max 12 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Akagera NP</span>
-          </div>
-          <p class="tour-card-desc">Experience the Big Five in Rwanda's premier savannah national park. Game drives, boat safaris, and luxury tented camp accommodation included.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$1,200 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Europe 15-Day Tour -->
-      <div class="tour-card reveal delay-1" data-category="europe">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=82" alt="Paris city view on a Europe grand tour" loading="lazy">
-          <span class="tour-card-badge">Premium</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Europe Grand Tour</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 15 Days</span>
-            <span><i class="fas fa-users"></i> Max 20 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> 5 Countries</span>
-          </div>
-          <p class="tour-card-desc">Experience the best of Europe — Paris, Rome, Amsterdam, Barcelona and Prague. Includes flights, 4-star hotels, guided tours, and all major entrance fees.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$3,500 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kenya Safari -->
-      <div class="tour-card reveal delay-2" data-category="africa">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=82" alt="Kenya Maasai Mara safari drive" loading="lazy">
-          <span class="tour-card-badge">Luxury</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Kenya Maasai Mara Safari</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 7 Days</span>
-            <span><i class="fas fa-users"></i> Max 10 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Nairobi & Mara</span>
-          </div>
-          <p class="tour-card-desc">Witness the Great Migration and explore Kenya's iconic savannah. Luxury lodge accommodation, daily game drives, and bush dinners under the stars.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$2,800 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dubai & UAE -->
-      <div class="tour-card reveal delay-3" data-category="asia">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=82" alt="Dubai skyline and UAE discovery tour" loading="lazy">
-          <span class="tour-card-badge">Exotic</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Dubai & UAE Discovery</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 8 Days</span>
-            <span><i class="fas fa-users"></i> Max 20 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Dubai & Abu Dhabi</span>
-          </div>
-          <p class="tour-card-desc">Experience the glamour of Dubai — Burj Khalifa, desert safaris, gold souk, and Abu Dhabi's Sheikh Zayed Mosque. Luxury hotels and full-board meals.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$2,200 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Zanzibar Beach -->
-      <div class="tour-card reveal delay-1" data-category="africa">
-        <div class="tour-card-img">
-          <img src="https://images.unsplash.com/photo-1586500036706-41963de24d8b?auto=format&fit=crop&w=1200&q=82" alt="Zanzibar white sand beach escape" loading="lazy">
-          <span class="tour-card-badge">Relaxation</span>
-        </div>
-        <div class="tour-card-body">
-          <h3 class="tour-card-title">Zanzibar Island Escape</h3>
-          <div class="tour-card-meta">
-            <span><i class="fas fa-clock"></i> 6 Days</span>
-            <span><i class="fas fa-users"></i> Max 16 People</span>
-            <span><i class="fas fa-map-marker-alt"></i> Stone Town & Beaches</span>
-          </div>
-          <p class="tour-card-desc">Unwind on pristine white-sand beaches, explore historic Stone Town, and enjoy spice farm tours on Tanzania's iconic island paradise.</p>
-          <div class="tour-card-footer">
-            <div class="tour-price">$1,650 <span>/ person</span></div>
-            <a href="contact.html" class="btn-primary" style="padding:10px 20px;font-size:0.85rem">Book Now</a>
-          </div>
-        </div>
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(255,255,255,0.4)">
+        <i class="fas fa-spinner fa-spin" style="font-size:2rem;margin-bottom:16px;display:block"></i>
+        Loading tours…
       </div>
     </div>
   </div>
 </section>
-
 <!-- CUSTOM TOUR CTA -->
 <section class="section" style="background:transparent">
   <div class="container">
@@ -271,9 +128,9 @@
         We create fully customized travel packages tailored to your dates, budget, and interests. Tell us your dream destination and we'll make it happen.
       </p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap" class="reveal delay-3">
-        <a href="contact.html" class="btn-primary btn-primary-lg">
+        <button onclick="openBookingModal('tour')" class="btn-primary btn-primary-lg" style="border:none;cursor:pointer">
           <i class="fas fa-magic"></i> Request Custom Tour
-        </a>
+        </button>
         <a href="tel:+250788000000" class="btn-outline">
           <i class="fas fa-phone"></i> Call Us Now
         </a>
@@ -282,13 +139,156 @@
   </div>
 </section>
 
+<!-- GROUP TRAVEL FORM -->
+<section class="section bg-darker" style="padding:80px 0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto" class="group-travel-grid">
+      <!-- Left: info -->
+      <div class="reveal">
+        <div class="section-label" style="margin-bottom:16px">Group Travel</div>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;letter-spacing:-0.02em;margin-bottom:16px">Travelling as a Group?</h2>
+        <p style="color:rgba(255,255,255,0.55);line-height:1.8;margin-bottom:32px">We specialise in group travel for families, corporates, schools, and churches. Groups of 10+ get exclusive rates, dedicated coordination, and custom itineraries.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:42px;height:42px;border-radius:11px;background:rgba(127,29,29,0.2);border:1px solid rgba(252,165,165,0.15);display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:1rem;flex-shrink:0"><i class="fas fa-percent"></i></div>
+            <div><div style="font-size:0.92rem;font-weight:700;color:white">Exclusive Group Discounts</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.45)">Up to 30% off for groups of 10+</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:42px;height:42px;border-radius:11px;background:rgba(127,29,29,0.2);border:1px solid rgba(252,165,165,0.15);display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:1rem;flex-shrink:0"><i class="fas fa-user-tie"></i></div>
+            <div><div style="font-size:0.92rem;font-weight:700;color:white">Dedicated Group Coordinator</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.45)">One point of contact for everything</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:42px;height:42px;border-radius:11px;background:rgba(127,29,29,0.2);border:1px solid rgba(252,165,165,0.15);display:flex;align-items:center;justify-content:center;color:#fca5a5;font-size:1rem;flex-shrink:0"><i class="fas fa-route"></i></div>
+            <div><div style="font-size:0.92rem;font-weight:700;color:white">Custom Group Itineraries</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.45)">Tailored to your group's interests and pace</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal delay-2" style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px">
+        <div style="font-size:1rem;font-weight:800;color:white;margin-bottom:4px"><i class="fas fa-users" style="color:#fca5a5;margin-right:10px"></i>Group Travel Enquiry</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-bottom:24px">We'll respond within 4 hours</div>
+
+        <div id="groupFormSuccess" style="display:none;text-align:center;padding:32px 0">
+          <div style="font-size:2.5rem;margin-bottom:12px">✅</div>
+          <div style="font-size:1rem;font-weight:700;color:white;margin-bottom:8px">Enquiry Received!</div>
+          <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">Our group travel team will contact you within 4 hours.</div>
+        </div>
+
+        <form id="groupTravelForm" onsubmit="submitGroupTravel(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Your Name *</label>
+              <input id="gtName" required placeholder="Full name" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Email *</label>
+              <input id="gtEmail" type="email" required placeholder="your@email.com" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Phone *</label>
+              <input id="gtPhone" required placeholder="+250 7XX XXX XXX" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Group Size *</label>
+              <select id="gtSize" required style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+                <option value="">Select size</option>
+                <option value="10-20">10 – 20 people</option>
+                <option value="21-50">21 – 50 people</option>
+                <option value="51-100">51 – 100 people</option>
+                <option value="100+">100+ people</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Destination</label>
+              <input id="gtDest" placeholder="e.g. Rwanda, Europe, Dubai" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Travel Date</label>
+              <input id="gtDate" type="date" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+          </div>
+          <div style="margin-bottom:24px">
+            <label style="display:block;font-size:0.72rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Special Requirements</label>
+            <textarea id="gtNotes" rows="3" placeholder="Budget range, accommodation preferences, dietary needs, accessibility requirements…" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;resize:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'"></textarea>
+          </div>
+          <div id="gtError" style="display:none;padding:10px 14px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;color:#f87171;font-size:0.82rem;margin-bottom:14px"></div>
+          <button type="submit" id="gtBtn" style="width:100%;padding:14px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.92rem;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px">
+            <i class="fas fa-paper-plane"></i> Submit Group Enquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  .group-travel-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<script>
+async function submitGroupTravel(e) {
+  e.preventDefault();
+  const err = document.getElementById('gtError');
+  err.style.display = 'none';
+  const btn = document.getElementById('gtBtn');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+
+  const size  = document.getElementById('gtSize').value;
+  const dest  = document.getElementById('gtDest').value;
+  const date  = document.getElementById('gtDate').value;
+  const notes = document.getElementById('gtNotes').value;
+
+  const message = [
+    `Group Size: ${size}`,
+    dest  ? `Destination: ${dest}` : '',
+    date  ? `Travel Date: ${date}` : '',
+    notes ? `Requirements: ${notes}` : '',
+  ].filter(Boolean).join('\n');
+
+  const body = {
+    name: document.getElementById('gtName').value,
+    email: document.getElementById('gtEmail').value,
+    phone: document.getElementById('gtPhone').value,
+    subject: `Group Travel Enquiry – ${size} people`,
+    message,
+    serviceType: 'tours',
+  };
+
+  try {
+    const res = await fetch('http://localhost:5000/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      document.getElementById('groupTravelForm').style.display = 'none';
+      document.getElementById('groupFormSuccess').style.display = 'block';
+    } else {
+      const d = await res.json();
+      err.textContent = d.message || 'Failed to submit. Please try again.';
+      err.style.display = 'block';
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Group Enquiry';
+    }
+  } catch {
+    err.textContent = 'Connection error. Please try again.';
+    err.style.display = 'block';
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Group Enquiry';
+  }
+}
+</script>
+
 <!-- CTA -->
 <section class="cta-section section">
   <div class="container cta-content">
     <h2 class="cta-title reveal">Ready for Your Adventure?</h2>
     <p class="cta-subtitle reveal delay-1">Book your dream tour today and let Rama Travels handle every detail for an unforgettable experience.</p>
     <div class="cta-buttons reveal delay-2">
-      <a href="contact.html" class="btn-white"><i class="fas fa-calendar-check"></i> Book a Consultation</a>
+      <a href="javascript:void(0)" onclick="openBookingModal('tour')" class="btn-white"><i class="fas fa-calendar-check"></i> Book a Consultation</a>
       <a href="book-flight.html" class="btn-outline">Book a Flight</a>
     </div>
   </div>
@@ -349,7 +349,7 @@
   <div class="footer-divider"></div>
   <div class="container">
     <div class="footer-bottom">
-      <div class="footer-copyright">© 2025 Rama Travels. All rights reserved.</div>
+      <div class="footer-copyright">� 2025 Rama Travels. All rights reserved.</div>
       <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
     </div>
   </div>
@@ -358,6 +358,68 @@
 <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 <a href="https://wa.me/250788000000" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
 
+
+<script>
+const API = 'http://localhost:5000/api';
+let allTours = [];
+let activeCategory = 'all';
+
+function buildTourCard(t, delay) {
+  const price = new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 }).format(t.price);
+  return `
+  <div class="tour-card reveal delay-${delay}" data-category="${t.category}">
+    <div class="tour-card-img">
+      ${t.image_url ? `<img src="${t.image_url}" alt="${t.title}" loading="lazy">` : '<div style="height:240px;background:rgba(127,29,29,0.2);display:flex;align-items:center;justify-content:center;color:#fca5a5"><i class="fas fa-image fa-2x"></i></div>'}
+      ${t.badge ? `<span class="tour-card-badge">${t.badge}</span>` : ''}
+    </div>
+    <div class="tour-card-body">
+      <h3 class="tour-card-title">${t.title}</h3>
+      <div class="tour-card-meta">
+        ${t.duration   ? `<span><i class="fas fa-clock"></i> ${t.duration}</span>` : ''}
+        ${t.max_people ? `<span><i class="fas fa-users"></i> ${t.max_people}</span>` : ''}
+        ${t.location   ? `<span><i class="fas fa-map-marker-alt"></i> ${t.location}</span>` : ''}
+      </div>
+      <p class="tour-card-desc">${t.description || ''}</p>
+      <div class="tour-card-footer">
+        <div class="tour-price">${price} <span>${t.price_note || '/ person'}</span></div>
+        <button onclick="openBookingModal('tour')" class="btn-primary" style="padding:10px 20px;font-size:0.85rem;border:none;cursor:pointer">Book Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function loadTours() {
+  const grid = document.getElementById('toursGrid');
+  try {
+    const res = await fetch(`${API}/content/tours?limit=50`);
+    const data = await res.json();
+    allTours = data.data || [];
+    renderTours('all');
+  } catch(e) {
+    if (grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.4)"><i class="fas fa-wifi-slash fa-2x" style="margin-bottom:12px;display:block"></i>Could not load tours. Please refresh or <a href="contact.html" style="color:#fca5a5">contact us</a>.</div>';
+  }
+}
+
+function renderTours(category) {
+  activeCategory = category;
+  const grid = document.getElementById('toursGrid');
+  if (!grid) return;
+  const filtered = category === 'all' ? allTours : allTours.filter(t => t.category === category || t.category.includes(category));
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:rgba(255,255,255,0.4)"><i class="fas fa-map-marked-alt fa-2x" style="margin-bottom:12px;display:block"></i>No tours found in this category.<br><small style="margin-top:8px;display:block">Check back soon or <a href="contact.html" style="color:#fca5a5">request a custom tour</a>.</small></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((t, i) => buildTourCard(t, (i % 3) + 1)).join('');
+}
+
+// Override the global filterTours to use API data
+function filterTours(category, button) {
+  document.querySelectorAll('.visa-tab').forEach(b => b.classList.toggle('active', b === button));
+  renderTours(category);
+}
+
+document.addEventListener('DOMContentLoaded', loadTours);
+</script>
 
 <script src="shared.js"></script>
 </body>
