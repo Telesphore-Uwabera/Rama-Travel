@@ -445,12 +445,16 @@ async function loadVisaApps() {
     }
     tbody.innerHTML = apps.map(a => `
       <tr>
-        <td><span style="font-weight:600">${(a.visa_type || '–').replace('_',' ')}</span></td>
-        <td>${a.destination_country || '–'}</td>
+        <td><span style="font-weight:600;text-transform:capitalize">${(a.service_type || '–').replace(/_/g,' ')}</span></td>
+        <td>${a.destination || '–'}</td>
         <td>${statusBadge(a.status)}</td>
         <td>${fmt(a.created_at)}</td>
         <td>${fmt(a.updated_at)}</td>
-        <td><button class="btn btn-ghost btn-sm" onclick="alert('Application ID: ${a.id}\\nStatus: ${a.status}\\nLast updated: ${fmt(a.updated_at)}')"><i class="fas fa-eye"></i> View</button></td>
+        <td>
+          <button class="btn btn-ghost btn-sm" onclick="showDetailCard('Visa Application',['Type: ${(a.service_type||'').replace(/_/g,' ')}','Destination: ${a.destination||'–'}','Status: ${a.status}','Submitted: ${fmt(a.created_at)}','Updated: ${fmt(a.updated_at)}'])">
+            <i class="fas fa-eye"></i> View
+          </button>
+        </td>
       </tr>`).join('');
   } catch(e) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--muted)">Failed to load applications. <button onclick="loadVisaApps()" style="color:var(--accent-l);background:none;border:none;cursor:pointer;font-size:0.84rem">Retry</button></td></tr>';
@@ -470,7 +474,7 @@ async function loadToursBookings() {
     const { data } = await res.json();
     const items = data || [];
     if (!items.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-map-marked-alt"></i><p>No tour bookings yet. <a href="tours.html" style="color:var(--accent-l)">Browse tours →</a></p></div></td></tr>'; return; }
-    tbody.innerHTML = items.map(b => `<tr><td><span style="font-weight:600">${b.tour_name || '–'}</span></td><td>${b.category || '–'}</td><td>${fmt(b.travel_date)}</td><td>${b.travelers || 1}</td><td>${statusBadge(b.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="alert('Booking: ${b.tour_name}\\nStatus: ${b.status}\\nDate: ${fmt(b.travel_date)}')"><i class="fas fa-info-circle"></i></button></td></tr>`).join('');
+    tbody.innerHTML = items.map(b => `<tr><td><span style="font-weight:600">${b.tour_name || '–'}</span></td><td>${b.category || '–'}</td><td>${fmt(b.travel_date)}</td><td>${b.travelers || 1}</td><td>${statusBadge(b.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="showDetailCard('Tour Booking',['Tour: ${(b.tour_name||'').replace(/'/g,'`')}','Date: ${fmt(b.travel_date)}','Travelers: ${b.travelers||1}','Status: ${b.status}'])"><i class="fas fa-info-circle"></i></button></td></tr>`).join('');
   } catch(e) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">Failed to load. <button onclick="loadToursBookings()" style="color:var(--accent-l);background:none;border:none;cursor:pointer">Retry</button></td></tr>';
   }
@@ -485,7 +489,7 @@ async function loadFlightsBookings() {
     const { data } = await res.json();
     const items = data || [];
     if (!items.length) { tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-plane"></i><p>No flight bookings yet. <a href="book-flight.html" style="color:var(--accent-l)">Book a flight →</a></p></div></td></tr>'; return; }
-    tbody.innerHTML = items.map(b => `<tr><td><span style="font-weight:600">${b.origin || '–'} → ${b.destination || '–'}</span></td><td>${fmt(b.departure_date)}</td><td>${b.passengers || 1}</td><td>${b.cabin_class || 'Economy'}</td><td>${statusBadge(b.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="alert('Route: ${b.origin} → ${b.destination}\\nStatus: ${b.status}\\nDepart: ${fmt(b.departure_date)}')"><i class="fas fa-info-circle"></i></button></td></tr>`).join('');
+    tbody.innerHTML = items.map(b => `<tr><td><span style="font-weight:600">${b.origin || '–'} → ${b.destination || '–'}</span></td><td>${fmt(b.departure_date)}</td><td>${b.passengers || 1}</td><td>${b.cabin_class || 'Economy'}</td><td>${statusBadge(b.status)}</td><td><button class="btn btn-ghost btn-sm" onclick="showDetailCard('Flight Booking',['Route: ${b.origin||'–'} → ${b.destination||'–'}','Departure: ${fmt(b.departure_date)}','Passengers: ${b.passengers||1}','Class: ${b.cabin_class||'Economy'}','Status: ${b.status}'])"><i class="fas fa-info-circle"></i></button></td></tr>`).join('');
   } catch(e) {
     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">Failed to load. <button onclick="loadFlightsBookings()" style="color:var(--accent-l);background:none;border:none;cursor:pointer">Retry</button></td></tr>';
   }
@@ -535,9 +539,25 @@ async function saveProfile() {
   const body = { firstName: document.getElementById('pFirstName').value, lastName: document.getElementById('pLastName').value, phone: document.getElementById('pPhone').value, nationality: document.getElementById('pNationality').value, country: document.getElementById('pCountry').value };
   try {
     const res = await apiFetch('/auth/profile', { method: 'PUT', body: JSON.stringify(body) });
-    if (res && res.ok) { alert('Profile updated successfully!'); profileEditing = true; toggleEditProfile(); }
-    else { alert('Could not save profile. Please try again.'); }
-  } catch(e) { alert('Connection error. Please try again.'); }
+    if (res && res.ok) {
+      // Simple toast
+      const t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:300;padding:14px 20px;background:#111827;border:1px solid rgba(74,222,128,0.3);border-radius:12px;color:#4ade80;font-weight:600;font-size:0.85rem;box-shadow:0 8px 32px rgba(0,0,0,0.4)';
+      t.innerHTML = '<i class="fas fa-check-circle" style="margin-right:8px"></i>Profile saved successfully';
+      document.body.appendChild(t); setTimeout(() => t.remove(), 3000);
+      profileEditing = true; toggleEditProfile();
+    } else {
+      const t = document.createElement('div');
+      t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:300;padding:14px 20px;background:#111827;border:1px solid rgba(248,113,113,0.3);border-radius:12px;color:#f87171;font-weight:600;font-size:0.85rem;box-shadow:0 8px 32px rgba(0,0,0,0.4)';
+      t.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right:8px"></i>Could not save profile. Please try again.';
+      document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+    }
+  } catch(e) {
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:300;padding:14px 20px;background:#111827;border:1px solid rgba(248,113,113,0.3);border-radius:12px;color:#f87171;font-weight:600;font-size:0.85rem;box-shadow:0 8px 32px rgba(0,0,0,0.4)';
+    t.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right:8px"></i>Connection error. Please try again.';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+  }
 }
 
 function logout() {
@@ -583,6 +603,37 @@ async function saveProfile() {
 function logout() {
   fetch('http://localhost:5000/api/auth/logout', { method: 'POST', credentials: 'include' })
     .finally(() => { sessionStorage.clear(); window.location.href = 'login.html'; });
+}
+
+/* ── Detail card popup ── */
+function showDetailCard(title, lines) {
+  // Remove existing if any
+  const existing = document.getElementById('detailCardOverlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'detailCardOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px';
+  overlay.innerHTML = `
+    <div style="background:#0d1117;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 32px;min-width:320px;max-width:480px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.5)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div style="font-size:1rem;font-weight:800;color:white">${title}</div>
+        <button onclick="document.getElementById('detailCardOverlay').remove()" style="width:28px;height:28px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:7px;color:rgba(255,255,255,0.6);font-size:0.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${lines.map(l => {
+          const [key, ...rest] = l.split(': ');
+          const val = rest.join(': ');
+          return `<div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em">${key}</span>
+            <span style="font-size:0.88rem;color:white;font-weight:600;text-align:right">${val || '–'}</span>
+          </div>`;
+        }).join('')}
+      </div>
+      <button onclick="document.getElementById('detailCardOverlay').remove()" style="width:100%;padding:11px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:10px;font-weight:700;font-size:0.88rem;cursor:pointer;margin-top:20px">Close</button>
+    </div>`;
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  document.body.appendChild(overlay);
 }
 
 // ── Init ──

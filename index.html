@@ -466,7 +466,7 @@
       <h2 class="section-title reveal delay-1">Tools & Resources</h2>
       <p class="section-subtitle reveal delay-2">Everything you need to plan your journey confidently</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div class="tools-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
       <div class="service-card service-card-premium reveal delay-1" style="padding:36px 28px;text-align:center">
         <div class="service-card-icon" style="margin:0 auto 20px"><i class="fas fa-file-alt"></i></div>
         <h3 class="service-card-title">Document Checklist</h3>
@@ -759,61 +759,86 @@
 
 <!-- ===== LEAVE A REVIEW ===== -->
 <section class="section bg-darker" style="padding:60px 0">
-  <div class="container" style="max-width:720px">
-    <div style="text-align:center;margin-bottom:32px">
-      <div class="section-label">Your Experience</div>
-      <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:white;margin-top:8px;letter-spacing:-0.02em">Share Your Success Story</h2>
-      <p style="color:rgba(255,255,255,0.45);margin-top:10px;font-size:0.88rem">Helped by Rama Travels? Your review inspires others and helps our team improve.</p>
-    </div>
-    <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:32px 36px">
-      <div id="reviewFormSuccess" style="display:none;text-align:center;padding:24px 0">
-        <div style="font-size:2.5rem;margin-bottom:12px">⭐</div>
-        <div style="font-size:1rem;font-weight:700;color:white;margin-bottom:6px">Thank you for your review!</div>
-        <div style="font-size:0.85rem;color:rgba(255,255,255,0.5)">It will appear on the site once approved by our team.</div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto" class="review-layout-grid">
+
+      <!-- LEFT: Info + sample review -->
+      <div>
+        <div class="section-label" style="margin-bottom:16px">Your Experience</div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:white;letter-spacing:-0.02em;margin-bottom:14px">Share Your Success Story</h2>
+        <p style="color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:32px;font-size:0.92rem">Helped by Rama Travels? Your review inspires future clients and helps our team improve. All reviews are verified by our team before publishing.</p>
+
+        <!-- Sample review preview -->
+        <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:24px">
+          <div style="color:#fbbf24;font-size:1rem;margin-bottom:12px">★★★★★</div>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.65);line-height:1.7;font-style:italic;margin-bottom:14px">"Rama Travels made my dream of studying in Canada a reality. Their guidance was absolutely exceptional."</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7f1d1d,#ef4444);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.78rem;color:white">JN</div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;color:white">Jean Paul Nkurunziza</div>
+              <div style="font-size:0.74rem;color:rgba(255,255,255,0.4)">Study Abroad · University of Toronto</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;align-items:center;gap:8px">
+          <i class="fas fa-shield-alt" style="color:rgba(74,222,128,0.6);font-size:0.85rem"></i>
+          <span style="font-size:0.76rem;color:rgba(255,255,255,0.35)">All reviews are verified and approved before publishing</span>
+        </div>
       </div>
-      <form id="reviewForm" onsubmit="submitClientReview(event)">
-        <div class="review-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
-          <div>
-            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Your Name *</label>
-            <input id="rvName" required placeholder="Full name" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+
+      <!-- RIGHT: Form -->
+      <div style="background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:20px;padding:36px 40px">
+        <div id="reviewFormSuccess" style="display:none;text-align:center;padding:32px 0">
+          <div style="font-size:3rem;margin-bottom:14px">⭐</div>
+          <div style="font-size:1.1rem;font-weight:800;color:white;margin-bottom:8px">Thank you!</div>
+          <div style="font-size:0.88rem;color:rgba(255,255,255,0.5)">Your review has been submitted and will appear once approved.</div>
+        </div>
+        <form id="reviewForm" onsubmit="submitClientReview(event)">
+          <div class="review-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:22px">
+            <div>
+              <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Your Name *</label>
+              <input id="rvName" required placeholder="Full name" style="width:100%;padding:12px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Service Used *</label>
+              <select id="rvService" required style="width:100%;padding:12px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.9rem;font-family:inherit;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;transition:border-color 0.2s" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
+                <option value="">Select service…</option>
+                <option value="study_visa">Study Abroad / Student Visa</option>
+                <option value="work_visa">Work Abroad / Work Visa</option>
+                <option value="tourist_visa">Tourist Visa</option>
+                <option value="tours">Tours & Travel</option>
+                <option value="flight">Flight Booking</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Service Used *</label>
-            <select id="rvService" required style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;cursor:pointer;appearance:none;-webkit-appearance:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
-              <option value="">Select service…</option>
-              <option value="study_visa">Study Abroad / Student Visa</option>
-              <option value="work_visa">Work Abroad / Work Visa</option>
-              <option value="tourist_visa">Tourist Visa</option>
-              <option value="tours">Tours & Travel</option>
-              <option value="flight">Flight Booking</option>
-              <option value="other">Other</option>
-            </select>
+          <div style="margin-bottom:22px">
+            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Destination / University / Company</label>
+            <input id="rvDest" placeholder="e.g. University of Toronto, Canada" style="width:100%;padding:12px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.9rem;font-family:inherit;outline:none;transition:border-color 0.2s" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
           </div>
-        </div>
-        <div style="margin-bottom:20px">
-          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Destination / University / Company</label>
-          <input id="rvDest" placeholder="e.g. University of Toronto, Canada" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'">
-        </div>
-        <div style="margin-bottom:20px">
-          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px">Rating *</label>
-          <div id="starRating" style="display:flex;gap:8px">
-            <button type="button" onclick="setRating(1)" data-star="1" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
-            <button type="button" onclick="setRating(2)" data-star="2" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
-            <button type="button" onclick="setRating(3)" data-star="3" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
-            <button type="button" onclick="setRating(4)" data-star="4" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
-            <button type="button" onclick="setRating(5)" data-star="5" style="background:none;border:none;font-size:1.8rem;color:#fbbf24;cursor:pointer;transition:color 0.15s;padding:0">★</button>
+          <div style="margin-bottom:22px">
+            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px">Rating *</label>
+            <div id="starRating" style="display:flex;gap:6px">
+              <button type="button" onclick="setRating(1)" data-star="1" style="background:none;border:none;font-size:2rem;color:#fbbf24;cursor:pointer;transition:all 0.15s;padding:0;line-height:1" onmouseover="highlightStars(1)" onmouseout="restoreStars()">★</button>
+              <button type="button" onclick="setRating(2)" data-star="2" style="background:none;border:none;font-size:2rem;color:#fbbf24;cursor:pointer;transition:all 0.15s;padding:0;line-height:1" onmouseover="highlightStars(2)" onmouseout="restoreStars()">★</button>
+              <button type="button" onclick="setRating(3)" data-star="3" style="background:none;border:none;font-size:2rem;color:#fbbf24;cursor:pointer;transition:all 0.15s;padding:0;line-height:1" onmouseover="highlightStars(3)" onmouseout="restoreStars()">★</button>
+              <button type="button" onclick="setRating(4)" data-star="4" style="background:none;border:none;font-size:2rem;color:#fbbf24;cursor:pointer;transition:all 0.15s;padding:0;line-height:1" onmouseover="highlightStars(4)" onmouseout="restoreStars()">★</button>
+              <button type="button" onclick="setRating(5)" data-star="5" style="background:none;border:none;font-size:2rem;color:#fbbf24;cursor:pointer;transition:all 0.15s;padding:0;line-height:1" onmouseover="highlightStars(5)" onmouseout="restoreStars()">★</button>
+            </div>
+            <input type="hidden" id="rvRating" value="5">
           </div>
-          <input type="hidden" id="rvRating" value="5">
-        </div>
-        <div style="margin-bottom:24px">
-          <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Your Review *</label>
-          <textarea id="rvQuote" required rows="4" placeholder="Tell us about your experience with Rama Travels…" style="width:100%;padding:11px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.88rem;font-family:inherit;outline:none;resize:none" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'"></textarea>
-        </div>
-        <div id="rvError" style="display:none;padding:10px 14px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;color:#f87171;font-size:0.82rem;margin-bottom:14px"></div>
-        <button type="submit" id="rvBtn" style="width:100%;padding:13px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
-          <i class="fas fa-star"></i> Submit Review
-        </button>
-      </form>
+          <div style="margin-bottom:28px">
+            <label style="display:block;font-size:0.74rem;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Your Review *</label>
+            <textarea id="rvQuote" required rows="3" placeholder="Tell us about your experience with Rama Travels…" style="width:100%;padding:12px 0;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.18);color:white;font-size:0.9rem;font-family:inherit;outline:none;resize:none;transition:border-color 0.2s" onfocus="this.style.borderBottomColor='rgba(239,68,68,0.7)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.18)'"></textarea>
+          </div>
+          <div id="rvError" style="display:none;padding:10px 14px;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.2);border-radius:8px;color:#f87171;font-size:0.82rem;margin-bottom:14px"></div>
+          <button type="submit" id="rvBtn" style="width:100%;padding:14px;background:linear-gradient(135deg,#7f1d1d,#ef4444);color:white;border:none;border-radius:12px;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 20px rgba(127,29,29,0.35);transition:all 0.3s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <i class="fas fa-star"></i> Submit Review
+          </button>
+        </form>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1120,18 +1145,28 @@
   // ===== REVIEW FORM =====
   let selectedRating = 5;
 
-  // Init stars to full on load
-  document.querySelectorAll('#starRating button').forEach((btn, i) => {
-    btn.style.color = '#fbbf24';
-  });
+  function highlightStars(n) {
+    document.querySelectorAll('#starRating button').forEach((btn, i) => {
+      btn.style.color = i < n ? '#f59e0b' : 'rgba(255,255,255,0.2)';
+      btn.style.transform = i < n ? 'scale(1.15)' : 'scale(1)';
+    });
+  }
+
+  function restoreStars() {
+    document.querySelectorAll('#starRating button').forEach((btn, i) => {
+      btn.style.color = i < selectedRating ? '#fbbf24' : 'rgba(255,255,255,0.2)';
+      btn.style.transform = 'scale(1)';
+    });
+  }
 
   function setRating(n) {
     selectedRating = n;
     document.getElementById('rvRating').value = n;
-    document.querySelectorAll('#starRating button').forEach((btn, i) => {
-      btn.style.color = i < n ? '#fbbf24' : 'rgba(255,255,255,0.2)';
-    });
+    restoreStars();
   }
+
+  // Init at 5 stars
+  document.querySelectorAll('#starRating button').forEach(btn => { btn.style.color = '#fbbf24'; });
 
   async function submitClientReview(e) {
     e.preventDefault();
